@@ -92,7 +92,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
   <div class="f"><span class="lab"><span>劇情分段</span><span>共 <b id="count">1</b> 張</span></span>
     <div id="segs"></div>
     <button class="ghost" id="addSeg" style="min-height:46px">＋ 新增一段劇情</button></div>
-  <p class="note">範例文字，直接換成你的劇情。每段可以加小標、用 ↑↓ 調順序。段落裡一行＝一個自然段；<b>*重點*</b> 換色；單獨一行 <b>===</b> 強制換頁。</p>
+  <p class="note">每段可以加小標、用 ↑↓ 調順序。段落裡一行＝一個自然段；<b>*重點*</b> 換色；單獨一行 <b>===</b> 強制換頁。</p>
   <label class="ck"><input type="checkbox" data-k="segNew">每一段都從新的一張開始</label>
   <label class="ck"><input type="checkbox" data-k="titleAll">每張都放標題</label>
   <div class="f"><label>標題大小 <output data-o="titleScale"></output></label><input type="range" min="1" max="2.6" step="0.1" data-k="titleScale"></div>
@@ -223,7 +223,7 @@ const SAMPLE=`窗外的雨終於停了。她把傘靠在門邊，水珠沿著傘
 她想了很久，久到窗外的天色都亮了一些，才終於點頭。`;
 const SAMPLE2=`信紙只有一張，摺痕很深。第一行寫著：*如果你讀到這封信，代表你終於回到了這裡。*
 她的手指停在那一行字上，好一陣子都沒有往下讀。`;
-const DEF={segs:[{head:'',text:SAMPLE},{head:'信',text:SAMPLE2}],segNew:true,title:'雨停之後',sub:'第一章',titleAll:false,titleScale:1.6,preset:'4:5',w:1080,h:1350,padX:110,padY:130,
+const DEF={segs:[{head:'',text:''}],segNew:true,title:'',sub:'',titleAll:false,titleScale:1.6,preset:'4:5',w:1080,h:1350,padX:110,padY:130,
  font:'serif',hlStyle:'color',size:40,lh:1.9,pg:0.5,indent:true,justify:true,hlBold:false,
  bg:'#F0EBD5',text:'#3A3334',hl:'#CA6B7C',titleColor:'#CA6B7C',panelColor:'#FFFFFF',
  imgOp:35,imgFit:'cover',imgZoom:100,imgX:50,imgY:50,panel:false,panelOp:55,frame:false,bar:'bottom',pageNum:true,footer:'',prefix:'story'};
