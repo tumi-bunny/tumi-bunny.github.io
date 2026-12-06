@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>劇情圖卡工房</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@400;700&family=Cormorant+Garamond:ital,wght@1,500&family=LXGW+WenKai+TC:wght@400;700&family=Iansui&family=Huninn&family=Chiron+Sung+HK:wght@400;700&family=Chiron+Hei+HK:wght@400;700&family=Cactus+Classical+Serif&family=Chocolate+Classical+Sans&display=swap" rel="stylesheet">
+<style>
+/* VOICE: soft, quiet, a stationery desk for story cards
+   IDEA: the TUMI colour-story palette card, turned into a working press
+   PICTURE: the live card stack itself, under a six-colour ribbon
+   COLOUR and TYPE: 練色 ground, 苺色 accent, 灰桜/撫子 support; Noto Serif TC + Cormorant italic
+   LAYOUT: controls left, sticky preview right; phone stacks controls then preview */
+:root{color-scheme:light dark;--bg:light-dark(#F7F3E7,#1E1A1C);--card:light-dark(#FFFFFF,#2A2427);--ink:light-dark(#2E2A2B,#F0EBD5);--mute:light-dark(#7C7071,#B8ADA7);--line:light-dark(#E8DED2,#3E3538);--acc:#CA6B7C;--soft:light-dark(#EDDADD,#4A3338)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hd{padding:28px max(4vw,16px) 18px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 28px}
+.hd h1{margin:0;font:700 clamp(30px,4.4vw,46px)/1.05 "Noto Serif TC",serif;letter-spacing:.06em}
+.hd em{display:block;font:italic 500 20px/1.2 "Cormorant Garamond",serif;color:var(--acc);margin-bottom:6px}
+.hd p{margin:0;color:var(--mute);font-size:15px;max-width:46ch}
+.rib{display:grid;grid-template-columns:repeat(6,1fr);height:12px}
+.rib i:nth-child(1){background:#EDDADD}.rib i:nth-child(2){background:#F0EBD5}.rib i:nth-child(3){background:#CEE3C9}.rib i:nth-child(4){background:#BEE4DD}.rib i:nth-child(5){background:#E2BDC4}.rib i:nth-child(6){background:#CA6B7C}
+</style>
+<header class="hd">
+  <div><em>Story Card Studio</em><h1>劇情圖卡工房</h1></div>
+  <p>貼上劇情，自動依圖卡大小切頁。<b style="color:var(--acc)">**這樣包起來**</b> 的文字會換成重點色。設定會自動記在這台裝置的瀏覽器裡。</p>
+</header>
+<div class="rib" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:0;align-items:start}
+.ctl{padding:18px max(2vw,14px) 90px max(4vw,16px);border-right:1px solid var(--line)}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+details.sec>summary{cursor:pointer;list-style:none;padding:13px 16px;font:700 16px/1.3 "Noto Serif TC",serif;display:flex;justify-content:space-between;align-items:center;min-height:46px}
+details.sec>summary::after{content:"＋";color:var(--acc)}
+details.sec[open]>summary::after{content:"－"}
+.in{padding:0 16px 16px;display:grid;gap:14px}
+.f{display:grid;gap:6px}
+.f>label,.lab{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.f output{color:var(--ink);font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=text],input[type=number],select,textarea{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
+textarea{min-height:260px;resize:vertical;line-height:1.75;font-family:"Noto Serif TC",serif}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.ck{display:flex;align-items:center;gap:10px;font-size:15px;min-height:36px;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--acc)}
+.note{font-size:13px;color:var(--mute);margin:0}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;font-weight:700}
+.ghost{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chipw{position:relative}
+.chip{width:36px;height:36px;border-radius:50%;border:1px solid rgba(0,0,0,.12);cursor:pointer;padding:0}
+.chip.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+.x{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:12px;line-height:18px;padding:0;cursor:pointer}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.pick input[type=color]{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;padding:2px;background:var(--bg)}
+.pick .hex{width:110px;font-family:ui-monospace,monospace;text-transform:uppercase}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:16px;text-align:center;cursor:pointer;color:var(--mute);font-size:14px;display:block}
+.drop img{max-height:90px;border-radius:8px;display:block;margin:0 auto 8px}
+.seg{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;margin-bottom:10px;background:var(--bg)}
+.sh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sh b{font:700 15px/1.2 "Noto Serif TC",serif;color:var(--acc)}
+.sh .sp{font-size:13px;color:var(--mute);flex:1}
+.sh .sb{display:flex;gap:6px}
+.sm{min-height:36px;min-width:40px;padding:4px 10px;background:var(--card)}
+.sm:disabled{opacity:.35;cursor:default}
+.seg textarea{min-height:200px;background:var(--card)}
+.seg input{background:var(--card)}
+.plist{display:flex;flex-wrap:wrap;gap:8px}
+.plist span{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.plist button{border:0;background:none;padding:8px 12px;cursor:pointer;min-height:40px;font-size:14px}
+.plist button+button{padding-left:4px;color:var(--mute)}
+</style>
+<main class="wrap">
+<section class="ctl" aria-label="設定">
+
+<details class="sec" open><summary>劇情內容</summary><div class="in">
+  <div class="row">
+    <div class="f"><label for="title">標題（第一張）</label><input type="text" id="title" data-k="title"></div>
+    <div class="f"><label for="sub">副標</label><input type="text" id="sub" data-k="sub"></div>
+  </div>
+  <div class="f"><span class="lab"><span>劇情分段</span><span>共 <b id="count">1</b> 張</span></span>
+    <div id="segs"></div>
+    <button class="ghost" id="addSeg" style="min-height:46px">＋ 新增一段劇情</button></div>
+  <p class="note">範例文字，直接換成你的劇情。每段可以加小標、用 ↑↓ 調順序。段落裡一行＝一個自然段；<b>**重點**</b> 換色；單獨一行 <b>===</b> 強制換頁。</p>
+  <label class="ck"><input type="checkbox" data-k="segNew">每一段都從新的一張開始</label>
+  <label class="ck"><input type="checkbox" data-k="titleAll">每張都放標題</label>
+  <div class="f"><label>標題大小 <output data-o="titleScale"></output></label><input type="range" min="1" max="2.6" step="0.1" data-k="titleScale"></div>
+</div></details>
+
+<details class="sec" open><summary>圖卡大小</summary><div class="in">
+  <div class="f"><label for="preset">比例</label>
+    <select id="preset" data-k="preset">
+      <option value="4:5">4:5　1080×1350（推薦）</option><option value="3:4">3:4　1080×1440</option>
+      <option value="1:1">1:1　1080×1080</option><option value="9:16">9:16　1080×1920（限動）</option>
+      <option value="16:9">16:9　1920×1080</option><option value="custom">自訂尺寸</option>
+    </select></div>
+  <div class="row">
+    <div class="f"><label for="w">寬 px</label><input type="number" id="w" min="300" max="4000" data-k="w"></div>
+    <div class="f"><label for="h">高 px</label><input type="number" id="h" min="300" max="4000" data-k="h"></div>
+  </div>
+  <div class="f"><label>左右留白 <output data-o="padX"></output></label><input type="range" min="40" max="260" step="2" data-k="padX"></div>
+  <div class="f"><label>上下留白 <output data-o="padY"></output></label><input type="range" min="40" max="300" step="2" data-k="padY"></div>
+</div></details>
+
+<details class="sec" open><summary>文字</summary><div class="in">
+  <div class="row">
+    <div class="f"><label for="font">字體</label><select id="font" data-k="font">
+      <optgroup label="明體／宋體"><option value="serif">思源明體（信件感）</option><option value="chironsung">昭源宋體（細緻典雅）</option><option value="cactus">仙人掌明體（古籍感）</option></optgroup>
+      <optgroup label="黑體"><option value="sans">思源黑體（好閱讀）</option><option value="chironhei">昭源黑體（俐落）</option><option value="choco">朱古力黑體（復古印刷）</option></optgroup>
+      <optgroup label="手寫／圓體"><option value="wenkai">霞鶩文楷（溫柔手寫）</option><option value="iansui">芫荽（手寫筆記感）</option><option value="huninn">粉圓（圓潤可愛）</option></optgroup>
+    </select></div>
+    <div class="f"><label for="hlStyle">** 重點樣式</label><select id="hlStyle" data-k="hlStyle"><option value="color">只換色</option><option value="marker">換色＋螢光底</option><option value="under">換色＋底線</option></select></div>
+  </div>
+  <div class="f"><label>字級 <output data-o="size"></output></label><input type="range" min="22" max="80" step="1" data-k="size"></div>
+  <div class="f"><label>行距 <output data-o="lh"></output></label><input type="range" min="1.3" max="2.6" step="0.05" data-k="lh"></div>
+  <div class="f"><label>段落間距 <output data-o="pg"></output></label><input type="range" min="0" max="1.6" step="0.1" data-k="pg"></div>
+  <div class="row">
+    <label class="ck"><input type="checkbox" data-k="indent">段首空兩格</label>
+    <label class="ck"><input type="checkbox" data-k="justify">左右對齊</label>
+    <label class="ck"><input type="checkbox" data-k="hlBold">重點加粗</label>
+  </div>
+</div></details>
+
+<details class="sec" open><summary>顏色</summary><div class="in">
+  <div class="f"><span class="lab">背景色</span><div class="sw" data-c="bg"></div></div>
+  <div class="f"><span class="lab">內文顏色</span><div class="sw" data-c="text"></div></div>
+  <div class="f"><span class="lab">** 內的文字顏色</span><div class="sw" data-c="hl"></div></div>
+  <div class="f"><span class="lab">標題顏色</span><div class="sw" data-c="titleColor"></div></div>
+  <p class="note">「＋ 存這個色」會把目前的顏色加進色票，所有項目共用；點色票右上角 × 可刪除。</p>
+</div></details>
+
+<details class="sec"><summary>背景圖片</summary><div class="in">
+  <label class="drop" id="drop"><input type="file" id="file" accept="image/*" hidden><span id="dropTxt">點這裡上傳圖片（或拖曳進來）</span></label>
+  <button class="ghost" id="rmImg" hidden>移除圖片</button>
+  <div class="f"><label>圖片透明度 <output data-o="imgOp"></output></label><input type="range" min="0" max="100" data-k="imgOp"></div>
+  <div class="row">
+    <div class="f"><label for="imgFit">填滿方式</label><select id="imgFit" data-k="imgFit"><option value="cover">填滿裁切</option><option value="contain">完整顯示</option></select></div>
+    <div class="f"><label>縮放 <output data-o="imgZoom"></output></label><input type="range" min="100" max="300" data-k="imgZoom"></div>
+  </div>
+  <div class="row">
+    <div class="f"><label>左右位置 <output data-o="imgX"></output></label><input type="range" min="0" max="100" data-k="imgX"></div>
+    <div class="f"><label>上下位置 <output data-o="imgY"></output></label><input type="range" min="0" max="100" data-k="imgY"></div>
+  </div>
+</div></details>
+
+<details class="sec"><summary>裝飾與底框</summary><div class="in">
+  <label class="ck"><input type="checkbox" data-k="panel">文字底框（放圖片時更好讀）</label>
+  <div class="f"><label>底框不透明度 <output data-o="panelOp"></output></label><input type="range" min="0" max="100" data-k="panelOp"></div>
+  <div class="f"><span class="lab">底框顏色</span><div class="sw" data-c="panelColor"></div></div>
+  <label class="ck"><input type="checkbox" data-k="frame">細框線（用重點色）</label>
+  <div class="f"><label for="bar">六色色條</label><select id="bar" data-k="bar"><option value="none">不放</option><option value="top">上方</option><option value="bottom">下方</option><option value="both">上下都放</option></select></div>
+  <label class="ck"><input type="checkbox" data-k="pageNum">顯示頁碼</label>
+  <div class="f"><label for="footer">頁尾文字</label><input type="text" id="footer" data-k="footer" placeholder="例如：角色名．章節"></div>
+</div></details>
+
+<details class="sec"><summary>風格存檔</summary><div class="in">
+  <p class="note">把目前的顏色、字體、尺寸、裝飾存起來（不含劇情和圖片），之後一鍵套用。</p>
+  <div class="pick"><input type="text" id="pname" placeholder="風格名稱" style="flex:1"><button class="ghost" id="psave">存成風格</button></div>
+  <div class="plist" id="plist"></div>
+  <button class="ghost" id="reset">恢復預設設定</button>
+</div></details>
+</section>
+
+<style>
+.pv{position:sticky;top:0;max-height:100vh;overflow:auto;padding:18px max(4vw,16px) 40px max(2vw,14px)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.bar .f{flex:1 1 160px}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.pg{margin:0;display:grid;gap:8px}
+.pg canvas{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 28px -12px rgba(80,40,50,.35);background:#fff}
+.pg figcaption{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+.hint{font-size:13px;color:var(--mute);margin:4px 0 14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.jump{display:none}
+@media(max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  .ctl{border-right:0;padding-bottom:20px}
+  .pv{position:static;max-height:none;padding:8px 16px 60px;border-top:1px solid var(--line)}
+  .jump{display:block;position:fixed;right:16px;bottom:16px;z-index:5;box-shadow:0 8px 20px -6px rgba(0,0,0,.35)}
+  .pages{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+}
+</style>
+<section class="pv" id="pv" aria-label="預覽">
+  <div class="bar">
+    <div class="f"><label for="prefix">檔名開頭</label><input type="text" id="prefix" data-k="prefix"></div>
+    <button class="btn" id="zip">全部存成 ZIP</button>
+    <button class="ghost" id="each">逐張下載</button>
+    <button class="ghost" id="share" hidden>存到相簿／分享</button>
+  </div>
+  <p class="hint" id="hint">每張圖卡下方也可以單獨存。</p>
+  <div class="pages" id="pages"></div>
+</section>
+</main>
+<a class="btn jump" href="#pv">看預覽 ↓</a>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="meas" width="10" height="10" hidden></canvas>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const PAL=[['灰桜','#EDDADD'],['練色','#F0EBD5'],['気配の色','#CEE3C9'],['名残の色','#BEE4DD'],['撫子色','#E2BDC4'],['苺色','#CA6B7C']];
+const NEU=[['白','#FFFFFF'],['墨','#2E2A2B']];
+const SIZES={'4:5':[1080,1350],'3:4':[1080,1440],'1:1':[1080,1080],'9:16':[1080,1920],'16:9':[1920,1080]};
+const SAMPLE=`窗外的雨終於停了。她把傘靠在門邊，水珠沿著傘骨一顆一顆滑下來，在木地板上積成小小的圓。
+「你又沒帶傘出門。」他從廚房探出頭，手裡還拿著冒著熱氣的杯子。
+她沒有回答，只是把淋濕的信封放到桌上。封口的蠟印有些暈開了，但上面的字還看得清楚——**給三年後的你**。
+「這是……」他放下杯子，聲音忽然輕了下來。
+「我在舊書店的櫃子裡找到的。」她說，「是我自己的字跡，可是我完全不記得寫過。」
+屋裡安靜得只剩下時鐘的聲音。他伸手碰了碰信封的邊角，像是怕它會碎掉。
+**要打開嗎？**
+她想了很久，久到窗外的天色都亮了一些，才終於點頭。`;
+const SAMPLE2=`信紙只有一張，摺痕很深。第一行寫著：**如果你讀到這封信，代表你終於回到了這裡。**
+她的手指停在那一行字上，好一陣子都沒有往下讀。`;
+const DEF={segs:[{head:'',text:SAMPLE},{head:'信',text:SAMPLE2}],segNew:true,title:'雨停之後',sub:'第一章',titleAll:false,titleScale:1.6,preset:'4:5',w:1080,h:1350,padX:110,padY:130,
+ font:'serif',hlStyle:'color',size:40,lh:1.9,pg:0.5,indent:true,justify:true,hlBold:false,
+ bg:'#F0EBD5',text:'#3A3334',hl:'#CA6B7C',titleColor:'#CA6B7C',panelColor:'#FFFFFF',
+ imgOp:35,imgFit:'cover',imgZoom:100,imgX:50,imgY:50,panel:false,panelOp:55,frame:false,bar:'bottom',pageNum:true,footer:'',prefix:'story'};
+const STYLE_KEYS=Object.keys(DEF).filter(k=>!['segs','title','sub','prefix'].includes(k));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S=Object.assign(clone(DEF),LS.get('sc.s',{}));
+if(typeof S.story==='string'){if(S.story.trim()&&!LS.get('sc.s',{}).segs)S.segs=[{head:'',text:S.story}];delete S.story}
+if(!Array.isArray(S.segs)||!S.segs.length)S.segs=clone(DEF.segs);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function segList(){
+  const n=S.segs.length;
+  $('#segs').innerHTML=S.segs.map((g,i)=>`<div class="seg"><div class="sh"><b>第 ${i+1} 段</b><span class="sp" data-sp="${i}"></span><span class="sb">
+  <button class="ghost sm" data-mv="${i}" data-dir="-1" ${i?'':'disabled'} aria-label="第 ${i+1} 段上移">↑</button>
+  <button class="ghost sm" data-mv="${i}" data-dir="1" ${i<n-1?'':'disabled'} aria-label="第 ${i+1} 段下移">↓</button>
+  <button class="ghost sm" data-rm="${i}" ${n>1?'':'disabled'}>刪除</button></span></div>
+  <input type="text" placeholder="小標（可留空）" value="${esc(g.head||'')}" data-seg="${i}" data-sf="head" aria-label="第 ${i+1} 段小標">
+  <textarea data-seg="${i}" data-sf="text" spellcheck="false" placeholder="在這裡貼上這一段的劇情" aria-label="第 ${i+1} 段劇情">${esc(g.text||'')}</textarea></div>`).join('');
+  spanLabels();
+}
+let spans=[];
+function spanLabels(){document.querySelectorAll('[data-sp]').forEach(el=>{const s=spans[+el.dataset.sp];el.textContent=!s?'（空白）':s[0]===s[1]?`第 ${s[0]+1} 張`:`第 ${s[0]+1}–${s[1]+1} 張`})}
+let saved=LS.get('sc.colors',[]);
+let presets=LS.get('sc.presets',[]);
+let img=null;
+
+const toastEl=$('#toast');let tt;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)}
+
+/* ---------- UI sync ---------- */
+const FMT={titleScale:v=>v.toFixed(1)+'×',padX:v=>v+'px',padY:v=>v+'px',size:v=>v+'px',lh:v=>v.toFixed(2),pg:v=>v.toFixed(1)+' 字',imgOp:v=>v+'%',imgZoom:v=>v+'%',imgX:v=>v+'%',imgY:v=>v+'%',panelOp:v=>v+'%'};
+function outs(){document.querySelectorAll('[data-o]').forEach(o=>{const k=o.dataset.o;o.textContent=FMT[k]?FMT[k](+S[k]):S[k]})}
+function syncUI(){document.querySelectorAll('[data-k]').forEach(el=>{const v=S[el.dataset.k];if(el.type==='checkbox')el.checked=!!v;else el.value=v});outs();swatches()}
+function swHTML(k){
+  const cur=String(S[k]).toUpperCase();
+  const chip=(hex,name,del)=>`<span class="chipw"><button class="chip${hex.toUpperCase()===cur?' on':''}" data-set="${k}" data-hex="${hex}" style="background:${hex}" title="${name} ${hex}" aria-label="${name} ${hex}"></button>${del?`<button class="x" data-del="${hex}" aria-label="刪除 ${hex}">×</button>`:''}</span>`;
+  return `<div class="chips">${PAL.map(p=>chip(p[1],p[0])).join('')}${NEU.map(p=>chip(p[1],p[0])).join('')}${saved.map(h=>chip(h,'自訂',1)).join('')}</div>
+  <div class="pick"><input type="color" value="${cur}" data-pick="${k}" aria-label="自選顏色"><input type="text" class="hex" value="${cur}" data-hexin="${k}" maxlength="7" aria-label="色碼"><button class="ghost" data-save="${k}">＋ 存這個色</button></div>`;
+}
+function swatches(){document.querySelectorAll('.sw').forEach(d=>d.innerHTML=swHTML(d.dataset.c))}
+function presetList(){$('#plist').innerHTML=presets.map((p,i)=>`<span><button data-pa="${i}">${p.name.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}</button><button data-pd="${i}" aria-label="刪除">×</button></span>`).join('')||'<span class="note" style="border:0">還沒有存過風格</span>'}
+
+function commit(){LS.set('sc.s',S);schedule()}
+document.addEventListener('input',e=>{
+  const el=e.target,k=el.dataset.k;
+  if(el.dataset.seg!==undefined){const g=S.segs[+el.dataset.seg];if(g){g[el.dataset.sf]=el.value;commit()}return}
+  if(k){
+    let v=el.type==='checkbox'?el.checked:(el.type==='range'||el.type==='number')?Number(el.value):el.value;
+    if(k==='w'||k==='h'){if(!(v>=300&&v<=4000))return;S.preset='custom';$('#preset').value='custom'}
+    S[k]=v;
+    if(k==='preset'&&SIZES[v]){[S.w,S.h]=SIZES[v];$('#w').value=S.w;$('#h').value=S.h}
+    outs();commit();return;
+  }
+  if(el.dataset.pick){const c=el.dataset.pick;S[c]=el.value.toUpperCase();el.nextElementSibling.value=S[c];commit()}
+  if(el.dataset.hexin){let v=el.value.trim();if(v[0]!=='#')v='#'+v;if(/^#[0-9a-f]{6}$/i.test(v)){S[el.dataset.hexin]=v.toUpperCase();el.previousElementSibling.value=v;commit()}}
+});
+document.addEventListener('change',e=>{if(e.target.dataset.pick||e.target.dataset.hexin)swatches()});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.set){S[d.set]=d.hex.toUpperCase();swatches();commit()}
+  else if(d.del){saved=saved.filter(h=>h!==d.del);LS.set('sc.colors',saved);swatches()}
+  else if(d.save){const h=String(S[d.save]).toUpperCase();if([...PAL,...NEU].some(p=>p[1]===h)||saved.includes(h)){toast('這個顏色已經在色票裡了');return}saved.push(h);if(saved.length>30)saved.shift();LS.set('sc.colors',saved);swatches();toast('已存入色票 '+h)}
+  else if(d.pa!==undefined){const p=presets[+d.pa];if(p){STYLE_KEYS.forEach(k=>{if(k in p.s)S[k]=p.s[k]});syncUI();commit();toast('已套用「'+p.name+'」')}}
+  else if(d.pd!==undefined){presets.splice(+d.pd,1);LS.set('sc.presets',presets);presetList()}
+  else if(d.mv!==undefined){const i=+d.mv,j=i+(+d.dir);if(j<0||j>=S.segs.length)return;[S.segs[i],S.segs[j]]=[S.segs[j],S.segs[i]];segList();commit();const t=document.querySelector(`[data-mv="${j}"][data-dir="${d.dir}"]`)||document.querySelector(`[data-mv="${j}"]`);t&&!t.disabled&&t.focus()}
+  else if(d.rm!==undefined){if(!d.arm){b.dataset.arm='1';b.textContent='確定刪除？';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='刪除'}},3000);return}
+    S.segs.splice(+d.rm,1);segList();commit();toast('已刪除一段')}
+  else if(d.one!==undefined){const i=[...$('#pages').children].indexOf(b.closest('.pg'));saveOne(i)}
+});
+$('#psave').onclick=()=>{const n=$('#pname').value.trim()||('風格 '+(presets.length+1));const s={};STYLE_KEYS.forEach(k=>s[k]=S[k]);presets.push({name:n,s});LS.set('sc.presets',presets);$('#pname').value='';presetList();toast('已存成「'+n+'」')};
+let resetArm=false;$('#reset').onclick=e=>{if(!resetArm){resetArm=true;e.target.textContent='再按一次確認恢復';setTimeout(()=>{resetArm=false;e.target.textContent='恢復預設設定'},3000);return}const keep={segs:S.segs,title:S.title,sub:S.sub,prefix:S.prefix};S=Object.assign(clone(DEF),keep);syncUI();commit();resetArm=false;e.target.textContent='恢復預設設定';toast('已恢復預設（劇情保留）')};
+
+/* ---------- background image ---------- */
+function setImg(src,persist){
+  const im=new Image();im.onload=()=>{
+    const max=2400,sc=Math.min(1,max/Math.max(im.width,im.height));
+    if(persist&&sc<1||persist&&src.length>3e6){const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);src=c.toDataURL('image/jpeg',.88);const im2=new Image();im2.onload=()=>{img=im2;after()};im2.src=src}else{img=im;after()}
+    function after(){if(persist&&!LS.set('sc.img',src))toast('圖片太大，重新整理後要再上傳一次');showImg(src);schedule()}
+  };im.src=src;
+}
+function showImg(src){$('#dropTxt').innerHTML=src?`<img src="${src}" alt="">點這裡更換圖片`:'點這裡上傳圖片（或拖曳進來）';$('#rmImg').hidden=!src}
+function readFile(f){if(!f||!f.type.startsWith('image/'))return;const r=new FileReader();r.onload=()=>setImg(r.result,true);r.readAsDataURL(f)}
+$('#file').onchange=e=>readFile(e.target.files[0]);
+const drop=$('#drop');drop.ondragover=e=>{e.preventDefault()};drop.ondrop=e=>{e.preventDefault();readFile(e.dataTransfer.files[0])};
+$('#rmImg').onclick=()=>{img=null;LS.del('sc.img');$('#file').value='';showImg(null);schedule()};
+
+/* ---------- layout engine ---------- */
+const NO_START='，。、．・：；！？）」』】〕〉》’”…—～ー々,.!?;:)]}%';
+const NO_END='（「『【〔〈《‘“([{';
+const SERIF='"Noto Serif TC","Songti TC","PMingLiU",serif',SANS='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+const FONTS={serif:SERIF,sans:SANS,chironsung:'"Chiron Sung HK",'+SERIF,cactus:'"Cactus Classical Serif",'+SERIF,chironhei:'"Chiron Hei HK",'+SANS,choco:'"Chocolate Classical Sans",'+SANS,wenkai:'"LXGW WenKai TC",'+SERIF,iansui:'"Iansui",'+SANS,huninn:'"Huninn",'+SANS};
+const fam=()=>FONTS[S.font]||SERIF;
+const F=(b,sz)=>`${b?700:400} ${sz}px ${fam()}`;
+function parse(text){
+  const out=[];
+  for(const raw of String(text).replace(/\r/g,'').split('\n')){
+    const line=raw.trim();if(!line)continue;
+    if(/^={3,}$/.test(line)){out.push({br:1});continue}
+    const units=[];line.split('**').forEach((p,i)=>{const hl=i%2===1;for(const m of p.matchAll(/[A-Za-z0-9À-ÿ'’]+|./gsu))units.push({t:m[0],hl})});
+    out.push({units});
+  }
+  return out;
+}
+function wrap(ctx,units,maxW,ind){
+  const lines=[];let cur=[],w=0,first=true;
+  const lim=()=>maxW-(first&&S.indent?ind:0);
+  const push=()=>{lines.push({u:cur,w,ind:first});first=false;cur=[];w=0};
+  for(const u of units){
+    ctx.font=F(u.hl&&S.hlBold,S.size);u.w=ctx.measureText(u.t).width;
+    if(!cur.length&&u.t===' '&&!first)continue;
+    if(w+u.w>lim()+0.5&&cur.length){
+      if(NO_START.includes(u.t)){cur.push(u);w+=u.w;push();continue}
+      const carry=[];while(cur.length>1&&NO_END.includes(cur[cur.length-1].t)){const c=cur.pop();w-=c.w;carry.unshift(c)}
+      push();cur=carry;w=carry.reduce((a,c)=>a+c.w,0);
+      if(!cur.length&&u.t===' ')continue;
+    }
+    cur.push(u);w+=u.w;
+  }
+  if(cur.length)push();
+  if(lines.length)lines[lines.length-1].last=true;
+  return lines;
+}
+const hasTitle=pi=>(S.title||S.sub)&&(pi===0||S.titleAll);
+function titleH(){const ts=S.size*S.titleScale,ss=S.size*.72;return (S.title?ts*1.45:0)+(S.sub?ss*1.9:0)+S.size*1.1}
+function paginate(ctx){
+  const cw=S.w-2*S.padX,lh=S.size*S.lh,gap=S.size*S.pg;
+  const bottom=S.h-S.padY-((S.pageNum||S.footer)?S.size*1.5:0);
+  const top=pi=>S.padY+(hasTitle(pi)?titleH():0);
+  const pages=[],sp=[];let page=[],y=top(0);
+  const np=()=>{pages.push(page);page=[];y=top(pages.length)};
+  S.segs.forEach((g,si)=>{
+    if(si>0&&S.segNew&&page.length)np();
+    let start=-1;const mark=()=>{if(start<0)start=pages.length};
+    const head=String(g.head||'').trim();
+    if(head){const hh=S.size*2.3;if(y+hh+lh>bottom+.5&&page.length)np();mark();page.push({head,y,h:hh});y+=hh}
+    for(const b of parse(g.text||'')){
+      if(b.br){if(page.length)np();continue}
+      for(const L of wrap(ctx,b.units,cw,S.size*2)){
+        if(y+lh>bottom+.5&&page.length)np();
+        mark();L.y=y;page.push(L);y+=lh;
+      }
+      y+=gap;
+    }
+    sp.push(start<0?null:[start,pages.length]);
+  });
+  if(page.length||!pages.length)pages.push(page);
+  spans=sp;
+  return pages;
+}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function draw(cv,lines,pi,total){
+  const W=S.w,H=S.h;if(cv.width!==W)cv.width=W;if(cv.height!==H)cv.height=H;
+  const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;
+  c.fillStyle=S.bg;c.fillRect(0,0,W,H);
+  if(img){const iw=img.naturalWidth,ih=img.naturalHeight;const s=(S.imgFit==='cover'?Math.max(W/iw,H/ih):Math.min(W/iw,H/ih))*S.imgZoom/100;const dw=iw*s,dh=ih*s;
+    c.globalAlpha=S.imgOp/100;c.drawImage(img,(W-dw)*S.imgX/100,(H-dh)*S.imgY/100,dw,dh);c.globalAlpha=1}
+  if(S.panel){const mx=S.padX*.5,my=S.padY*.55;c.globalAlpha=S.panelOp/100;c.fillStyle=S.panelColor;rr(c,mx,my,W-2*mx,H-2*my,S.size*.6);c.fill();c.globalAlpha=1}
+  if(S.frame){const m=Math.min(S.padX,S.padY)*.3;c.globalAlpha=.55;c.strokeStyle=S.hl;c.lineWidth=Math.max(2,W/540);c.strokeRect(m,m,W-2*m,H-2*m);c.globalAlpha=1}
+  const t=Math.round(Math.min(W,H)*.016),sw=W/6;
+  const ribbon=y=>PAL.forEach((p,i)=>{c.fillStyle=p[1];c.fillRect(Math.floor(i*sw),y,Math.ceil(sw)+1,t)});
+  if(S.bar==='top'||S.bar==='both')ribbon(0);
+  if(S.bar==='bottom'||S.bar==='both')ribbon(H-t);
+  c.textBaseline='middle';
+  if(hasTitle(pi)){let y=S.padY;c.textAlign='center';
+    if(S.title){const ts=S.size*S.titleScale;c.font=F(true,ts);c.fillStyle=S.titleColor;c.fillText(S.title,W/2,y+ts*.62,W-2*S.padX);y+=ts*1.45}
+    if(S.sub){const ss=S.size*.72;c.font=F(false,ss);c.fillStyle=S.text;c.globalAlpha=.7;c.fillText('— '+S.sub+' —',W/2,y+ss*.9,W-2*S.padX);c.globalAlpha=1}}
+  c.textAlign='left';const lh=S.size*S.lh;
+  for(const L of lines){
+    if(L.head){c.textAlign='center';c.font=F(true,Math.round(S.size*1.15));c.fillStyle=S.titleColor;c.fillText(L.head,W/2,L.y+L.h*.45,W-2*S.padX);c.textAlign='left';continue}
+    const ind=L.ind&&S.indent?S.size*2:0,avail=W-2*S.padX-ind;
+    let gap=0;if(S.justify&&!L.last&&L.u.length>1&&L.w<avail){gap=(avail-L.w)/(L.u.length-1);if(gap>S.size*.5)gap=0}
+    let x=S.padX+ind;const cy=L.y+lh/2;
+    L.u.forEach((u,i)=>{
+      const adv=u.w+(i<L.u.length-1?gap:0);
+      if(u.hl&&S.hlStyle==='marker'){c.globalAlpha=.24;c.fillStyle=S.hl;c.fillRect(x,cy+S.size*.02,adv,S.size*.46);c.globalAlpha=1}
+      if(u.hl&&S.hlStyle==='under'){c.fillStyle=S.hl;c.fillRect(x,cy+S.size*.62,adv,Math.max(2,S.size*.07))}
+      c.font=F(u.hl&&S.hlBold,S.size);c.fillStyle=u.hl?S.hl:S.text;c.fillText(u.t,x,cy);x+=adv;
+    });
+  }
+  const parts=[];if(S.footer)parts.push(S.footer);if(S.pageNum)parts.push(`${pi+1} / ${total}`);
+  if(parts.length){c.textAlign='center';c.font=F(false,Math.round(S.size*.55));c.fillStyle=S.text;c.globalAlpha=.6;c.fillText(parts.join('　·　'),W/2,H-S.padY-S.size*.35,W-2*S.padX);c.globalAlpha=1}
+}
+
+/* ---------- render ---------- */
+let tok=0,timer,blobs=[];
+function schedule(){clearTimeout(timer);timer=setTimeout(render,120)}
+async function render(){
+  const my=++tok;const all=S.segs.map(g=>(g.head||'')+(g.text||'')).join('');const txt=all+S.title+S.sub+S.footer+'0123456789/·—';
+  try{await Promise.all([document.fonts.load(F(false,S.size),txt),document.fonts.load(F(true,S.size),S.title+all)])}catch(e){}
+  if(my!==tok)return;
+  const pages=paginate($('#meas').getContext('2d'));
+  const box=$('#pages');
+  while(box.children.length>pages.length)box.lastElementChild.remove();
+  while(box.children.length<pages.length){const f=document.createElement('figure');f.className='pg';f.innerHTML='<canvas></canvas><figcaption><span class="n"></span><button class="ghost" data-one>存這張</button></figcaption>';box.appendChild(f)}
+  pages.forEach((p,i)=>{const f=box.children[i];draw(f.querySelector('canvas'),p,i,pages.length);f.querySelector('.n').textContent=`第 ${i+1} 張 · ${S.w}×${S.h}`});
+  $('#count').textContent=pages.length;spanLabels();$('.jump').textContent=`看預覽 ${pages.length} 張 ↓`;
+  blobs=[];prepBlobs(my);
+}
+const canvases=()=>[...document.querySelectorAll('#pages canvas')];
+const blobOf=cv=>new Promise(r=>cv.toBlob(r,'image/png'));
+async function prepBlobs(my){await new Promise(r=>setTimeout(r,400));if(my!==tok)return;const out=[];for(const cv of canvases()){out.push(await blobOf(cv));if(my!==tok)return}blobs=out}
+const fname=i=>`${(S.prefix||'story').replace(/[\\/:*?"<>|#&'\s]+/g,'_')}_${String(i+1).padStart(2,'0')}.png`;
+document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',schedule);
+
+/* ---------- export ---------- */
+let dl=null;
+(async()=>{try{if(window.claude&&typeof claude.use==='function'){dl=await claude.use('downloads')}}catch(e){}
+  if(!dl&&navigator.canShare&&!window.claude)$('#share').hidden=false;
+  if(!dl&&window.claude)$('#hint').textContent='這個預覽視窗可能擋下載；放到你自己的網站上就能正常存圖。';})();
+async function save(blob,name){
+  if(dl){try{await dl.save({filename:name,data:blob});return true}catch(e){toast(e&&e.code==='declined'?'已取消':'沒有存成功（'+(e&&e.code||'錯誤')+'）');return false}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return true;
+}
+async function saveOne(i){const cv=canvases()[i];if(!cv)return;const b=blobs[i]||await blobOf(cv);if(await save(b,fname(i))&&!dl)toast('已下載 '+fname(i))}
+$('#each').onclick=async()=>{const cvs=canvases();for(let i=0;i<cvs.length;i++){const b=blobs[i]||await blobOf(cvs[i]);if(!await save(b,fname(i)))return;await new Promise(r=>setTimeout(r,dl?100:350))}toast(`已存 ${cvs.length} 張`)};
+function loadZip(){return window.JSZip?Promise.resolve(window.JSZip):new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=()=>res(window.JSZip);s.onerror=rej;document.head.appendChild(s)})}
+$('#zip').onclick=async e=>{const b=e.target;b.disabled=true;b.textContent='打包中…';
+  try{const Z=await loadZip();const z=new Z();const cvs=canvases();for(let i=0;i<cvs.length;i++)z.file(fname(i),blobs[i]||await blobOf(cvs[i]));
+    const blob=await z.generateAsync({type:'blob'});if(await save(blob,`${(S.prefix||'story').replace(/[\\/:*?"<>|#&'\s]+/g,'_')}.zip`)&&!dl)toast('ZIP 已下載')}
+  catch(err){toast('打包失敗，請改用逐張下載')}
+  b.disabled=false;b.textContent='全部存成 ZIP'};
+$('#share').onclick=async()=>{try{const cvs=canvases();const bl=blobs.length===cvs.length?blobs:await Promise.all(cvs.map(blobOf));const files=bl.map((b,i)=>new File([b],fname(i),{type:'image/png'}));
+  if(navigator.canShare({files}))await navigator.share({files});else toast('這個瀏覽器不支援分享圖片，請用下載')}catch(e){if(e&&e.name!=='AbortError')toast('分享失敗，請再按一次')}};
+
+/* ---------- init ---------- */
+$('#addSeg').onclick=()=>{S.segs.push({head:'',text:''});segList();commit();const ts=document.querySelectorAll('#segs textarea');const t=ts[ts.length-1];t.scrollIntoView({block:'center',behavior:'smooth'});t.focus({preventScroll:true})};
+syncUI();segList();presetList();
+const sImg=LS.get('sc.img',null);if(sImg)setImg(sImg,false);
+render();
+}
+</script>
+</body>
+</html>
