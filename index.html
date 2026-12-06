@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TUMI 書籤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: soft, light, gentle — a personal index, not a dashboard
+   IDEA: a stationery index book with ribbon tabs in the TUMI palette
+   PICTURE: the list itself; a six-colour ribbon strip as the masthead
+   COLOUR+TYPE: 灰桜 ground, 苺色 accent, mint/aqua/cream as section ribbons; Cormorant + Noto Sans TC
+   LAYOUT: modest title, search, then ribbon-tabbed sections in a responsive grid */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf6f6,#241b1e);--card:light-dark(#ffffff,#2f2428);--ink:light-dark(#3a2f31,#f3e8ea);--soft:light-dark(#8a7a7d,#bfaeb2);--line:light-dark(#efe3e4,#3d3034);
+--sakura:#EDDADD;--neri:#F0EBD5;--kehai:#CEE3C9;--nagori:#BEE4DD;--nade:#E2BDC4;--ichigo:#CA6B7C}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.ribbon{display:grid;grid-template-columns:repeat(6,1fr);height:14px}
+.ribbon i{display:block}
+header{padding:40px 0 22px;text-align:center}
+.kicker{font:500 13px/1 "Noto Sans TC",sans-serif;color:var(--soft);letter-spacing:.3em}
+h1{font:600 clamp(44px,9vw,72px)/1.05 "Cormorant Garamond",Georgia,serif;margin:10px 0 6px;letter-spacing:.12em}
+.sub{color:#a08a5a;margin:0;font-size:15px;letter-spacing:.2em}
+:root[data-theme=dark] .sub{color:#d8c79a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sub{color:#d8c79a}}
+.search{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 14px}
+.search label{position:absolute;left:-9999px}
+.search input{width:100%;font:16px "Noto Sans TC",sans-serif;padding:13px 18px 13px 44px;border-radius:999px;border:1.5px solid var(--nade);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23CA6B7C' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='M13 13l4 4'/%3E%3C/svg%3E") no-repeat 17px center;color:var(--ink);outline:none}
+.search input:focus{border-color:var(--ichigo);box-shadow:0 0 0 4px color-mix(in srgb,var(--ichigo) 18%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:center}
+.chips button{font:500 14px "Noto Sans TC",sans-serif;border:0;border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.chips button[aria-pressed=true]{background:var(--ichigo);color:#fff;box-shadow:none}
+.chips button:focus-visible,.item:focus-visible{outline:3px solid var(--ichigo);outline-offset:2px}
+</style>
+<div class="ribbon" aria-hidden="true"><i style="background:var(--sakura)"></i><i style="background:var(--neri)"></i><i style="background:var(--kehai)"></i><i style="background:var(--nagori)"></i><i style="background:var(--nade)"></i><i style="background:var(--ichigo)"></i></div>
+<div class="wrap">
+<header>
+  <div class="kicker">MY THREADS INDEX</div>
+  <h1>TUMI</h1>
+  <p class="sub">薄い・軽い・柔らかな・穏やかな</p>
+</header>
+<div class="search">
+  <label for="q">搜尋書籤</label>
+  <input id="q" type="search" placeholder="搜尋：白貂、集中、倒數…" autocomplete="off">
+  <div class="chips" id="chips"></div>
+</div>
+</div>
+
+<style>
+main{padding:8px 0 56px}
+.sec{margin-top:26px}
+.sec h2{display:inline-flex;align-items:center;gap:10px;font:700 17px/1 "Noto Sans TC",sans-serif;margin:0 0 12px;padding:9px 18px 9px 14px;border-radius:0 999px 999px 0;background:var(--c);color:#3a2f31}
+.sec h2 small{font-weight:500;font-size:13px;opacity:.7}
+.sec.ichigo h2{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.item{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);transition:transform .15s,box-shadow .15s}
+.item:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px var(--c),0 6px 16px -10px var(--ichigo)}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--c)}
+.sec.sakura .dot,.sec.neri .dot{box-shadow:inset 0 0 0 1.5px var(--nade)}
+.name{flex:1;font-weight:500;overflow-wrap:anywhere}
+.go{flex:none;color:var(--ichigo);font-size:18px;line-height:1}
+.off .item{opacity:.55}
+.off .name::after{content:"停用";margin-left:8px;font-size:12px;font-weight:500;padding:2px 8px;border-radius:999px;background:var(--line);color:var(--soft);white-space:nowrap}
+.empty{text-align:center;color:var(--soft);padding:40px 0}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:0 0 32px}
+mark{background:color-mix(in srgb,var(--ichigo) 25%,transparent);color:inherit;border-radius:3px}
+</style>
+<main class="wrap" id="list"></main>
+<footer class="wrap">點一下就直達那則脆 ♡</footer>
+
+<script>
+{
+const U='https://www.threads.com/@daddys_little_bunny1029/post/';
+const S=[
+ {t:'置頂',c:'ichigo',items:[
+  ['主頁','https://www.threads.com/@daddys_little_bunny1029'],
+  ['2026自介',U+'DVYjjjAEs5n'],
+  ['murmur集中',U+'DWMVoeQEqs7'],
+ ]},
+ {t:'日常・MUR',c:'nade',items:[
+  ['減肥紀錄',U+'DI21dbESC9P'],
+  ['友列捏兔彌',U+'DVivBJmkoay'],
+  ['雙人圖樓（二）',U+'DVf4yJ-kklj'],
+  ['遊戲MUR','https://www.threads.com/share/GFxd_n989/'],
+  ['曼達洛人MUR',U+'DciiwntErni'],
+ ]},
+ {t:'角色串',c:'nagori',items:[
+  ['白貂串4',U+'DVyIVxJEoGP'],
+  ['江知景串',U+'DNVkkLNSno1'],
+  ['老虎大人串',U+'DPa4BmSklfT'],
+  ['邵以珩集中串',U+'DXzVb73EoSB'],
+  ['懷凌集中串',U+'DT5S0NQEsUK'],
+  ['方別序集中串',U+'DUf9gHpkt6W'],
+  ['林川野集中',U+'DY4N71rEqhg'],
+  ['琴律萬聖節集中','https://www.threads.com/share/CPsZg5Wuo_'],
+  ['伊爾卡的裂空集中','https://www.threads.com/share/EAKTwhBUX'],
+  ['彌洲25日倒數計畫','https://www.threads.com/share/Fy7Q4PQM0'],
+ ]},
+ {t:'白貂專區',c:'kehai',items:[
+  ['白貂手機咒語集中',U+'DPvFuHrklM9'],
+  ['白貂聖誕集中',U+'DSaD3rTkta_'],
+  ['白貂育兒樓',U+'DJraFs4Sz7v'],
+  ['260314白情集中',U+'DV3urqSkmjW'],
+  ['白貂 GPT多宮格/IG集中',U+'DXvcOU_ksHw'],
+  ['白貂婚紗樓','https://www.threads.com/share/Es3ofMRms/'],
+  ['2026降臨日曆倒數','https://www.threads.com/share/EMl9fnmxw'],
+  ['2026禮物倒數計畫','https://www.threads.com/share/QzzOAhAPE'],
+ ]},
+ {t:'創作・收藏',c:'neri',items:[
+  ['育兒咒語樓',U+'DJoliejhU_4'],
+  ['捏圖/開圖練習中',U+'DVrLi0_kinB'],
+  ['委託集中','https://www.threads.com/share/E93YuVkmt/'],
+  ['古古集中','https://www.threads.com/share/D8fzrs7BO/'],
+  ['遊戲集中','https://www.threads.com/share/JH6X76x0O/'],
+ ]},
+ {t:'舊樓',c:'sakura',off:true,items:[
+  ['pc捏圖（一）',U+'DK05dJbSKOE'],
+  ['雙人圖樓（一）',U+'DMc1c4CSWfN'],
+ ]},
+];
+const esc=s=>s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const list=document.getElementById('list'),q=document.getElementById('q'),chips=document.getElementById('chips');
+let cur='全部';
+const cats=['全部',...S.map(s=>s.t)];
+const drawChips=()=>{chips.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join('')};
+const hi=(name,k)=>{if(!k)return esc(name);const i=name.toLowerCase().indexOf(k);if(i<0)return esc(name);return esc(name.slice(0,i))+'<mark>'+esc(name.slice(i,i+k.length))+'</mark>'+esc(name.slice(i+k.length))};
+const draw=()=>{
+ const k=q.value.trim().toLowerCase();
+ const html=S.filter(s=>cur==='全部'||s.t===cur).map(s=>{
+  const its=s.items.filter(([n])=>!k||n.toLowerCase().includes(k));
+  if(!its.length)return'';
+  return `<section class="sec ${s.c}${s.off?' off':''}" style="--c:var(--${s.c})"><h2>${esc(s.t)} <small>${its.length}</small></h2><div class="grid">${its.map(([n,u])=>`<a class="item" href="${esc(u)}" target="_blank" rel="noopener"><span class="dot"></span><span class="name">${hi(n,k)}</span><span class="go" aria-hidden="true">›</span></a>`).join('')}</div></section>`;
+ }).join('');
+ list.innerHTML=html||'<p class="empty">找不到這個書籤 ˘ᵕ˘</p>';
+};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;drawChips();draw()});
+q.addEventListener('input',draw);
+drawChips();draw();
+}
+</script>
+</body>
+</html>
