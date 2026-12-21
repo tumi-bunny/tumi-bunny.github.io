@@ -432,13 +432,25 @@ document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',s
 let dl=null;
 (async()=>{try{if(window.claude&&typeof claude.use==='function'){dl=await claude.use('downloads')}}catch(e){}
   if(!dl&&navigator.canShare&&!window.claude)$('#share').hidden=false;
+  if(dl)$('#hint').textContent='在 Claude 裡存圖，每個檔案都要按一次同意；張數多時用「全部存成 ZIP」只要按一次。';
   if(!dl&&window.claude)$('#hint').textContent='這個預覽視窗可能擋下載；放到你自己的網站上就能正常存圖。';})();
 async function save(blob,name){
-  if(dl){try{await dl.save({filename:name,data:blob});return true}catch(e){toast(e&&e.code==='declined'?'已取消':'沒有存成功（'+(e&&e.code||'錯誤')+'）');return false}}
+  if(dl){
+    for(let n=0;n<6;n++){
+      try{await dl.save({filename:name,data:blob});return true}
+      catch(e){const c=e&&e.code;
+        if(c==='rate_limited'){toast('存太快了，等一下自動再試…');await new Promise(r=>setTimeout(r,1500*(n+1)));continue}
+        toast(c==='declined'?'已取消':c==='unavailable'||c==='host_unavailable'?'這裡不能存檔，請到網站版存圖':'沒有存成功（'+(c||'錯誤')+'）');return false}
+    }
+    toast('存檔被擋住了，請等幾秒再按，或改用「全部存成 ZIP」');return false;
+  }
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);return true;
 }
 async function saveOne(i){const cv=canvases()[i];if(!cv)return;const b=blobs[i]||await blobOf(cv);if(await save(b,fname(i))&&!dl)toast('已下載 '+fname(i))}
-$('#each').onclick=async()=>{const cvs=canvases();for(let i=0;i<cvs.length;i++){const b=blobs[i]||await blobOf(cvs[i]);if(!await save(b,fname(i)))return;await new Promise(r=>setTimeout(r,dl?100:350))}toast(`已存 ${cvs.length} 張`)};
+let busy=false;
+$('#each').onclick=async e=>{if(busy)return;busy=true;const btn=e.currentTarget;const cvs=canvases();
+  try{for(let i=0;i<cvs.length;i++){btn.textContent=`存第 ${i+1}/${cvs.length} 張…`;const b=blobs[i]||await blobOf(cvs[i]);if(!await save(b,fname(i)))return;await new Promise(r=>setTimeout(r,dl?900:350))}toast(`已存 ${cvs.length} 張`)}
+  finally{busy=false;btn.textContent='逐張下載'}};
 function loadZip(){return window.JSZip?Promise.resolve(window.JSZip):new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=()=>res(window.JSZip);s.onerror=rej;document.head.appendChild(s)})}
 $('#zip').onclick=async e=>{const b=e.target;b.disabled=true;b.textContent='打包中…';
   try{const Z=await loadZip();const z=new Z();const cvs=canvases();for(let i=0;i<cvs.length;i++)z.file(fname(i),blobs[i]||await blobOf(cvs[i]));
