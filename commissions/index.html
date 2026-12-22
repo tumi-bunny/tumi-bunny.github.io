@@ -47,8 +47,18 @@ textarea{min-height:96px;resize:vertical}
 </style>
 <header class="hd">
   <div><em>Commission Ledger</em><h1>委託收藏冊</h1></div>
-  <p class="lock">資料和圖片只存在這台裝置的瀏覽器裡，不會上傳到任何伺服器，也不會經過 AI。換裝置請用「設定與備份」匯出、匯入。</p>
+  <div class="hr"><p class="lock">圖片只存在你自己的 Google 雲端硬碟（私人資料夾）和你的裝置，網站本身沒有任何圖，也不會經過 AI。</p>
+  <button type="button" class="cloud" id="cloud" data-s="off"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.1 9.1 4.5 4.5 0 0 0 7 18z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span id="cloudTxt">只存在這台裝置</span></button></div>
 </header>
+<style>
+.hr{display:grid;gap:8px;justify-items:end}
+.cloud{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-size:14px;color:var(--mute)}
+.cloud[data-s=ok]{color:#3F7A52;border-color:#BFDCC6}
+.cloud[data-s=login],.cloud[data-s=error]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.cloud[data-s=syncing] svg{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+@media(max-width:700px){.hr{justify-items:start}}
+</style>
 <div class="rib" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <nav class="tabs" aria-label="分頁">
   <a href="#list" data-tab="list">委託列表</a>
@@ -218,13 +228,28 @@ table.led{border-collapse:collapse;width:100%;min-width:1180px;font-size:14.5px}
 </style>
 <section data-view="settings" aria-label="設定與備份" hidden>
   <div class="set">
+    <div class="card" id="cloudCard"><h2>Google 雲端硬碟同步</h2>
+      <div id="cloudBody"></div>
+      <details id="howto" style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center">第一次設定：怎麼拿到「用戶端 ID」（約 10–15 分鐘，只要做一次）</summary>
+        <ol style="padding-left:1.3em;display:grid;gap:8px;margin:10px 0">
+          <li>打開 <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">console.cloud.google.com</a>，用你平常的 Google 帳號登入，第一次會要你同意條款。</li>
+          <li>點上方的「選取專案」→「新增專案」，名稱隨意（例如 tumi-commissions）→「建立」，建立後記得切換到這個專案。</li>
+          <li>左上角選單 →「API 和服務」→「程式庫」，搜尋 <b>Google Drive API</b> →「啟用」。</li>
+          <li>左上角選單 →「Google Auth Platform」（舊介面叫「OAuth 同意畫面」）→「開始」：應用程式名稱填「委託收藏冊」，支援信箱選自己 → 目標對象選「<b>外部</b>」→ 聯絡信箱填自己 → 勾選同意 →「建立」。</li>
+          <li>到「目標對象」→「測試使用者」→「新增使用者」，填你自己的 Gmail →「儲存」。</li>
+          <li>到「用戶端」→「建立用戶端」→ 應用程式類型選「<b>網頁應用程式</b>」→ 在「已授權的 JavaScript 來源」新增 <code>https://tumi-bunny.github.io</code> →「建立」。</li>
+          <li>複製畫面上的「用戶端 ID」（結尾是 <code>.apps.googleusercontent.com</code>），貼到上面的欄位。</li>
+        </ol>
+        <p class="lock">登入時 Google 可能會顯示「Google 尚未驗證這個應用程式」，因為這是你自己建的，按「繼續」就好。網站只會拿到「它自己建立的檔案」的權限，看不到你雲端硬碟裡的其他東西。</p>
+      </details>
+    </div>
     <div class="card"><h2>匯率（換算成台幣）</h2>
       <p class="lock">1 單位外幣 = 多少台幣。預設值是大約的數字，請依你委託當時或現在的匯率自行修改。</p>
       <div class="rates" id="rates"></div>
       <div class="btns"><button class="btn" id="saveRates">儲存匯率</button><button class="ghost" id="resetRates">恢復預設匯率</button></div>
     </div>
     <div class="card"><h2>備份與搬家</h2>
-      <p>資料只存在這台裝置的這個瀏覽器。清除瀏覽器資料、換手機或換電腦前，請先匯出備份。</p>
+      <p>開了雲端同步就不用手動搬家；這裡的 ZIP 是額外的保險，也可以在沒有雲端時用來換裝置。</p>
       <div class="btns">
         <button class="btn" id="expZip">匯出完整備份（ZIP，含圖）</button>
         <label class="ghost" style="display:inline-flex;align-items:center">匯入備份<input type="file" id="impZip" accept=".zip,application/zip" hidden></label>
@@ -232,9 +257,9 @@ table.led{border-collapse:collapse;width:100%;min-width:1180px;font-size:14.5px}
       </div>
       <p class="lock" id="usage"></p>
     </div>
-    <div class="card"><h2>清除全部資料</h2>
-      <p class="lock">會刪除這個瀏覽器裡的所有委託和圖片，無法復原。建議先匯出備份。</p>
-      <button class="ghost danger" id="wipe">清除全部資料</button>
+    <div class="card"><h2>清除這台裝置的資料</h2>
+      <p class="lock">只刪除這個瀏覽器裡的委託和圖片，並中斷這台裝置的雲端連結；Google 雲端硬碟裡的資料不受影響，重新登入就會再下載回來。沒開雲端同步的話，刪了就無法復原，請先匯出備份。</p>
+      <button class="ghost danger" id="wipe">清除這台裝置的資料</button>
     </div>
   </div>
 </section>
@@ -284,27 +309,40 @@ const PAY=['未付款','已付訂金','已付清'];
 const LIC=['可公開分享','可當頭像','需標註繪師','可商用','不可二改'];
 const TYPES=['頭像','半身','全身','Q版','雙人','多人','含背景','立繪','插圖','表情包','其他'];
 const PLATS=['X（Twitter）','Instagram','Threads','Pixiv','Skeb','米畫師','Plurk','Facebook','Discord','其他'];
-let R=[],THUMB=new Map(),rates={...DEF_RATES},dbOK=true;
+const DEFAULT_CLIENT_ID='';
+let R=[],THUMB=new Map(),rates={...DEF_RATES},ratesT=0,dbOK=true;
+let IMGMAP={},TOMBS={},TRASH=[],DIRTY=false,SYNC={},CLIENT_ID='';
 
 const toastEl=$('#toast');let tt;
 function toast(m,ms=2400){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),ms)}
-function arm(btn,label,fn){btn.addEventListener('click',async()=>{if(!btn.dataset.arm){btn.dataset.arm='1';const o=btn.textContent;btn.textContent=label;setTimeout(()=>{if(btn.dataset.arm){delete btn.dataset.arm;btn.textContent=o}},3500);return}delete btn.dataset.arm;await fn(btn)})}
+function arm(btn,label,fn){btn.addEventListener('click',async()=>{if(!btn.dataset.arm){btn.dataset.arm='1';const o=btn.textContent;btn.dataset.o=o;btn.textContent=label;setTimeout(()=>{if(btn.dataset.arm){delete btn.dataset.arm;btn.textContent=o}},3500);return}delete btn.dataset.arm;btn.textContent=btn.dataset.o;await fn(btn)})}
 
-/* ---------- IndexedDB ---------- */
+/* ---------- IndexedDB (this device's copy) ---------- */
 const DB=(()=>{let p;
   const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('tumi-commissions',1);r.onupgradeneeded=()=>{const d=r.result;['recs','imgs','thumbs','meta'].forEach(n=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:n==='meta'?'k':'id'})})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
   const rq=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
   const w=async(st,fn)=>{const d=await open();return new Promise((res,rej)=>{const t=d.transaction(st,'readwrite');fn(t.objectStore(st));t.oncomplete=()=>res();t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})};
-  return{all:async st=>rq((await open()).transaction(st).objectStore(st).getAll()),get:async(st,k)=>rq((await open()).transaction(st).objectStore(st).get(k)),
+  return{all:async st=>rq((await open()).transaction(st).objectStore(st).getAll()),keys:async st=>rq((await open()).transaction(st).objectStore(st).getAllKeys()),get:async(st,k)=>rq((await open()).transaction(st).objectStore(st).get(k)),
     put:(st,v)=>w(st,s=>s.put(v)),putMany:(st,vs)=>w(st,s=>vs.forEach(v=>s.put(v))),del:(st,k)=>w(st,s=>s.delete(k)),clear:st=>w(st,s=>s.clear())};
 })();
+const getMeta=async(k,d)=>{const m=await DB.get('meta',k);return m?m.v:d};
+const setMeta=(k,v)=>DB.put('meta',{k,v});
 async function load(){
   try{
     R=(await DB.all('recs')).sort((a,b)=>a.pos-b.pos);
     THUMB.forEach(u=>URL.revokeObjectURL(u));THUMB.clear();
     for(const t of await DB.all('thumbs'))THUMB.set(t.id,URL.createObjectURL(t.blob));
-    const m=await DB.get('meta','rates');if(m)rates={...DEF_RATES,...m.v};
+    const rr=await getMeta('rates',null);if(rr)rates={...DEF_RATES,...rr};ratesT=await getMeta('ratesT',0);
+    IMGMAP=await getMeta('imgmap',{});TOMBS=await getMeta('tombs',{});TRASH=await getMeta('trash',[]);DIRTY=await getMeta('dirty',false);SYNC=await getMeta('sync',{});
+    CLIENT_ID=(await getMeta('clientId',''))||DEFAULT_CLIENT_ID;
+    for(const k of await DB.keys('imgs'))if(!IMGMAP[k]){IMGMAP[k]={};DIRTY=true}
   }catch(e){dbOK=false;toast('這個瀏覽器無法存資料（可能是無痕模式），請換一般視窗開啟',6000)}
+}
+async function touch(){DIRTY=true;await setMeta('dirty',true);await setMeta('imgmap',IMGMAP);await setMeta('tombs',TOMBS);await setMeta('trash',TRASH);queueSync()}
+function forgetImage(id){
+  const m=IMGMAP[id];if(m){if(m.full)TRASH.push(m.full);if(m.thumb)TRASH.push(m.thumb)}delete IMGMAP[id];
+  const u=THUMB.get(id);if(u)URL.revokeObjectURL(u);THUMB.delete(id);
+  return Promise.all([DB.del('imgs',id),DB.del('thumbs',id)]);
 }
 
 /* ---------- helpers ---------- */
@@ -316,8 +354,10 @@ const fmtOrig=r=>r.amount===''||r.amount==null?'':(SYM[r.currency]||r.currency+'
 const fmtTWD=n=>'NT$'+nf(Math.round(n));
 const artistKey=r=>(r.artistAcct||r.artistName||'').trim();
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const hhmm=()=>{const d=new Date();return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 const splitChars=s=>String(s||'').split(/[,，、\/／;；]+/).map(x=>x.trim()).filter(Boolean);
 const uniq=a=>[...new Set(a.filter(Boolean))].sort((x,y)=>x.localeCompare(y,'zh-Hant'));
+const extOf=t=>({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/avif':'avif','image/heic':'heic'}[t]||'img');
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000)}
 function loadZip(){return window.JSZip?Promise.resolve(window.JSZip):new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=()=>res(window.JSZip);s.onerror=()=>rej(new Error('zip'));document.head.appendChild(s)})}
 async function makeThumb(blob){
@@ -330,10 +370,133 @@ async function makeThumb(blob){
   return new Promise(r=>c.toBlob(r,'image/jpeg',.86));
 }
 
+/* ---------- Google Drive ---------- */
+const SCOPE='https://www.googleapis.com/auth/drive.file';
+const DAPI='https://www.googleapis.com/drive/v3/files',UAPI='https://www.googleapis.com/upload/drive/v3/files';
+let gTok=null,gExp=0,gisP=null;
+const hasTok=()=>!!gTok&&Date.now()<gExp;
+function loadGIS(){return gisP||(gisP=window.google&&google.accounts&&google.accounts.oauth2?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=res;s.onerror=()=>{gisP=null;rej(new Error('gis'))};document.head.appendChild(s)}))}
+function needLogin(){const e=new Error('need-login');e.login=1;return e}
+async function gfetch(url,opt={}){
+  if(!hasTok())throw needLogin();
+  const r=await fetch(url,{...opt,headers:{...(opt.headers||{}),Authorization:'Bearer '+gTok}});
+  if(r.status===401){gTok=null;throw needLogin()}
+  if(!r.ok){let t='';try{t=(await r.text()).slice(0,160)}catch(e){}throw new Error(`Google 回應 ${r.status} ${t}`)}
+  return r;
+}
+async function findOne(tag){const q=encodeURIComponent(`appProperties has { key='tumiApp' and value='${tag}' } and trashed=false`);const j=await(await gfetch(`${DAPI}?q=${q}&spaces=drive&pageSize=10&orderBy=createdTime&fields=files(id,version)`)).json();return(j.files||[])[0]||null}
+async function createFolder(){return(await(await gfetch(`${DAPI}?fields=id`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'委託收藏冊',mimeType:'application/vnd.google-apps.folder',appProperties:{tumiApp:'commissions-root'}})})).json()).id}
+async function upload(blob,name,parent,tag){
+  const meta={name,parents:[parent],appProperties:{tumiApp:tag}};
+  try{
+    const init=await gfetch(`${UAPI}?uploadType=resumable&fields=id,version`,{method:'POST',headers:{'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':blob.type||'application/octet-stream'},body:JSON.stringify(meta)});
+    const loc=init.headers.get('Location');
+    if(loc){const r=await fetch(loc,{method:'PUT',body:blob});if(r.ok)return r.json();throw new Error('上傳失敗 '+r.status)}
+  }catch(e){if(e.login)throw e}
+  const fd=new FormData();fd.append('metadata',new Blob([JSON.stringify(meta)],{type:'application/json'}));fd.append('file',blob);
+  return(await gfetch(`${UAPI}?uploadType=multipart&fields=id,version`,{method:'POST',body:fd})).json();
+}
+const gVersion=async id=>(await(await gfetch(`${DAPI}/${id}?fields=version,trashed`)).json());
+const gJSON=async id=>(await gfetch(`${DAPI}/${id}?alt=media`)).json();
+const gBlob=async id=>(await gfetch(`${DAPI}/${id}?alt=media`)).blob();
+const gPut=async(id,obj)=>(await gfetch(`${UAPI}/${id}?uploadType=media&fields=id,version`,{method:'PATCH',headers:{'Content-Type':'application/json; charset=UTF-8'},body:JSON.stringify(obj)})).json();
+const gTrash=id=>gfetch(`${DAPI}/${id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({trashed:true})});
+
+function doLogin(){
+  if(!CLIENT_ID){toast('請先在這裡填入 Google 用戶端 ID');location.hash='#settings';return}
+  if(!(window.google&&google.accounts&&google.accounts.oauth2)){toast('Google 登入元件載入中，請再按一次');loadGIS().catch(()=>toast('無法載入 Google 登入，請檢查網路'));return}
+  setStatus('syncing','登入中…');
+  const tc=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPE,
+    callback:async r=>{if(r.error||!r.access_token){setStatus('login');toast('登入沒有完成');return}
+      gTok=r.access_token;gExp=Date.now()+(Number(r.expires_in||3600)-120)*1000;SYNC.connected=true;await setMeta('sync',SYNC);sync(true)},
+    error_callback:e=>{setStatus('login');toast(e&&e.type==='popup_closed'?'登入視窗被關掉了':'登入失敗：請允許這個網站開啟彈出視窗',4000)}});
+  tc.requestAccessToken({prompt:SYNC.connected?'':'consent'});
+}
+
+/* ---------- sync ---------- */
+let syncing=false,again=false,syncTimer=null,lastOk='';
+function setStatus(s,txt){
+  const b=$('#cloud');if(!b)return;
+  if(!s)s=!SYNC.connected?'off':!hasTok()?'login':DIRTY?'pending':'ok';
+  b.dataset.s=s;
+  $('#cloudTxt').textContent=txt||({off:'只存在這台裝置',login:'登入雲端同步',syncing:'同步中…',pending:'有變更，準備同步…',ok:lastOk?`已同步 ${lastOk}`:'已連結雲端',error:'同步失敗，點我重試'}[s]);
+  if(location.hash==='#settings')renderCloud();
+}
+$('#cloud').onclick=()=>{const s=$('#cloud').dataset.s;if(s==='off')location.hash='#settings';else if(s==='login')doLogin();else if(s==='error'||s==='pending'||s==='ok')hasTok()?sync(true):doLogin()};
+function queueSync(){setStatus();if(!SYNC.connected||!hasTok())return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>sync(),1200)}
+function mergeDocs(local,remote){
+  const tombs={...(remote.tombs||{})};for(const[k,t]of Object.entries(local.tombs||{}))tombs[k]=Math.max(t,tombs[k]||0);
+  const m=new Map();for(const r of[...(remote.recs||[]),...(local.recs||[])]){const o=m.get(r.id);if(!o||(r.updated||0)>(o.updated||0))m.set(r.id,r)}
+  const recs=[...m.values()].filter(r=>!(tombs[r.id]>=(r.updated||0)));
+  recs.sort((a,b)=>(a.pos??0)-(b.pos??0)||(a.date||'').localeCompare(b.date||''));recs.forEach((r,i)=>r.pos=i);
+  const imgmap={};for(const src of[remote.imgmap||{},local.imgmap||{}])for(const[k,v]of Object.entries(src)){const o=imgmap[k]||{};imgmap[k]={...v,...o,full:o.full||v.full,thumb:o.thumb||v.thumb}}
+  const useLocal=(local.ratesT||0)>=(remote.ratesT||0);
+  return{recs,tombs,imgmap,rates:useLocal?local.rates:remote.rates,ratesT:useLocal?local.ratesT:remote.ratesT};
+}
+async function applyDoc(d){
+  const keep=new Set(d.recs.map(r=>r.id));
+  for(const r of R)if(!keep.has(r.id))await DB.del('recs',r.id);
+  R=d.recs;await DB.putMany('recs',R);
+  TOMBS=d.tombs||{};IMGMAP=d.imgmap||{};rates={...DEF_RATES,...(d.rates||{})};ratesT=d.ratesT||0;
+  await setMeta('tombs',TOMBS);await setMeta('imgmap',IMGMAP);await setMeta('rates',rates);await setMeta('ratesT',ratesT);
+  const used=new Set(R.flatMap(r=>r.images||[]));
+  for(const id of[...THUMB.keys()])if(!used.has(id)&&!(W||[]).some(p=>p.id===id)){URL.revokeObjectURL(THUMB.get(id));THUMB.delete(id);await DB.del('thumbs',id);await DB.del('imgs',id)}
+}
+const docOf=()=>({app:'tumi-commissions',v:2,saved:new Date().toISOString(),recs:R,tombs:TOMBS,imgmap:IMGMAP,rates,ratesT});
+async function sync(manual){
+  if(!SYNC.connected)return;
+  if(syncing){again=true;return}
+  if(!hasTok()){setStatus('login');return}
+  syncing=true;setStatus('syncing');
+  try{
+    if(!SYNC.folderId){const f=await findOne('commissions-root');SYNC.folderId=f?f.id:await createFolder();await setMeta('sync',SYNC)}
+    if(!SYNC.dataId){const f=await findOne('commissions-data');if(f){SYNC.dataId=f.id;SYNC.version=null}}
+    // 1. upload images that only exist on this device
+    const pend=Object.entries(IMGMAP).filter(([,m])=>!m.full||!m.thumb);let n=0;
+    for(const[id,m]of pend){
+      const im=await DB.get('imgs',id),th=await DB.get('thumbs',id);if(!im)continue;
+      setStatus('syncing',`上傳圖片 ${++n}/${pend.length}…`);
+      if(!m.full)m.full=(await upload(im.blob,`${id}.${extOf(im.blob.type||im.type)}`,SYNC.folderId,'commissions-img')).id;
+      if(!m.thumb&&th)m.thumb=(await upload(th.blob,`${id}_縮圖.jpg`,SYNC.folderId,'commissions-thumb')).id;
+      m.type=m.type||im.type||im.blob.type;m.name=m.name||im.name||'';
+      await setMeta('imgmap',IMGMAP);
+    }
+    // 2. move deleted pictures to the Drive trash
+    while(TRASH.length){const d=TRASH[0];try{await gTrash(d)}catch(e){if(e.login)throw e}TRASH.shift();await setMeta('trash',TRASH)}
+    setStatus('syncing');
+    // 3. pull, merge, push
+    let remote=null,ver=null;
+    if(SYNC.dataId){const v=await gVersion(SYNC.dataId);if(v.trashed){SYNC.dataId=null}else{ver=v.version;if(ver!==SYNC.version)remote=await gJSON(SYNC.dataId)}}
+    if(remote){await applyDoc(mergeDocs(docOf(),remote));if(!DIRTY)SYNC.version=ver}
+    if(!SYNC.dataId){const r=await upload(new Blob([JSON.stringify(docOf())],{type:'application/json'}),'委託資料.json',SYNC.folderId,'commissions-data');SYNC.dataId=r.id;SYNC.version=r.version}
+    else if(DIRTY){const r=await gPut(SYNC.dataId,docOf());SYNC.version=r.version}
+    DIRTY=false;await setMeta('dirty',false);await setMeta('sync',SYNC);
+    lastOk=hhmm();setStatus('ok');if(manual)toast('已和 Google 雲端硬碟同步');
+    refreshView();fetchMissing();
+  }catch(e){
+    if(e.login)setStatus('login');
+    else{setStatus('error');toast('同步失敗：'+(e.message||'網路問題'),5000)}
+  }finally{syncing=false;if(again){again=false;setTimeout(()=>sync(),300)}}
+}
+let fetching=new Set(),refT=null;
+async function fetchMissing(){
+  if(!hasTok())return;
+  const need=[];R.forEach(r=>(r.images||[]).forEach(id=>{if(!THUMB.has(id)&&IMGMAP[id]&&IMGMAP[id].thumb&&!fetching.has(id)){fetching.add(id);need.push(id)}}));
+  const work=async()=>{while(need.length){const id=need.shift();try{const b=await gBlob(IMGMAP[id].thumb);const blob=new Blob([b],{type:'image/jpeg'});await DB.put('thumbs',{id,blob});THUMB.set(id,URL.createObjectURL(blob));clearTimeout(refT);refT=setTimeout(refreshView,250)}catch(e){}fetching.delete(id)}};
+  await Promise.all([work(),work(),work()]);
+}
+async function fullImage(id){
+  const im=await DB.get('imgs',id);if(im)return im.blob;
+  const m=IMGMAP[id];if(!m||!m.full||!hasTok())return null;
+  try{const b=await gBlob(m.full);await DB.put('imgs',{id,blob:b,type:m.type||b.type,name:m.name||''});return b}catch(e){return null}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SYNC.connected&&hasTok()&&!syncing)sync()});
+
 /* ---------- routing ---------- */
 const VIEWS=['list','add','stats','settings'];let formReady=false;
+const curView=()=>{const v=location.hash.slice(1);return VIEWS.includes(v)?v:'list'};
 function route(){
-  let v=location.hash.slice(1);if(!VIEWS.includes(v))v='list';
+  const v=curView();
   $$('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
   $$('nav.tabs a').forEach(a=>{if(a.dataset.tab===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='list')renderList();
@@ -342,13 +505,13 @@ function route(){
   if(v==='settings')renderSettings();
   window.scrollTo(0,0);
 }
+function refreshView(){const v=curView();if(v==='list')renderList();else if(v==='stats')renderStats();else if(v==='settings')renderSettings()}
 window.addEventListener('hashchange',route);
 $('#tabAdd').addEventListener('click',()=>{formReady=false;if(location.hash==='#add')route()});
 
 /* ---------- list ---------- */
 function fillFilters(){
-  const keep=id=>$(id).value;
-  const opt=(id,all,vals,lab=v=>v)=>{const cur=keep(id);$(id).innerHTML=`<option value="">${all}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(lab(v))}</option>`).join('');if(vals.includes(cur))$(id).value=cur};
+  const opt=(id,all,vals,lab=v=>v)=>{const cur=$(id).value;$(id).innerHTML=`<option value="">${all}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(lab(v))}</option>`).join('');if(vals.includes(cur))$(id).value=cur};
   opt('#fChar','全部角色',uniq(R.flatMap(r=>r.chars||[])));
   const arts=new Map();R.forEach(r=>{const k=artistKey(r);if(k)arts.set(k,r.artistName&&r.artistAcct?`${r.artistName}（${r.artistAcct}）`:k)});
   opt('#fArtist','全部繪師',uniq([...arts.keys()]),k=>arts.get(k));
@@ -360,12 +523,16 @@ function filtered(){
   const q=$('#q').value.trim().toLowerCase(),fc=$('#fChar').value,fa=$('#fArtist').value,fp=$('#fPlat').value,fs=$('#fStatus').value,ff=$('#fFav').checked;
   return R.filter(r=>(!q||[(r.chars||[]).join(' '),r.artistName,r.artistAcct,r.platform,r.notes,r.type,r.status].join(' ').toLowerCase().includes(q))&&(!fc||(r.chars||[]).includes(fc))&&(!fa||artistKey(r)===fa)&&(!fp||r.platform===fp)&&(!fs||r.status===fs)&&(!ff||r.fav));
 }
+function thumbCell(r,n){
+  const id=r.images&&r.images[0],cover=id?THUMB.get(id):'';
+  const inner=cover?`<img src="${cover}" alt="" loading="lazy">`:`<span class="noimg">${id?(SYNC.connected?'雲端圖':'無圖'):'無圖'}</span>`;
+  return `<button class="th" data-open="${esc(r.id)}" aria-label="看第 ${n} 筆的大圖和資訊">${inner}${r.images&&r.images.length>1?`<i>${r.images.length}</i>`:''}</button>`;
+}
 function rowHTML(r,n,locked){
-  const cover=r.images&&r.images[0]?THUMB.get(r.images[0]):'';const url=safeUrl(r.artistUrl);const si=STATUS.indexOf(r.status);
-  const ow=owed(r);
+  const url=safeUrl(r.artistUrl),si=STATUS.indexOf(r.status),ow=owed(r);
   return `<tr data-id="${esc(r.id)}">
   <td class="no"><span class="h${locked?' off':''}" aria-label="拖曳調整順序" title="${locked?'篩選中不能拖曳':'按住拖曳調整順序'}">⠿</span><b>${n}</b></td>
-  <td><button class="th" data-open="${esc(r.id)}" aria-label="看第 ${n} 筆的大圖和資訊">${cover?`<img src="${cover}" alt="" loading="lazy">`:'<span class="noimg">無圖</span>'}${r.images&&r.images.length>1?`<i>${r.images.length}</i>`:''}</button></td>
+  <td>${thumbCell(r,n)}</td>
   <td class="nw">${esc(r.date)}${r.done?`<small>交稿 ${esc(r.done)}</small>`:''}</td>
   <td>${(r.chars||[]).map(c=>`<span class="tag">${esc(c)}</span>`).join('')||'<small>—</small>'}${r.type?`<small>${esc(r.type)}</small>`:''}</td>
   <td><b style="font-weight:500">${esc(r.artistName||r.artistAcct||'—')}</b>${r.artistName&&r.artistAcct?`<small>${esc(r.artistAcct)}</small>`:''}${url?`<small><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">個人頁面 ↗</a></small>`:''}</td>
@@ -376,12 +543,13 @@ function rowHTML(r,n,locked){
   <td class="act"><button class="fav" data-fav="${esc(r.id)}" aria-pressed="${!!r.fav}" aria-label="最愛">★</button><button class="ghost" data-edit="${esc(r.id)}">編輯</button></td></tr>`;
 }
 function renderList(){
+  if(drag)return;
   fillFilters();
   const list=filtered(),locked=isFiltered();
   $('#clearF').hidden=!locked;
   $('#tb').innerHTML=list.map((r,i)=>rowHTML(r,i+1,locked)).join('');
   const em=$('#empty');em.hidden=list.length>0;
-  em.innerHTML=R.length?'沒有符合篩選的委託。':'還沒有任何委託。<br><br><a class="btn" href="#add" style="text-decoration:none;display:inline-block">新增第一筆委託</a>';
+  em.innerHTML=R.length?'沒有符合篩選的委託。':(SYNC.connected&&!hasTok()?'先按右上角「登入雲端同步」把資料載下來。':'還沒有任何委託。<br><br><a class="btn" href="#add" style="text-decoration:none;display:inline-block">新增第一筆委託</a>');
   const act=list.filter(r=>r.status!=='已取消');
   const tot=act.reduce((a,r)=>a+twd(r),0),ow=list.reduce((a,r)=>a+owed(r),0);
   $('#sum').innerHTML=list.length?`<span>顯示 <b>${list.length}</b> 筆${locked?`（共 ${R.length} 筆）`:''}</span><span>花費約 <b>${fmtTWD(tot)}</b></span>${ow>0?`<span>尚未付清約 <b class="unpaid">${fmtTWD(ow)}</b></span>`:''}<span>進行中 <b>${list.filter(r=>r.status&&!['已完成','已取消'].includes(r.status)).length}</b> 筆</span>`:'';
@@ -392,7 +560,7 @@ $('#tb').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.open)openLb(b.dataset.open);
   else if(b.dataset.edit)startEdit(b.dataset.edit);
-  else if(b.dataset.fav){const r=R.find(x=>x.id===b.dataset.fav);r.fav=!r.fav;b.setAttribute('aria-pressed',r.fav);await DB.put('recs',r);if($('#fFav').checked)renderList()}
+  else if(b.dataset.fav){const r=R.find(x=>x.id===b.dataset.fav);r.fav=!r.fav;r.updated=Date.now();b.setAttribute('aria-pressed',r.fav);await DB.put('recs',r);touch();if($('#fFav').checked)renderList()}
 });
 /* drag to reorder */
 let drag=null,scrollT=null;
@@ -409,15 +577,16 @@ $('#tb').addEventListener('pointermove',e=>{
 });
 async function endDrag(){
   if(!drag)return;drag.tr.classList.remove('drag');drag=null;clearInterval(scrollT);scrollT=null;
-  const map=new Map(R.map(r=>[r.id,r]));R=$$('#tb tr').map(t=>map.get(t.dataset.id)).filter(Boolean);
-  const ch=[];R.forEach((r,i)=>{if(r.pos!==i){r.pos=i;ch.push(r)}});
-  if(ch.length){await DB.putMany('recs',ch);toast('順序已儲存')}
+  const map=new Map(R.map(r=>[r.id,r]));const order=$$('#tb tr').map(t=>map.get(t.dataset.id)).filter(Boolean);
+  if(order.length===R.length)R=order;
+  const ch=[],now=Date.now();R.forEach((r,i)=>{if(r.pos!==i){r.pos=i;r.updated=now;ch.push(r)}});
+  if(ch.length){await DB.putMany('recs',ch);touch();toast('順序已儲存')}
   renderList();
 }
 $('#tb').addEventListener('pointerup',endDrag);$('#tb').addEventListener('pointercancel',endDrag);
 $('#sortSel').onchange=e=>{$('#sortGo').hidden=!e.target.value};
-$('#sortGo').onclick=async()=>{const v=$('#sortSel').value;if(!v)return;
-  R.sort((a,b)=>(a.date||'').localeCompare(b.date||'')*(v==='asc'?1:-1)||a.pos-b.pos);R.forEach((r,i)=>r.pos=i);await DB.putMany('recs',R);
+$('#sortGo').onclick=async()=>{const v=$('#sortSel').value;if(!v)return;const now=Date.now();
+  R.sort((a,b)=>(a.date||'').localeCompare(b.date||'')*(v==='asc'?1:-1)||a.pos-b.pos);R.forEach((r,i)=>{r.pos=i;r.updated=now});await DB.putMany('recs',R);touch();
   $('#sortSel').value='';$('#sortGo').hidden=true;renderList();toast('已依委託日期重新排序')};
 
 /* ---------- lightbox ---------- */
@@ -425,17 +594,20 @@ let lb={ids:[],i:0,img:0,url:null};
 async function openLb(id){lb.ids=filtered().map(r=>r.id);lb.i=Math.max(0,lb.ids.indexOf(id));lb.img=0;$('#lb').hidden=false;document.body.style.overflow='hidden';await showLb();$('#lbX').focus()}
 function closeLb(){$('#lb').hidden=true;document.body.style.overflow='';if(lb.url){URL.revokeObjectURL(lb.url);lb.url=null}$('#lbImg').removeAttribute('src')}
 async function showImg(r){
-  const id=r.images[lb.img];const im=$('#lbImg');
+  const id=r.images[lb.img],im=$('#lbImg');const want=`${r.id}/${lb.img}`;lb.want=want;
   if(lb.url){URL.revokeObjectURL(lb.url);lb.url=null}
-  if(!id){im.removeAttribute('src');im.alt='這筆委託沒有圖片';return}
-  im.src=THUMB.get(id)||'';im.alt=`第 ${lb.img+1} 張圖`;
-  try{const full=await DB.get('imgs',id);if(full&&$('#lb').hidden===false){lb.url=URL.createObjectURL(full.blob);im.src=lb.url}}catch(e){}
   $$('#lbStrip button').forEach((b,i)=>b.setAttribute('aria-current',i===lb.img));
+  if(!id){im.removeAttribute('src');im.alt='這筆委託沒有圖片';return}
+  if(THUMB.get(id))im.src=THUMB.get(id);else im.removeAttribute('src');
+  im.alt=`第 ${lb.img+1} 張圖`;
+  const b=await fullImage(id);
+  if(lb.want!==want||$('#lb').hidden)return;
+  if(b){lb.url=URL.createObjectURL(b);im.src=lb.url}else if(!THUMB.get(id)){im.alt='登入雲端後才看得到這張圖'}
 }
 async function showLb(){
   const r=R.find(x=>x.id===lb.ids[lb.i]);if(!r){closeLb();return}
   const n=R.indexOf(r)+1,url=safeUrl(r.artistUrl),ow=owed(r);
-  $('#lbStrip').innerHTML=(r.images||[]).length>1?r.images.map((id,i)=>`<button data-im="${i}" aria-label="第 ${i+1} 張"><img src="${THUMB.get(id)||''}" alt=""></button>`).join(''):'';
+  $('#lbStrip').innerHTML=(r.images||[]).length>1?r.images.map((id,i)=>`<button data-im="${i}" aria-label="第 ${i+1} 張">${THUMB.get(id)?`<img src="${THUMB.get(id)}" alt="">`:''}</button>`).join(''):'';
   const row=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:'';
   $('#lbInfo').innerHTML=`<span class="lock">第 ${n} 次委託</span><h3>${esc((r.chars||[]).join('、')||'未填角色')}</h3>${r.status?`<span class="st st${STATUS.indexOf(r.status)}">${esc(r.status)}</span>`:''} ${r.fav?'<span style="color:#E0A23B">★ 最愛</span>':''}
   <dl>${row('委託日期',esc(r.date))}${row('交稿日期',esc(r.done))}${row('類型',esc(r.type))}${row('繪師',esc(r.artistName))}${row('帳號',esc(r.artistAcct))}${row('平台',esc(r.platform))}${row('個人頁面',url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(url)}</a>`:'')}
@@ -467,7 +639,7 @@ function lists(){
   dl('#dlAcct',uniq(R.map(r=>r.artistAcct)));dl('#dlName',uniq(R.map(r=>r.artistName)));dl('#dlPlat',uniq([...PLATS,...R.map(r=>r.platform)]));
 }
 function drawPics(){
-  $('#pics').innerHTML=W.map((p,i)=>`<div class="pic"><div class="im"><img src="${p.url||''}" alt="">${i===0?'<span class="cv">縮圖</span>':''}</div>
+  $('#pics').innerHTML=W.map((p,i)=>`<div class="pic"><div class="im">${p.url||THUMB.get(p.id)?`<img src="${p.url||THUMB.get(p.id)}" alt="">`:'<span class="noimg">雲端圖</span>'}${i===0?'<span class="cv">縮圖</span>':''}</div>
   <div class="row"><button type="button" class="ghost" data-pl="${i}" ${i?'':'disabled'} aria-label="往前">←</button>${i?`<button type="button" class="ghost" data-pc="${i}">設縮圖</button>`:''}<button type="button" class="ghost" data-pr="${i}" ${i<W.length-1?'':'disabled'} aria-label="往後">→</button><button type="button" class="ghost danger" data-px="${i}" aria-label="移除">×</button></div></div>`).join('');
 }
 $('#pics').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -515,11 +687,12 @@ $('#form').addEventListener('submit',async e=>{
       artistAcct:$('#fAcct').value.trim(),artistName:$('#fName').value.trim(),platform:$('#fPlat2').value.trim(),artistUrl:$('#fUrl').value.trim(),
       amount:amt,currency:$('#fCur').value,pay:$('#fPay').value,deposit:$('#fPay').value==='已付訂金'?dep:'',
       license:$$('#lic input:checked').map(i=>i.value),notes:$('#fNote').value,fav:$('#fFav2').checked,images:W.map(p=>p.id),updated:Date.now()};
-    for(const p of W.filter(p=>p.isNew)){await DB.put('imgs',{id:p.id,blob:p.file,type:p.file.type,name:p.file.name});await DB.put('thumbs',{id:p.id,blob:p.thumb});THUMB.set(p.id,p.url);p.isNew=false}
-    for(const id of orig.filter(i=>!r.images.includes(i))){await DB.del('imgs',id);await DB.del('thumbs',id);const u=THUMB.get(id);if(u)URL.revokeObjectURL(u);THUMB.delete(id)}
+    for(const p of W.filter(p=>p.isNew)){await DB.put('imgs',{id:p.id,blob:p.file,type:p.file.type,name:p.file.name});await DB.put('thumbs',{id:p.id,blob:p.thumb});THUMB.set(p.id,p.url);IMGMAP[p.id]={type:p.file.type,name:p.file.name};p.isNew=false}
+    for(const id of orig.filter(i=>!r.images.includes(i)))await forgetImage(id);
     await DB.put('recs',r);
     if(old)R[R.indexOf(old)]=r;else R.push(r);
     if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+    await touch();
     toast(old?'已儲存修改':`已新增第 ${R.length} 次委託`);
     W=[];orig=[];editId=null;formReady=false;location.hash='#list';
   }catch(err){toast('儲存失敗：'+(err&&err.name==='QuotaExceededError'?'裝置空間不足':err&&err.message||'未知錯誤'),5000)}
@@ -528,8 +701,9 @@ $('#form').addEventListener('submit',async e=>{
 $('#cancelBtn').onclick=()=>{cleanupW();W=[];editId=null;formReady=false;location.hash='#list'};
 arm($('#delBtn'),'再按一次確定刪除',async()=>{
   const r=R.find(x=>x.id===editId);if(!r)return;
-  for(const id of r.images||[]){await DB.del('imgs',id);await DB.del('thumbs',id);const u=THUMB.get(id);if(u)URL.revokeObjectURL(u);THUMB.delete(id)}
-  cleanupW();await DB.del('recs',r.id);R.splice(R.indexOf(r),1);R.forEach((x,i)=>x.pos=i);await DB.putMany('recs',R);
+  for(const id of r.images||[])await forgetImage(id);
+  cleanupW();await DB.del('recs',r.id);R.splice(R.indexOf(r),1);TOMBS[r.id]=Date.now();
+  R.forEach((x,i)=>x.pos=i);await DB.putMany('recs',R);await touch();
   W=[];editId=null;formReady=false;toast('已刪除');location.hash='#list';
 });
 
@@ -538,7 +712,7 @@ function bars(title,rows,fmt){
   const max=Math.max(...rows.map(r=>r.v),0)||1;
   return `<div class="card"><h2>${title}</h2>${rows.length?`<div class="bars">${rows.map(r=>`<div class="bar"><span class="bl" title="${esc(r.k)}">${esc(r.k)}</span><span class="bt"><i style="width:${(r.v/max*100).toFixed(1)}%"></i></span><span class="bv">${fmt(r)}</span></div>`).join('')}</div>`:'<p class="lock">還沒有資料</p>'}</div>`;
 }
-function group(list,keyFn){const m=new Map();list.forEach(r=>{for(const k of [].concat(keyFn(r)).filter(Boolean)){const g=m.get(k)||{k,n:0,v:0};g.n++;g.v+=twd(r);m.set(k,g)}});return [...m.values()]}
+function group(list,keyFn){const m=new Map();list.forEach(r=>{for(const k of[].concat(keyFn(r)).filter(Boolean)){const g=m.get(k)||{k,n:0,v:0};g.n++;g.v+=twd(r);m.set(k,g)}});return[...m.values()]}
 function renderStats(){
   const act=R.filter(r=>r.status!=='已取消');const tot=act.reduce((a,r)=>a+twd(r),0);const ow=R.reduce((a,r)=>a+owed(r),0);
   const done=R.filter(r=>r.status==='已完成').length,prog=R.filter(r=>r.status&&!['已完成','已取消'].includes(r.status)).length;
@@ -555,19 +729,42 @@ function renderStats(){
 }
 
 /* ---------- settings ---------- */
-function renderSettings(){
-  $('#rates').innerHTML=CUR.filter(c=>c[0]!=='TWD').map(c=>`<div class="fl"><label for="r_${c[0]}">1 ${c[0]}（${c[1]}）=</label><input type="number" id="r_${c[0]}" step="any" min="0" value="${rates[c[0]]}" inputmode="decimal"></div>`).join('');
-  if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(e=>{$('#usage').textContent=`目前共 ${R.length} 筆委託、${THUMB.size} 張圖，約占用 ${(e.usage/1048576).toFixed(1)} MB。`}).catch(()=>{});
+function renderCloud(){
+  const b=$('#cloudBody');if(!b)return;
+  const s=$('#cloud').dataset.s;
+  const idField=`<div class="fl" style="margin-top:10px"><label for="cid">Google 用戶端 ID</label><input type="text" id="cid" value="${esc(CLIENT_ID)}" placeholder="xxxxxxxx.apps.googleusercontent.com" spellcheck="false"></div><div class="btns"><button class="ghost" id="cidSave">儲存用戶端 ID</button></div>`;
+  if(!CLIENT_ID){b.innerHTML=`<p>設定好之後，每台裝置用同一個 Google 帳號登入，就能看到同一份委託和原圖。圖會放在你雲端硬碟的「委託收藏冊」資料夾，只有你看得到。</p><p class="lock">還沒設定。請照下方步驟拿到「用戶端 ID」，貼在這裡。</p>${idField}`;$('#howto').open=true;return}
+  $('#howto').open=false;
+  const st={off:'尚未連結',login:'已連結，但這次還沒登入',syncing:'同步中…',pending:'有變更等待同步',ok:'已同步'+(lastOk?`（${lastOk}）`:''),error:'上次同步失敗'}[s]||'';
+  const pendN=Object.values(IMGMAP).filter(m=>!m.full).length;
+  b.innerHTML=`<p>狀態：<b>${st}</b>${pendN?`，有 ${pendN} 張圖還沒上傳`:''}</p>
+  <div class="btns">${SYNC.connected&&hasTok()?'<button class="btn" id="cSync">立即同步</button>':'<button class="btn" id="cLogin">用 Google 帳號登入並同步</button>'}
+  ${SYNC.folderId?`<a class="ghost" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit" href="https://drive.google.com/drive/folders/${esc(SYNC.folderId)}" target="_blank" rel="noopener">在雲端硬碟打開資料夾 ↗</a>`:''}
+  ${SYNC.connected?'<button class="ghost" id="cOff">這台裝置停止同步</button>':''}</div>
+  <p class="lock">登入大約一小時後會失效，到時右上角會再出現「登入雲端同步」，按一下就好。兩台裝置同時改同一筆時，以最後儲存的為準。</p>
+  <details><summary style="cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--mute)">更換用戶端 ID</summary>${idField}</details>`;
 }
-$('#saveRates').onclick=async()=>{CUR.forEach(c=>{if(c[0]==='TWD')return;const v=Number($('#r_'+c[0]).value);if(v>0)rates[c[0]]=v});await DB.put('meta',{k:'rates',v:rates});toast('匯率已儲存')};
-$('#resetRates').onclick=async()=>{rates={...DEF_RATES};await DB.put('meta',{k:'rates',v:rates});renderSettings();toast('已恢復預設匯率')};
+function renderSettings(){
+  renderCloud();
+  $('#rates').innerHTML=CUR.filter(c=>c[0]!=='TWD').map(c=>`<div class="fl"><label for="r_${c[0]}">1 ${c[0]}（${c[1]}）=</label><input type="number" id="r_${c[0]}" step="any" min="0" value="${rates[c[0]]}" inputmode="decimal"></div>`).join('');
+  if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(e=>{$('#usage').textContent=`這台裝置目前有 ${R.length} 筆委託、${THUMB.size} 張縮圖，約占用 ${(e.usage/1048576).toFixed(1)} MB。`}).catch(()=>{});
+}
+$('#cloudCard').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='cidSave'){const v=$('#cid').value.trim();if(v&&!/\.apps\.googleusercontent\.com$/.test(v)){toast('看起來不是用戶端 ID，結尾應該是 .apps.googleusercontent.com',4500);return}
+    CLIENT_ID=v||DEFAULT_CLIENT_ID;await setMeta('clientId',v);if(CLIENT_ID)loadGIS().catch(()=>{});toast(v?'已儲存，接著按「用 Google 帳號登入並同步」':'已清除');renderCloud()}
+  else if(b.id==='cLogin')doLogin();
+  else if(b.id==='cSync')sync(true);
+  else if(b.id==='cOff'){SYNC.connected=false;gTok=null;await setMeta('sync',SYNC);setStatus();toast('這台裝置已停止同步，資料仍留在這台裝置和雲端')}
+});
+$('#saveRates').onclick=async()=>{CUR.forEach(c=>{if(c[0]==='TWD')return;const v=Number($('#r_'+c[0]).value);if(v>0)rates[c[0]]=v});ratesT=Date.now();await setMeta('rates',rates);await setMeta('ratesT',ratesT);touch();toast('匯率已儲存')};
+$('#resetRates').onclick=async()=>{rates={...DEF_RATES};ratesT=Date.now();await setMeta('rates',rates);await setMeta('ratesT',ratesT);touch();renderSettings();toast('已恢復預設匯率')};
 const stamp=()=>today().replace(/-/g,'');
-const extOf=t=>({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/avif':'avif','image/heic':'heic'}[t]||'img');
-$('#expZip').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='打包中…';
+$('#expZip').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='打包中…';let miss=0;
   try{const Z=await loadZip();const z=new Z();const imgs=[];
-    for(const r of R)for(const id of r.images||[]){const im=await DB.get('imgs',id);if(!im)continue;const file=`${id}.${extOf(im.type)}`;z.file('images/'+file,im.blob);const t=await DB.get('thumbs',id);if(t)z.file('thumbs/'+id+'.jpg',t.blob);imgs.push({id,file,type:im.type,name:im.name})}
-    z.file('data.json',JSON.stringify({app:'tumi-commissions',v:1,exported:today(),rates,recs:R,imgs},null,1));
-    download(await z.generateAsync({type:'blob'}),`委託備份_${stamp()}.zip`);toast('備份已下載，請收好')}
+    for(const r of R)for(const id of r.images||[]){const blob=await fullImage(id);if(!blob){miss++;continue}const type=blob.type||(IMGMAP[id]||{}).type||'image/jpeg';const file=`${id}.${extOf(type)}`;z.file('images/'+file,blob);const t=await DB.get('thumbs',id);if(t)z.file('thumbs/'+id+'.jpg',t.blob);imgs.push({id,file,type,name:(IMGMAP[id]||{}).name||''})}
+    z.file('data.json',JSON.stringify({app:'tumi-commissions',v:2,exported:today(),rates,recs:R,imgs,imgmap:IMGMAP},null,1));
+    download(await z.generateAsync({type:'blob'}),`委託備份_${stamp()}.zip`);toast(miss?`備份已下載，但有 ${miss} 張圖在雲端沒抓到（請先登入雲端）`:'備份已下載，請收好',miss?5000:2400)}
   catch(err){toast('匯出失敗，請再試一次')}
   b.disabled=false;b.textContent='匯出完整備份（ZIP，含圖）'};
 $('#impZip').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
@@ -575,21 +772,26 @@ $('#impZip').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
     const d=JSON.parse(await jf.async('string'));if(!Array.isArray(d.recs))throw new Error('不是委託備份檔');
     for(const m of d.imgs||[]){const zf=z.file('images/'+m.file);if(!zf)continue;const blob=new Blob([await zf.async('arraybuffer')],{type:m.type||'image/jpeg'});
       await DB.put('imgs',{id:m.id,blob,type:m.type,name:m.name});const tf=z.file('thumbs/'+m.id+'.jpg');
-      await DB.put('thumbs',{id:m.id,blob:tf?new Blob([await tf.async('arraybuffer')],{type:'image/jpeg'}):await makeThumb(blob)})}
-    const have=new Map(R.map(r=>[r.id,r]));let base=R.length;
-    for(const r of d.recs){if(!have.has(r.id))r.pos=base++;else r.pos=have.get(r.id).pos;await DB.put('recs',r)}
-    if(d.rates){rates={...DEF_RATES,...d.rates};await DB.put('meta',{k:'rates',v:rates})}
-    await load();R.forEach((r,i)=>r.pos=i);await DB.putMany('recs',R);renderSettings();toast(`已匯入 ${d.recs.length} 筆委託`,4000)}
+      const tb=tf?new Blob([await tf.async('arraybuffer')],{type:'image/jpeg'}):await makeThumb(blob);await DB.put('thumbs',{id:m.id,blob:tb});
+      const rm=(d.imgmap||{})[m.id]||{};IMGMAP[m.id]={...(IMGMAP[m.id]||{}),type:m.type,name:m.name,full:(IMGMAP[m.id]||{}).full||rm.full,thumb:(IMGMAP[m.id]||{}).thumb||rm.thumb}}
+    const have=new Map(R.map(r=>[r.id,r]));let base=R.length;const now=Date.now();
+    for(const r of d.recs){r.pos=have.has(r.id)?have.get(r.id).pos:base++;r.updated=now;delete TOMBS[r.id];await DB.put('recs',r)}
+    if(d.rates){rates={...DEF_RATES,...d.rates};ratesT=now;await setMeta('rates',rates);await setMeta('ratesT',ratesT)}
+    await setMeta('imgmap',IMGMAP);await load();R.forEach((r,i)=>r.pos=i);await DB.putMany('recs',R);await touch();renderSettings();toast(`已匯入 ${d.recs.length} 筆委託`,4000)}
   catch(err){toast('匯入失敗：'+(err.message||'檔案有問題'),5000)}};
 $('#expCsv').onclick=()=>{
   const head=['次數','委託日期','交稿日期','委託人物','類型','狀態','繪師名稱','繪師帳號','平台','個人頁面','金額','幣值','約台幣','付款狀態','訂金','授權','備註','最愛','圖片數'];
   const q=v=>{const s=String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
   const rows=R.map((r,i)=>[i+1,r.date,r.done,(r.chars||[]).join('、'),r.type,r.status,r.artistName,r.artistAcct,r.platform,r.artistUrl,r.amount,r.currency,Math.round(twd(r)),r.pay,r.deposit,(r.license||[]).join('、'),r.notes,r.fav?'★':'',(r.images||[]).length]);
   download(new Blob(['\ufeff'+[head,...rows].map(x=>x.map(q).join(',')).join('\r\n')],{type:'text/csv'}),`委託列表_${stamp()}.csv`)};
-arm($('#wipe'),'再按一次確定清除全部',async()=>{for(const s of ['recs','imgs','thumbs'])await DB.clear(s);THUMB.forEach(u=>URL.revokeObjectURL(u));THUMB.clear();R=[];renderSettings();toast('已清除全部資料')});
+arm($('#wipe'),'再按一次確定清除',async()=>{
+  for(const s of['recs','imgs','thumbs'])await DB.clear(s);
+  for(const k of['imgmap','tombs','trash','dirty','sync'])await DB.del('meta',k);
+  THUMB.forEach(u=>URL.revokeObjectURL(u));THUMB.clear();R=[];IMGMAP={};TOMBS={};TRASH=[];DIRTY=false;SYNC={};gTok=null;
+  setStatus();renderSettings();toast('已清除這台裝置的資料')});
 
 /* ---------- init ---------- */
-load().then(route);
+load().then(()=>{if(CLIENT_ID)loadGIS().catch(()=>{});setStatus();route()});
 }
 </script>
 </body>
