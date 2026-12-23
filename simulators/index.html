@@ -189,9 +189,9 @@ table.cat{border-collapse:collapse;width:100%;min-width:980px;font-size:14.5px}
       <div class="btns" style="margin-top:12px"><button class="btn" id="sSave">儲存並測試連線</button><button class="ghost" id="sPull">重新讀取資料</button><button class="ghost danger" id="sForget">這台裝置忘記金鑰</button></div>
       <p class="lock" id="sMsg" style="margin-top:8px"></p>
     </div>
-    <div class="card"><h2>第一次設定步驟（約 5 分鐘）</h2>
+    <div class="card"><h2>第一次設定步驟（約 3 分鐘）</h2>
       <ol style="padding-left:1.3em;display:grid;gap:8px;margin:0">
-        <li><b>建私人倉庫</b>：打開 <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>，Repository name 填 <code>sim-vault-data</code>，選 <b>Private</b>，勾選 <b>Add a README file</b>，按 Create repository。</li>
+        <li><b>私人倉庫</b>：<code>tumi-bunny/sim-vault-data</code> 已經建好了，這步不用做。（萬一被刪掉，再到 <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a> 用同樣名稱、選 Private、勾 Add a README file 重建即可。）</li>
         <li><b>建金鑰</b>：打開 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">建立 fine-grained 金鑰</a>。Token name 填「模擬器收藏庫」；Expiration 選最長的期限；Repository access 選 <b>Only select repositories</b> → 選 <code>sim-vault-data</code>。</li>
         <li>下方 Permissions →「Repository permissions」→ 找到 <b>Contents</b>，改成 <b>Read and write</b>，其他不用動。按 Generate token。</li>
         <li>複製產生的金鑰（<code>github_pat_</code> 開頭，只會顯示一次），貼到上面的欄位，按「儲存並測試連線」。</li>
