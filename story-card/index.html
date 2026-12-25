@@ -94,7 +94,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
   <div class="f"><span class="lab"><span>劇情分段</span><span>共 <b id="count">1</b> 張</span></span>
     <div id="segs"></div>
     <button class="ghost" id="addSeg" style="min-height:46px">＋ 新增一段劇情</button></div>
-  <p class="note">每段可以加小標、用 ↑↓ 調順序。段落裡一行＝一個自然段；<b>*重點*</b> 換色；單獨一行 <b>===</b> 強制換頁。</p>
+  <p class="note">每段可以加小標、用 ↑↓ 調順序。段落裡一行＝一個自然段；<b>*重點*</b> 換色；單獨一行 <b>===</b> 強制換頁；行首加 <b>^</b> 會置中（連續幾行會一起縮放，可用來排文字圖案）。</p>
   <label class="ck"><input type="checkbox" data-k="segNew">每一段都從新的一張開始</label>
   <label class="ck"><input type="checkbox" data-k="titleAll">每張都放標題</label>
   <div class="f"><label>標題大小 <output data-o="titleScale"></output></label><input type="range" min="1" max="2.6" step="0.1" data-k="titleScale"></div>
@@ -333,8 +333,9 @@ function parse(text){
   for(const raw of String(text).replace(/\r/g,'').split('\n')){
     const line=raw.trim();if(!line)continue;
     if(/^={3,}$/.test(line)){out.push({br:1});continue}
-    const units=[];line.replace(/\*\*/g,'*').split(/[*＊]/).forEach((p,i)=>{const hl=i%2===1;for(const m of p.matchAll(/[A-Za-z0-9À-ÿ'’]+|./gsu))units.push({t:m[0],hl})});
-    out.push({units});
+    const center=line[0]==='^';const body=center?line.slice(1).trim():line;
+    const units=[];body.replace(/\*\*/g,'*').split(/[*＊]/).forEach((p,i)=>{const hl=i%2===1;for(const m of p.matchAll(/[A-Za-z0-9À-ÿ'’]+|./gsu))units.push({t:m[0],hl})});
+    out.push(center?{units,center:true}:{units});
   }
   return out;
 }
@@ -372,8 +373,15 @@ function paginate(ctx){
     const head=String(g.head||'').replace(/[*＊]/g,'').trim();
     if(head){const hs=Math.round(S.size*(head.length>20?0.9:1.15));ctx.font=F(true,hs);const hl=wrapPlain(ctx,head,cw*0.94);const lhh=hs*1.45;const hh=hl.length*lhh+S.size*1.0;
       if(y+hh+lh>bottom+.5&&page.length)np();mark();page.push({head:hl,hs,lhh,y,h:hh});y+=hh}
-    for(const b of parse(g.text||'')){
+    const blocks=parse(g.text||'');
+    for(let bi=0;bi<blocks.length;bi++){const b=blocks[bi];
       if(b.br){if(page.length)np();continue}
+      if(b.center){const run=[];while(bi<blocks.length&&blocks[bi].center)run.push(blocks[bi++]);bi--;
+        const ws=run.map(r=>r.units.reduce((a,u)=>{ctx.font=F(u.hl&&S.hlBold,S.size);u.w=ctx.measureText(u.t).width;return a+u.w},0));
+        const fs=Math.max(12,Math.floor(S.size*Math.min(1,cw/Math.max(1,...ws)))),k=fs/S.size,rh=fs*1.55;
+        if(y+rh*run.length>bottom+.5&&page.length&&top(pages.length+1)+rh*run.length<=bottom)np();
+        run.forEach((r,ri)=>{if(y+rh>bottom+.5&&page.length)np();mark();page.push({center:true,u:r.units.map(u=>({...u,w:u.w*k})),w:ws[ri]*k,fs,rh,y});y+=rh});
+        y+=gap;continue}
       for(const L of wrap(ctx,b.units,cw,S.size*2)){
         if(y+lh>bottom+.5&&page.length)np();
         mark();L.y=y;page.push(L);y+=lh;
@@ -406,6 +414,7 @@ function draw(cv,lines,pi,total){
   c.textAlign='left';const lh=S.size*S.lh;
   for(const L of lines){
     if(L.head){c.textAlign='center';c.font=F(true,L.hs);c.fillStyle=S.titleColor;L.head.forEach((t,k)=>c.fillText(t,W/2,L.y+S.size*.35+L.lhh*(k+.5),W-2*S.padX));c.textAlign='left';continue}
+    if(L.center){let x=(W-L.w)/2;const cy=L.y+L.rh/2;for(const u of L.u){c.font=F(u.hl&&S.hlBold,L.fs);c.fillStyle=u.hl?S.hl:S.text;c.fillText(u.t,x,cy);x+=u.w}continue}
     const ind=L.ind&&S.indent?S.size*2:0,avail=W-2*S.padX-ind;
     let gap=0;if(S.justify&&!L.last&&L.u.length>1&&L.w<avail){gap=(avail-L.w)/(L.u.length-1);if(gap>S.size*.5)gap=0}
     let x=S.padX+ind;const cy=L.y+lh/2;
