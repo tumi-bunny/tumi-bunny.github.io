@@ -1,4 +1,4 @@
-const THPIC=[];const THTX=String.raw`
+const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8"];const THTX=String.raw`
 @%20809|T|08:55
 下雨天就應該放假
 我有提案，他說全票通過
@@ -47,7 +47,7 @@ Asked today what my scoring criteria are. Whether she takes a second piece.｜�
 > T 9 那昨天那個口味幾分呀
 > H 3 You took four, little rabbit. It's in production.｜妳拿了四塊，小兔子。已經在生產了。
 
-@%20810|T|20:04|th=a7
+@%20810|T|20:04|pic=s_pigeon
 那隻鴿子今天又來了！
 牠有對我點頭！！是真的！！！
 > H 2 I believe you.｜我相信妳。
@@ -438,7 +438,7 @@ Seven tiers. I lied about overtime for a week. I regret nothing. Happy birthday,
 剛剛很認真地跟烤箱說謝謝
 它叮了一聲，應該是不客氣的意思
 
-@~mur|T|th=a7
+@~mur|T|th=a7 ths=win
 窗台的鴿子帶朋友來了
 要不要泡茶呀（認真
 
@@ -469,7 +469,7 @@ Seven tiers. I lied about overtime for a week. I regret nothing. Happy birthday,
 少的那隻到底過著怎樣的生活
 
 @~mur|T|th=a4
-玄關的拖鞋今天是面對面的
+我的拖鞋跟他的皮鞋靠在一起
 應該在說悄悄話，先不要打擾它們
 > H 16 They have been at it since breakfast.｜它們從早餐聊到現在了。
 
@@ -643,7 +643,7 @@ Seven tiers. I lied about overtime for a week. I regret nothing. Happy birthday,
 @~rec|T|s th=b4
 兩個杯子放在一起，好像在聊天
 
-@~rec|T|s th=b1
+@~rec|T|s th=b1 ths=win
 出門的時候他都會先把手伸過來
 也不看我，就等著
 
@@ -669,7 +669,7 @@ Seven tiers. I lied about overtime for a week. I regret nothing. Happy birthday,
 
 > H 4 I know where you go.｜我知道妳會去哪裡。
 
-@~rec|T|s th=b6
+@~rec|T|s th=b6 ths=win,aut,spr
 在他的大衣口袋裡發現一顆糖
 他說是給我找的
 每天都會換口味
@@ -685,7 +685,7 @@ Seven tiers. I lied about overtime for a week. I regret nothing. Happy birthday,
 
 > H 7 I was enjoying myself.｜我那是在享受。
 
-@~rec|T|s th=b8
+@~rec|T|s th=b8 ths=aut
 傍晚回家的路上，影子好長
 他的影子有等我的影子
 
