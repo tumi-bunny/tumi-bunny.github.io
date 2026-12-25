@@ -47,13 +47,6 @@ T sofaL red sit 等不及要給他看 !happy
 > 輪到他的五張。有四張，她都在睡覺。 / T：Hugh！你怎麼都拍人家睡覺啦。 / H：I photographed what was there.｜我只是照實拍。 / 最後一張，是她剛才低著頭整理照片的樣子。背面寫著：「不列入交換。」 / T：……這張不給我呀？ / H：That one lives in my wallet.｜這張要住在我的皮夾裡。
 = 兩個人交換了今天偷拍的拍立得。Hugh 拍的五張裡，四張是 Tumi 在睡覺，還有一張他不肯交出來。
 
-#ls3|跟她一樣高的襪子|HT.we|12-26 -30 >690 !>760 :sweet
-H rug2 lounge sit 假裝不知道裡面有什麼 !flat
-T rug1 knit sit 半個人鑽在襪子裡找東西 !happy %unwrap
-> 平安夜，Tumi 掛出一隻跟自己一樣高的粉紅色聖誕襪，貼著「請裝滿」。到今天還沒有拆完。 / T：巧克力、小說、大兔子……咦，這個不是我們家沙發的抱枕嗎？ / H：Santa ran short of stock.｜聖誕老人庫存不足。 / T：連我們家的毯子也在裡面耶！ / H：He was working to a deadline.｜他有截止時間要趕。
-> 最底下壓著一張紙條：「本店今年虧損，明年請掛小一點的。」 / T：好可憐喔……那我借他，利息一天一百個親親。 / H：That's extortion, little rabbit.｜這是高利貸，小兔子。 / T：第一期今天就要收喔～ / 襪子拆空以後很暖和。她整個人鑽進去，只露出一張臉，等他來付利息。
-= 平安夜那隻跟 Tumi 一樣高的聖誕襪，今天才拆到底。裡面有巧克力、小說、兔子玩偶，還有他們家自己的抱枕。
-
 #ls4|薑餅豪宅|HT.we|12-27 -30 >1020 :sweet
 H isl2 apron stand 拿尺量薑餅牆 !flat %shape
 T isl1 apron stand 抱著軟糖小熊不肯交出來 !side
@@ -88,13 +81,6 @@ T sofaL knit sit 笑到站不起來 !happy %clap
 > Tumi 的是亮粉色，繡著一隻長了惡魔角的兔子。捏一下口袋，背後那對長耳朵就會彈起來。 / T：為什麼我有角啦！ / H：I drew from life.｜我是照實畫的。 / T：Mr. Hugo，你過來，我要用角撞你～ / 叮叮噹噹響了好一陣子。說好照片不外流，十分鐘以後，小梅傳來一張笑到倒地的貼圖。
 = 兩個人替對方設計了醜毛衣，一件會響，一件耳朵會彈起來。照片說好不外流，小梅已經看到了。
 
-#ls9|抽屜裡的雪花球|HT.eve|12-30 -30 >1270 :hug
-H desk knit sit 把一個東西往抽屜裡推 !flat %hide
-T shelf knit stand 已經看到了 !surp
-> T：那是什麼呀？你剛剛藏起來了喔。 / H：A paperweight.｜紙鎮。 / 是一顆雪花球，在巷子裡的古董店買的。店主說，半夜十二點對著它想一件最捨不得忘記的事，它就會替你留著。 / T：裡面有小人耶！這個是我，這個……鼻子上沾到抹茶的是你！
-> T：你怎麼選這一天啦，你那天好狼狽喔。 / H：You were laughing.｜因為妳在笑。 / 她輕輕搖了一下。裡面飄起來的不是雪，是櫻花。 / T：那你什麼時候會拿出來看？ / H：Budget meetings, chiefly.｜主要是開預算會議的時候。 / T：那小的給你帶去公司，大的在家裡等你～
-= Hugh 的抽屜裡有一顆雪花球，留著他鼻子沾到抹茶、Tumi 笑倒的那一天。他說那是紙鎮。
-
 #ls10|年度報告|HT.eve|12-31 -30 >1260 :hug
 H sofaR knit sit 清了清喉嚨，開始報告 !flat %read
 T sofaL knit sit 坐得很端正地聽 !happy
@@ -108,6 +94,19 @@ T tree knit stand 從樹枝裡面翻出奇怪的東西 !surp %hang
 > 今天先把吊飾收起來。Tumi 在樹枝最裡面，找到三樣她沒看過的東西。 / T：Hugh，這個怎麼是收據呀？ / H：The first latte with rabbit ears.｜第一杯畫了兔子耳朵的拿鐵。 / T：這個你也留著喔！ / 第二樣是一對小銀鈴，綁著紅色緞帶。 / H：When I hear them, I know I'm home.｜聽到它們響，我就知道到家了。
 > 第三樣掛在星星正下方，是一根縫得歪歪的粉紅色布胡蘿蔔，臉是用簽字筆畫的。 / T：這個是我做壞的那一根！我明明丟掉了。 / H：I retrieved it.｜我撿回來了。 / T：那為什麼掛得比別人都高呀？ / H：Seniority.｜依照地位。 / 吊飾都收進盒子裡了，只有胡蘿蔔沒有。它改掛在書房的檯燈上。
 = 收聖誕吊飾的時候，發現 Hugh 偷偷在樹上掛了三樣東西：一張收據、一對銀鈴、一根 Tumi 做壞的布胡蘿蔔。
+
+#ls3|比兔子還高的襪子|HT.bed|12-30 -30 :hug
+H bedL lounge bed 沒有拿書，自己編 !soft
+T bedR night bed 抱著枕頭聽故事 !happy
+> 睡前故事時間。今天的書放在床頭，沒有人去拿。 / H：Once there was a rabbit who hung up a stocking taller than she was.｜從前有一隻兔子，掛了一隻比自己還高的聖誕襪。 / T：牠很聰明耶。 / H：The ferret put in everything he owned. Chocolate, novels, the sofa cushions. Still not full.｜雪貂把家裡的東西都裝進去了，巧克力、小說、沙發的抱枕，還是裝不滿。 / T：那怎麼辦呀？ / H：He climbed in himself. It fitted exactly.｜牠只好自己爬進去，剛剛好。 / T：……Daddy，我明年要買一隻很大的襪子。
+= 今天的睡前故事：兔子掛了一隻比自己還高的襪子，雪貂把自己也裝了進去。Tumi 說明年要照著做。
+
+#ls12|沒有煙囪的壁爐|HT.eve|12-29 -30 >1280 :hug
+H sofaR knit sit 攤開一份很厚的回函 !flat %read
+T sofaL knit sit 湊過來看 !happy
+> H：The building committee has given way.｜大樓管委會讓步了。 / T：真的嗎？我們家可以有壁爐了嗎？ / H：A modern one. No chimney, no smoke, eleven pages of conditions.｜現代的那一種。沒有煙囪，沒有煙，附帶條件有十一頁。 / T：可是沒有煙囪，聖誕老人要從哪裡進來呀？ / H：The lift. I have given him the code.｜搭電梯，我把密碼給他了。
+> T：你是怎麼說服他們的？ / H：I told them it had cost me a point.｜我說，我因為這件事被扣了一分。 / 平安夜那一次她給了九分，扣的一分，是因為電視裡的壁爐會播廣告。 / T：那現在補給你，十分！ / H：Might I have that in writing?｜可以寫下來嗎？ / 她在回函背面寫了一個大大的十，旁邊畫了一隻兔子蓋章。
+= 管委會終於答應讓客廳裝一座現代壁爐。平安夜被扣的那一分補回來了，Hugh 請 Tumi 寫成書面。
 `;const KEEPS=String.raw`
 #ag1|麵包味的香水|HT.wake|:hug
 H van shirt stand 打領帶打到一半停住 !soft
