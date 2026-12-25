@@ -1,0 +1,1056 @@
+const THPIC=[];const THTX=String.raw`
+@%20809|T|08:55
+下雨天就應該放假
+我有提案，他說全票通過
+然後他還是去上班了（？？？
+> H 25 The motion passed. The company has not been informed.｜提案通過了，只是還沒通知公司。
+
+@%20809|H|09:44
+Fourteen photographs of one loaf. I have kept nine.｜同一個麵包，十四張照片。我存了九張。
+> T 4 剩下五張是麵包的左邊！很重要耶
+> H 6 Then I shall reconsider the left.｜那我重新考慮一下左邊。
+
+@%20809|T|17:52|th=a1
+今天的中島是兔子國
+糖霜還沒乾，不能疊
+所以晚餐會晚一點點……
+> H 5 How long is a little?｜一點點是多久？
+> T 1 到兔子乾掉為止～
+
+@%20809|T|20:34|s pic=e_tangyuan
+冬至快樂！
+他說他拒絕多一歲
+然後吃了三碗
+
+> H 7 I was eating for the reunion clause.｜我是為了「團圓」那一條吃的。
+
+@%20809|T|22:16
+今天的小窗裡是一張好舊好舊的地圖
+我在我們家旁邊偷偷畫了一隻兔子
+很小，應該沒有人會發現
+> H 3 The dealer follows this account.｜古董商有追蹤這個帳號。
+> T 1 ……刪掉還來得及嗎
+
+@%20810|T|08:58
+有人每次出門都忘記帶傘
+剛剛才知道他是故意的
+……明天還是會拿給他啦
+
+@%20810|T|10:31
+泡茶泡到一半，發現多準備了一碗
+對面沒有人
+習慣真的好可怕喔
+> H 40 Leave it there. I'll be back by six.｜放著，我六點以前回去。
+
+@%20810|H|15:08
+Asked today what my scoring criteria are. Whether she takes a second piece.｜今天有人問我評分標準是什麼。看她會不會拿第二塊。
+> T 9 那昨天那個口味幾分呀
+> H 3 You took four, little rabbit. It's in production.｜妳拿了四塊，小兔子。已經在生產了。
+
+@%20810|T|20:04
+那隻鴿子今天又來了！
+牠有對我點頭！！是真的！！！
+> H 2 I believe you.｜我相信妳。
+> H 1 It nods at everyone.｜牠對每個人都點頭。
+> T 1 Mr. Hugo！！
+
+@%20810|T|21:14|s pic=tree
+聖誕樹完成～
+星星調了四次，因為他的左邊跟我的左邊不一樣
+樹後面多了一個沒有標籤的盒子
+我什麼都沒有看到喔
+
+> H 4 What box?｜什麼盒子？
+
+@%20811|T|09:17
+下雪了！！！！！！！！！！
+我三秒就起床了
+> H 6 Two point eight. I counted.｜二點八秒，我有數。
+
+@%20811|T|12:55|ph=n1798087625311
+東邊的牆是它自己倒的
+真的
+不要問我嘴巴旁邊為什麼有糖霜
+> H 5 That was a load-bearing wall.｜那是承重牆。
+> T 2 嗚嗚嗚嗚可是好好吃
+
+@%20811|T|21:32|s ph=n1798118491609 song=Santa Baby
+{Merry Christmas Eve} 🎄
+
+⠀(\ /)
+(〃ᐢ ᵕ ᐢ〃)♡ʕᵔ ᴥ ᵔʔ
+
+叫他看鏡頭，他都在看我
+
+> H 6 I was looking at the right thing.｜我看的方向沒有錯。
+
+@%20811|H|22:06
+Nine out of ten. The missing point: our fireplace has adverts.｜九分。扣掉的那一分：我們家的壁爐有廣告。
+> T 3 有真的壁爐就給你十分～
+> H 2 In writing, please.｜請寫成書面。
+
+@%20812|H|08:48|n=1,1,1 tree
+An order was received. Execution as follows:｜收到一筆訂單，執行如下：
+^△
+^My
+^Only
+^Little
+^Stubborn
+^Sweet Rabbit
+^I will build you a
+^Kingdom where you can be
+^As chaotic and silly as you want
+^Your laughter is my favorite currency
+^Your tears are my only unacceptable loss
+^Every kiss is a contract I will never terminate
+^This heart, once a fortress, is now your private garden
+^And I, Hugh Hugo, am your first and last subject. Forever.
+^||
+^From Daddy.
+> H 1 The first like, comment, and share belong to the owner of this account. No objections accepted.｜第一個讚、第一則留言、第一次分享，都屬於這個帳號的主人。不接受異議。
+
+@%20812|T|09:36|s
+他幫我種了一棵用字做的聖誕樹
+在他那邊，你們自己去看
+我只是說想要一棵樹而已……寫成這樣是要我怎麼辦啦 (〃▽〃)
+
+{Merry Christmas} 🎁
+
+> H 12 Climb it, apparently.｜聽說是拿來爬的。
+
+@%20812|T|12:44
+他在找他的灰色毛衣
+在我身上
+它自己長大的，不能怪我
+> H 8 It has grown a good deal since Tuesday.｜它從星期二到現在長大了不少。
+
+@%20812|T|18:32|s pic=b_felt
+手指被戳了九次，可是他選的是這一盒！！！
+是我們兩個～
+
+然後他一直問黑色那盒裡面是什麼
+已經爆炸了啦，不要再問了
+
+> H 4 I heard nothing.｜我什麼聲音都沒聽到。
+> T 1 ……爆得很小聲嘛
+
+@%20812|H|20:29
+The pudding is under control.｜布丁在掌控之中。
+> T 3 那眉毛呢
+> H 4 Largely.｜大致上。
+
+@%20812|T|22:52|s pic=b_polas song=Christmas Tree Farm
+約好今天各自偷拍對方五張
+他交出來的有四張都是我在睡覺（？
+最後一張他不給我，說要住在他的皮夾裡
+
+{You are my gift.} 🎀
+
+> H 5 Four is a very small sample.｜四張已經算很少了。
+
+@#ls7|T|30
+他昨天夢到自己變成薑餅人，差一點被吃掉
+長得像他的那一塊我收起來了
+誰都不准吃！！！
+> H 9 I'm told I would have been delicious.｜聽說我應該很好吃。
+
+@#ls8|T|18|s pic=a_jumperT
+互相幫對方設計了醜毛衣
+他那件會響，我這件耳朵會彈起來
+說好照片不外流，所以只給你們看衣服喔
+
+> H 5 I wore it to take out the rubbish. Nobody spoke to me in the lift.｜我穿著它去倒垃圾，電梯裡沒有人跟我說話。
+
+@#x1226|H|20
+Boxing Day. We have done nothing, very thoroughly.｜節禮日。我們很徹底地什麼都沒做。
+> T 6 第三份三明治要不要一人一半
+> H 1 Obviously.｜當然要。
+
+@#ls4|T|25|s pic=b_manor
+上次倒掉的薑餅屋，他蓋成豪宅了……
+有陽台、有車道，小熊住在車庫那一間
+因為那一間採光最好
+
+> H 7 It was only a gingerbread house.｜那只是一間薑餅屋而已。
+> T 2 你剛剛還拿尺跪在地上量！
+
+@#ls5|T|30
+有一封信忘記寄了，結果被收信人的助手看到了
+助手回信了
+我看了三次，還沒有看完（捂臉）
+
+@#ls12|T|25|s pic=tv2f
+十分！！！！！！
+我們家有壁爐了，沒有廣告的那種 🔥
+
+> H 3 I have it in writing. With a rabbit.｜我有書面證明，上面還有兔子。
+
+@#ls3|T|35
+今天的睡前故事是比兔子還高的聖誕襪
+我聽到一半就睡著了，後來呢？？
+> H 420 You were in the sock. So was I.｜後來妳在襪子裡，我也在。
+
+@#ls10|H|15
+Annual report delivered. Outlook for next year, one line: more of the same, please.｜年度報告已送達。明年展望只有一行：請維持現狀。
+> T 7 我可以更任性一點嗎
+> H 1 That was the line.｜就是那一行。
+
+@#x1231|T|14|s duo song=Auld Lang Syne
+{Happy New Year} 🎆
+
+大家都在看煙火
+他在看我，我有發現喔
+
+> H 5 I had the better view.｜我這邊的風景比較好。
+
+@#x11|H|45
+Two lists of resolutions. Hers has my name at number two. I've asked who is at number one.｜兩張新年計畫。她的第二條是我。我問了第一條是誰。
+> T 5 是布丁
+> H 2 Understood.｜了解。
+
+@&01-05|T|15:20|pic=h_berry
+草莓日！一月就可以吃到草莓，倫敦還是有優點的
+我有留最大顆的給他
+……第二大的
+
+@&01-13|T|21:10|pic=g_duck
+今天是橡皮鴨日，七隻全部下水！
+水裡還有一個膝蓋沒地方放的人
+> H 14 I was not consulted.｜沒有人問過我的意見。
+
+@&01-16|T|14:00
+什麼都不做日
+我做得超好，他因為偷偷摺毯子被扣分
+> H 5 It was crooked.｜它是歪的。
+
+@&01-31|T|16:10|s pic=h_cocoa
+熱可可日～
+他負責量溫度，我負責批准棉花糖
+今天批准了六顆
+
+@&02-03|T|20:20|pic=h_oni
+節分撒豆子！鬼出去！福進來！
+鬼是 Hugh 演的，演得好有禮貌，還說不好意思打擾了
+> H 6 One should apologise when entering a house.｜進別人家本來就該打個招呼。
+
+@&02-14|T|21:40|s pic=e_choco
+開巧克力公司的人，情人節收到我做的巧克力
+上面的字糊掉了，他就叫我用念的……
+我沒有念完，因為後面是他念的
+
+{Be mine.} ♡
+
+> H 8 I've had it framed. The cocoa butter objects.｜我想把它裱起來，可可脂不太同意。
+
+@&02-22|T|13:30
+貓貓日！
+為什麼沒有兔兔日……
+> H 11 There is now. I've put it in the diary.｜現在有了，我寫進行事曆了。
+> T 1 是哪一天！！
+> H 2 You'll know.｜到時候妳就知道。
+
+@&03-03|T|15:00|pic=h_hina
+女兒節的娃娃擺好了
+男生娃娃戴了一副小眼鏡，是我幫他戴的
+
+@&03-14|H|19:40
+White Day. She made me sweets in the shape of my glasses. I can't bring myself to eat them.｜白色情人節。她做了眼鏡形狀的和菓子給我，我捨不得吃。
+> T 5 看得到吃不到～
+
+@&03-27|T|17:30|s pic=s_sakura
+櫻花開了 🌸
+他說在日本看過一次，就不想一個人看第二次
+
+> H 4 I said that in confidence.｜那句話我是私下說的。
+
+@&04-30|T|15:40|pic=j_boba
+珍珠奶茶日！
+他第一次用粗吸管，被珍珠嚇了一跳
+> H 5 It arrived at speed.｜它來得很快。
+
+@&05-21|H|16:05
+International Tea Day. Together we invented something remarkable. It turns out to be a matcha latte, and to exist.｜國際茶日。我們一起發明了一種很了不起的東西。原來它叫抹茶拿鐵，而且已經存在了。
+> T 6 它只是比我們早一點點
+
+@&06-04|T|10:40|pic=j_donut
+甜甜圈日
+我先分給他一個洞，他很有禮貌地說謝謝
+後來有給他比較大的那一半啦
+> H 7 The hole was excellent.｜洞很好吃。
+
+@&07-07|T|21:10|s pic=j_tanabata
+短冊寫好了
+不可以說寫什麼，說了會不靈
+只能說他寫的跟我寫的一樣長
+
+@&07-21|T|00:06|s pic=f_cakeblue
+壽星今天可以許三個願望
+他說一個就夠了，然後一直看我
+
+{Happy birthday, my Daddy.} 🎂
+
+> H 4 It came true some time ago.｜很久以前就實現了。
+
+@&07-30|T|15:30|pic=j_cheese
+起司蛋糕日
+樓上關門太大聲，蛋糕塌了一半
+我們兩個吃完，都覺得這樣比較濃
+
+@&08-30|T|20:30|pic=j_marsh
+烤棉花糖
+有三顆焦掉的是隱藏款，不是失誤喔
+> H 3 I have collected all three.｜三款我都收集到了。
+
+@&09-29|H|15:25
+International Coffee Day. I had three cups, out of courtesy. I can hear colours.｜國際咖啡日。出於禮貌我喝了三杯，現在聽得到顏色。
+> T 9 不可以喝第四杯！
+
+@&10-04|T|12:20
+世界動物日！
+祝我們家的雪豹、垂耳兔、窗台的鴿子，還有一隻戴眼鏡的雪貂快樂
+> H 13 Thank you.｜謝謝。
+
+@&10-29|H|00:04
+Seven tiers. I lied about overtime for a week. I regret nothing. Happy birthday, my Tumi.｜七層。我騙她說加班騙了一個禮拜，完全不後悔。生日快樂，我的 Tumi。
+> T 540 嗚嗚嗚嗚嗚嗚嗚嗚嗚嗚嗚嗚
+> T 1 你怎麼這樣啦
+
+@&10-31|T|19:30|pic=f_bucket
+不給糖就搗蛋～
+家裡那位說他有一整間工廠，叫我儘管來
+> H 4 Trick, please.｜我選搗蛋。
+
+@&11-11|T|16:20|pic=j_pocky
+餅乾棒日
+玩了一次那個遊戲，我輸了
+……其實我是故意輸的
+
+@&11-22|T|12:00|s
+今天是好夫婦日
+他在找結婚證書要拍照，我直接牽他的手
+這樣比較快
+
+> H 5 Considerably.｜快很多。
+
+@&12-22|T|20:40|s pic=e_tangyuan
+今年也吃了三碗
+我說的不是我
+
+@&12-24|T|21:50|s pic=e_ginger song=Santa Baby
+{Merry Christmas Eve} 🎄
+今年的牆撐到晚上了！！
+
+@&12-25|T|10:20|s
+{Merry Christmas} 🎁
+今年他送我一整天，手機都關掉了那種
+所以他不會回這篇喔
+
+@~duo|T|s duo
+{Home.}
+
+⠀(\ /)
+(〃ᐢ ᵕ ᐢ〃)♡ʕᵔ ᴥ ᵔʔ
+
+@~duo|T|s duo
+拍了十張，只有一張他有看鏡頭
+剩下的都在看我
+
+> H 6 Ninety per cent is a good score.｜百分之九十，成績很好。
+
+@~duo|T|s duo
+{Stay a little longer.}
+
+@~duo|T|s duo
+他說他不會拍照
+可是我只要靠過去，他就會把手機拿穩
+
+@~duo|T|s duo
+今天的份 ♡
+
+@~duo|T|s duo
+{My favourite place is beside you.}
+
+⠀
+> H 9 Noted. I shall stay where I am.｜記下了，我會待在原地。
+
+@~duo|T|s duo
+他剛剛偷笑，被我拍到了
+證據在這裡
+
+> H 4 That is my ordinary face.｜那是我平常的臉。
+> T 1 平常只有我看得到啦
+
+@~duo|T|s duo
+有人問我們在一起會不會膩
+我去問他，他說「什麼是膩」
+
+@~duo|T|s duo
+{Two cups, one blanket.}
+
+@~duo|T|s duo
+本來在吵誰要去關燈
+現在兩個人都不想動了
+
+> H 5 I turned it off. You'd fallen asleep.｜燈我關了，妳睡著了。
+
+@~duo|T|s duo
+抱著的時候剛好聽得到心跳
+他的比較慢，後來就一樣了
+
+@~duo|T|s duo
+{Yours, always.} 🎀
+
+> H 3 And yours.｜我也是妳的。
+
+@~self|T|self
+今天有乖乖在家
+請誇獎我
+> H 8 Very good, little one.｜很乖，小傢伙。
+> T 1 再一次
+
+@~self|T|self
+頭髮今天自己捲得很好看，拍起來留念
+明天它就不記得了
+
+@~self|T|self
+傳給他之前先放上來給你們看
+> H 5 I'm in a meeting. I've lost my place in it.｜我在開會，現在不知道講到哪裡了。
+
+@~self|T|self
+想睡覺臉
+
+@~mur of|T
+他出門十分鐘了
+床好大
+> H 22 So is the office.｜辦公室也是。
+
+@~mur of|T
+今天幫他選的領帶是有小點點的
+遠遠看是點點，近近看是兔子
+他還沒有發現
+> H 95 Found it. Eleven o'clock, in front of the board.｜發現了。十一點，在董事會面前。
+
+@~mur|T|th=a3
+今天的抹茶拿鐵拉花是兔子
+喝到一半變成馬鈴薯
+
+@~mur|T
+剛剛很認真地跟烤箱說謝謝
+它叮了一聲，應該是不客氣的意思
+
+@~mur|T|th=a7
+窗台的鴿子帶朋友來了
+要不要泡茶呀（認真
+
+@~mur home|T|pic=h_buns
+包子捏了十二個，有一個長得很像 Hugh
+我捨不得吃，他就吃掉了
+……他把自己吃掉了
+> H 10 I was rather good.｜我滿好吃的。
+
+@~mur|T
+想喝茶，但是起不來
+先發文好了
+
+@~mur|T
+打開冰箱
+忘記要拿什麼
+關起來
+又打開，布丁在看我
+
+@~mur|T
+昨天夢到在考試，題目是「請寫出 Hugh 的全部優點」
+寫到鐘響都還沒寫完
+> H 16 What did you put first?｜妳第一個寫什麼？
+> T 3 很會剝橘子
+
+@~mur|T
+為什麼襪子永遠會少一隻
+少的那隻到底過著怎樣的生活
+
+@~mur|T|th=a4
+玄關的拖鞋今天是面對面的
+應該在說悄悄話，先不要打擾它們
+> H 16 They have been at it since breakfast.｜它們從早餐聊到現在了。
+
+@~mur|T|th=a5
+摺紙鶴摺到停不下來
+桌上已經是一個國家了
+
+@~mur of|T
+剛剛穿他的襯衫照鏡子，學他說「Quite.」
+鏡子笑出來了
+> H 18 Delete this.｜刪掉。
+> T 1 Quite.
+
+@~mur|T
+臉盲的壞處：在店裡跟一個人聊了好久
+回家才想起來是每天幫我包麵包的姊姊
+嗚嗚嗚嗚好丟臉
+
+@~mur|T
+我是很安靜的人
+在家裡除外
+
+@~mur of|T
+他傳訊息都會打句號
+收到「好。」的時候要先看是哪一種好
+> H 7 The good kind.｜好的那種。
+> H 1 Always.｜一直都是。
+
+@~mur|T
+今天的進度：看了三頁書，吃了三塊餅乾
+一頁一塊，很規律
+
+@~mur|T|th=a6
+窩在被子裡看漫畫
+外面的事情等我看完這一集再說
+
+@~mur|T
+剛剛在廚房滑了一下，沒有跌倒！
+也沒有人看到！
+好可惜，姿勢很漂亮的說
+
+@~mur|T|th=a8
+可頌今天沒有膨起來
+它有它的想法
+> H 12 I ate two. It was a good idea.｜我吃了兩個，它的想法很好。
+
+@~mur|T
+跟陌生人說話之前要先在心裡排練三次
+結果對方只說了「嗨」
+
+@~mur|T
+耳機裡一直重複同一首歌
+第四十遍了，它應該也累了吧
+
+@~mur tog|T
+剛剛想到一個超好笑的事情，想講給他聽
+走過去就忘記了
+然後我們兩個就站在那裡笑
+
+@~mur|T
+下午四點是最想吃甜食的時間，這是有科學根據的
+根據是我
+
+@~mur|T
+有一種幸福是洗好的毛毯剛曬乾的那五分鐘
+
+@~mur off|T
+放假的早上他還是六點半就醒
+然後躺著不敢動，因為我壓著他的手
+他說麻掉了，可是可以忍
+> H 9 It came back by noon.｜中午以前就恢復知覺了。
+
+@~mur off|T
+今天沒有要去哪裡
+我們的計畫是繼續沒有計畫
+
+@~mur off|T
+兩個人在沙發上搶同一條毯子
+後來發現坐近一點就不用搶了
+
+@~mur off|T|s th=b2
+電視在播什麼我不知道
+腳是暖的就好
+
+@~mur off|T
+他說只是要去買牛奶
+回來帶了花、麵包、一張明信片，沒有牛奶
+> H 6 I'll go back.｜我再去一次。
+> T 1 不用啦，過來
+
+@~mur rain|T
+下雨的聲音好好睡
+可是今天已經睡過兩次了
+
+@~mur rain|T
+雨天的倫敦跟晴天的倫敦
+差別是傘有沒有打開
+
+@~mur rain of|T
+他今天有帶傘！！
+（我塞進他公事包的，他還不知道）
+> H 60 It fell out in the lift. It has ears.｜它在電梯裡掉出來了，上面有耳朵。
+
+@~mur snow|T|th=a2
+下雪了！在窗台上捏了一個小小的雪人
+它跟我一樣高（蹲著的時候）
+
+@~mur snow|T|s th=b7
+雪地上的腳印
+大的是他的，小的是我的
+有一段只有大的，因為我被抱起來了
+
+@~mur sun|T
+難得出太陽
+把自己搬到窗邊曬，要翻面的時候再叫我
+
+@~mur win tog|T
+手太冰了，放進他的口袋裡暖
+裡面已經有一顆糖了，是給我的嗎？是吧？
+> H 5 It was. It was Tuesday's.｜是，那是星期二的份。
+
+@~mur win|T
+冬天起床要分成七個步驟
+我現在在第二個
+
+@~mur spr tog|T
+花粉來了
+哈啾
+> H 4 Bless you.｜保重。
+> T 1 你在客廳耶，用講的就好了呀
+
+@~mur spr|T
+陽台的鬱金香冒出來了
+我每天都有跟它說早安，它應該是聽得懂的
+
+@~mur sum|T|pic=h_ice
+冰淇淋融化的速度比我吃的速度快
+這是一場不公平的比賽
+
+@~mur sum tog|T
+好熱
+他說離遠一點會比較涼，我離遠了
+……還是熱的好了
+
+@~mur aut|T
+撿到一片很完美的葉子
+夾在他的行事曆裡，十月就有顏色了
+
+@~mur aut|T
+可以穿毛衣的天氣了！
+（他的毛衣）
+
+@~mur mon of|T
+星期一
+它又把人帶走了
+
+@~mur fri|T
+星期五！！！！
+今天要第一個聽到他開門的聲音
+> H 14 I've left early. Don't tell the lift.｜我提早走了，不要跟電梯說。
+
+@~mur late tog|T
+十一點了，還不想睡
+想睡的是旁邊那個人，他說「再五分鐘」說了三次
+通常這句話是我說的
+
+@~mur late|T
+睡前在想明天早餐要吃什麼
+想著想著就餓了
+
+@~rec|T|s th=b4
+兩個杯子放在一起，好像在聊天
+
+@~rec|T|s th=b1
+出門的時候他都會先把手伸過來
+也不看我，就等著
+
+> H 5 You always come.｜妳每次都會牽上來。
+
+@~rec win|T|s
+幫他圍圍巾，歪掉了
+他說這樣很好，就這樣去開了一整天的會
+
+@~rec|T|s th=b3
+他切蘋果，切成兔子的形狀
+切完自己看了很久，說左邊那隻比較像我
+
+@~rec|T|s
+睡前問他今天最開心的事是什麼
+他說「現在」
+
+{Good night.} 🌙
+
+@~rec|T|s
+在超市走散了三分鐘
+找到他的時候，他站在布丁前面等我
+
+> H 4 I know where you go.｜我知道妳會去哪裡。
+
+@~rec|T|s th=b6
+在他的大衣口袋裡發現一顆糖
+他說是給我找的
+每天都會換口味
+
+@~rec|T|s
+他在看書，我在看他
+他翻頁的時候說「看夠了嗎」
+還沒
+
+@~rec|T|s
+今天換我幫他吹頭髮
+他閉著眼睛坐得好直，像小學生
+
+> H 7 I was enjoying myself.｜我那是在享受。
+
+@~rec|T|s th=b8
+傍晚回家的路上，影子好長
+他的影子有等我的影子
+
+@~rec|T|s
+{Little things we keep:}
+電影票、糖果紙、他寫的便條
+盒子又滿了，他去找一個更大的
+
+@~rec|T|s th=b5
+他站著不動讓我打領帶
+打了四次，他遲到了五分鐘
+
+> H 6 A worthwhile five minutes.｜很值得的五分鐘。
+
+@~rec|T|s
+一起做晚餐，他負責量，我負責「差不多」
+今天的「差不多」比較好吃
+
+@~rec|T|s
+我說我今天有一點點累
+他沒有說什麼，把沙發的一半空出來，拍了兩下
+
+@~h of|H
+The meeting ran to ninety minutes. It contained four.｜會議開了九十分鐘，內容只有四分鐘。
+
+@~h of|H
+Someone has drawn a rabbit on page seven of my contract. The other party has asked to keep it.｜有人在我的合約第七頁畫了一隻兔子。對方問可不可以留著。
+> T 11 可以～要收授權費喔
+
+@~h|H
+I have been taught to use an emoji. 🙂｜有人教我用表情符號了。🙂
+> T 4 這個看起來好像在生氣
+> H 2 It was the friendliest one.｜這是最友善的一個了。
+
+@~h|H
+A review, in full, of this morning's pancake: rabbit-shaped, structurally unsound, excellent.｜今早鬆餅的完整評語：兔子形狀，結構不穩，非常好。
+
+@~h of|H
+Lunch alone. I bought two of everything out of habit.｜一個人吃午餐。習慣性地每樣都買了兩份。
+> T 6 另一份拿回來給我！
+
+@~h|H
+I own a chocolate company. I am not permitted to touch the biscuits on the second shelf.｜我有一間巧克力公司，但是第二層的餅乾我不准碰。
+> T 5 對
+
+@~h|H
+She says I post like a letter. Yours faithfully, H. Hugo.｜她說我發文像在寫信。敬祝商祺，H. Hugo。
+
+@~h of|H
+There is icing sugar on my lapel. I have decided it is staying.｜西裝領子上沾到了糖霜，我決定留著。
+
+@~h|H
+Things I was wrong about this week: the umbrella, the film, the third pudding.｜這禮拜我說錯的事：雨傘、電影，還有第三個布丁。
+> T 7 還有鴿子
+> H 1 And the pigeon.｜還有鴿子。
+
+@~h of|H
+A supplier asked whether I ever switch off. At six, I said. Someone waits by the door.｜廠商問我會不會有下班的時候。我說六點，有人在門口等我。
+> T 13 我沒有等！剛好經過而已
+
+@~h|H
+The violets on the balcony have been given names. I am expected to remember all of them.｜陽台的紫羅蘭都有名字了，而且我應該要全部記得。
+
+@~h|H
+I was asked for my hobbies. I said, "She collects pebbles." It took me a moment to see the problem.｜有人問我的興趣是什麼。我說「她在收集小石頭」。過了一會兒我才發現哪裡不對。
+
+@~h rain|H
+Raining. One umbrella, two people, no complaints.｜下雨。一把傘，兩個人，沒有意見。
+
+@~h off|H
+Day off. I was told to relax by eleven. I am running late.｜今天放假。有人規定我十一點以前要放鬆，我進度落後了。
+> T 5 過來沙發這邊，我幫你
+
+@~he|H
+She fell asleep on page two. I have read on, quietly, in case the book minds.｜她在第二頁就睡著了。我繼續小聲念，怕書會介意。
+
+@~h of|H
+New tasting notes from the household: "sweet, a bit shy, tastes like Sunday." We are printing it.｜家裡送來的試吃評語：「甜甜的，有一點害羞，吃起來像星期天。」我們決定印在盒子上。
+> T 8 我亂講的耶！！！
+
+@~h|H
+Number of people I follow: one. It is sufficient.｜追蹤人數：一。很夠了。
+
+@~h|H
+I have lost at board games to the same opponent for nine consecutive weeks. I am beginning to suspect the dice.｜我連續九個禮拜在桌遊輸給同一個人，我開始懷疑骰子了。
+> T 6 骰子是無辜的
+
+@~h of|H
+Left the house with two gloves. Arrived with one, and a carrot.｜出門的時候有兩隻手套，到公司剩一隻，還有一根胡蘿蔔。
+> T 9 小橘有乖嗎
+> H 3 He chaired the ten o'clock.｜十點的會是他主持的。
+
+@~he|H
+It is quiet tonight. She is humming in the next room. I take it back.｜今晚很安靜。她在隔壁房間哼歌。我收回那句話。
+
+@~q|T
+今天不想說話
+
+@~q|T
+布丁沒有味道
+
+@~q|T
+……
+
+@~hq|H
+I was wrong, and I said it badly. Both of those are mine to mend.｜是我錯了，而且我還沒有好好說。這兩件事都該由我來補。
+
+@~hq|H
+Not today, thank you.｜今天先不發了，謝謝。
+
+@~mk|T|s
+他買了三個布丁回來
+我還在生氣喔
+（吃了兩個
+
+> H 5 The third is also yours.｜第三個也是妳的。
+
+@~mk|T|s
+和好了
+吵架的時候忘記的事情是，我們兩個其實都在怕同一件事
+
+@~mk|T
+昨天對不起，那篇悶悶的不是在說你們
+是在說他
+他今天有好好抱我了
+
+@~skT|T
+發燒了……頭重重的
+他拿著便條紙走來走去，幾點吃什麼都寫好了
+> H 3 Phone down, little one.｜手機放下，小傢伙。
+
+@~skT|T
+生病的好處：粥有人餵
+壞處：他的眉毛一直皺著，我用手指幫他壓平
+> H 6 Sleep.｜睡覺。
+> T 1 好～
+
+@~skH|T
+他說他只是有一點點鼻音
+講完就咳了十五秒
+現在被我用棉被捲起來了
+
+@~skH|T
+家裡的大隻生病了
+他一直說不用照顧他，手卻抓著我的袖子不放
+
+@~tra|T
+他出差了
+今天的床好大，被子好多，都不用搶
+……好無聊喔
+> H 30 I've left you my side. Look after it.｜我那一半先交給妳保管。
+
+@~tra|T
+在他的枕頭上噴了一點點他的古龍水
+不要告訴他
+> H 45 I read this account, little thief.｜這個帳號我看得到，小小偷。
+
+@~trb|H
+Home by tonight. I have packed badly and I don't mind.｜今晚到家。行李收得很亂，我不在意。
+> T 4 我有煮湯！！
+
+@~trip|T|s
+出來玩了！！
+行李箱有一半是我的零食，另一半也是
+
+> H 6 I am wearing everything I own.｜我的衣服都穿在身上了。
+
+@~trip|T|s
+今天走了好多路，腳腳好酸
+他說上來，我就上去了，背後的風景很好
+
+@~trip|T
+在旅館的床上跳了三下
+很彈，給五顆星
+> H 4 Four. The pillow is a disgrace.｜四顆。枕頭太糟糕了。
+
+@~trip|T|s
+{Somewhere new, still us.}
+
+@~mur|T
+剛剛把遙控器找到了
+在冰箱裡
+不要問
+
+@~mur|T
+寫了三張便條，兩張是提醒自己記得看第一張
+
+@~mur|T
+有些餅乾一看就知道是要留給自己的
+
+@~mur|T
+今天很有精神，已經做完一件事了
+（起床
+
+@~mur|T
+剛剛對著鏡子練習很兇的表情
+鏡子說好可愛
+> H 21 The mirror is correct.｜鏡子說得對。
+
+@~mur|T
+電鈴響了，假裝不在家
+結果是我自己訂的包裹……追出去的時候超社死
+
+@~mur|T
+洗碗洗到一半開始玩泡泡
+碗還有三個，泡泡有一百個
+
+@~mur|T
+想養成運動的習慣
+今天先從想開始
+
+@~mur|T
+泡了茶，忘記喝，變成涼茶
+再熱一次，再忘記一次
+
+@~mur|T
+把書櫃照顏色排好了
+現在找不到任何一本書，可是好漂亮
+> H 33 I found the economics. It is under "sad green".｜我找到經濟學那幾本了，在「難過的綠色」那一區。
+
+@~mur|T
+剛剛打噴嚏，窗台的鴿子回頭看我
+對不起啦
+
+@~mur|T
+發現一個道理
+只要把待辦事項寫得很小，看起來就不多
+
+@~mur|T
+今天的糖霜調得剛剛好
+手指可以證明
+
+@~mur|T
+聽到樓上在搬家具
+不知道他們的沙發最後會住在哪裡
+
+@~mur|T
+迷路了五分鐘，發現一間好可愛的店
+迷路的投資報酬率很高
+
+@~mur|T
+臉盲日記
+今天認出了麵包店的姊姊！！因為她穿圍裙
+……她隔壁那位也有穿
+
+@~mur|T
+想到以前做過的糗事
+在沙發上滾了一圈
+
+@~mur|T
+今天的雲長得像一隻胖胖的兔子
+後來變成一隻更胖的
+
+@~mur|T
+指甲塗了粉紅色
+左手是我塗的，右手也是我塗的，看得出來哪一隻吧
+
+@~mur|T
+做了一個很長的夢
+醒來只記得裡面有布丁
+
+@~mur|T
+安靜地喝完一杯熱牛奶
+今天有好好照顧自己，打勾 ✓
+
+@~mur|T
+跟紫羅蘭說話說到一半，發現窗戶是開著的
+樓下的人應該都知道它叫什麼名字了
+
+@~mur|T
+貼紙買了就會捨不得用
+所以現在有一本捨不得
+
+@~mur|T
+練習把和菓子捏成橘子
+捏出來是一顆很有個性的橘子
+
+@~mur|T
+剛剛很帥氣地關上抽屜
+夾到自己的袖子
+
+@~mur|T
+下午的陽光會慢慢走過地毯
+我的工作是跟著它換位置
+
+@~mur|T
+列了一張清單叫「不用做的事」
+看了心情很好
+
+@~mur|T
+烤了瑪德蓮
+肚臍有出來！！！（只有懂的人會跟我一起開心）
+
+@~mur|T
+今天只想講三個字
+好想睡
+
+@~mur|T
+有時候會突然很想念一碗很普通的飯糰
+就去做了
+
+@~rec|T|s
+今天他先說「我想妳了」
+我在他旁邊
+他說，嗯，還是想
+
+> H 5 It seemed relevant.｜我覺得有必要說。
+
+@~rec|T|s
+他寫字的時候會把紙壓得很平
+我把手放在旁邊，他就連我的手一起壓平
+
+@~rec|T|s
+問他喜歡我什麼
+他想了好久，我以為他睡著了
+結果他說「在排順序」
+
+> H 11 I am at forty.｜排到第四十項了。
+
+@~rec|T|s
+他學我用貼圖，傳了一隻在哭的兔子
+然後跑過來問我這隻是不是在笑
+
+@~rec|T|s
+兩個人的牙刷靠在一起
+{Good morning.}
+
+@~rec|T|s
+他記得我每一次說「下次」的東西
+今天的下次是一盒草莓
+
+@~rec|T|s
+一起走路的時候他會慢慢變慢
+變成我的速度
+
+@~rec|T|s
+在他的書裡找到一張我寫的便條
+是去年的，他拿來當書籤
+
+> H 6 It is always the right page.｜夾在哪一頁都剛剛好。
+
+@~rec|T|s
+今天吃到好吃的
+兩個人同時把最後一口推給對方
+後來切成兩半
+
+@~rec|T|s
+{He hums when he thinks I'm asleep.}
+
+@~h|H
+A colleague described me as "warmer lately". I have asked for this to be kept out of the minutes.｜同事說我「最近比較溫暖」。我要求這句話不要寫進會議紀錄。
+> T 8 寫進去寫進去！！
+
+@~h|H
+I went out for bread and came back with a pebble. It was a gift.｜我出門買麵包，帶回來一顆小石頭。是別人送我的。
+> T 3 那是我送的！它是橢圓形的耶，很難找
+
+@~h|H
+She has reorganised my ties by "mood". I appear to own eleven sad ones.｜她把我的領帶照「心情」重新排過。看來我有十一條難過的領帶。
+
+@~h|H
+The word of the day is "just a little bit more". That is five words. I was overruled.｜今日單字：「再一下下」。那不是一個單字。抗議無效。
+
+@~h|H
+I counted the cushions. There are more than yesterday. No one will explain.｜我數了抱枕，比昨天多。沒有人願意說明。
+> T 6 它、它們自己變多的
+
+`;
