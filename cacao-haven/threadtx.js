@@ -47,7 +47,7 @@ Asked today what my scoring criteria are. Whether she takes a second piece.｜�
 > T 9 那昨天那個口味幾分呀
 > H 3 You took four, little rabbit. It's in production.｜妳拿了四塊，小兔子。已經在生產了。
 
-@%20810|T|20:04
+@%20810|T|20:04|th=a7
 那隻鴿子今天又來了！
 牠有對我點頭！！是真的！！！
 > H 2 I believe you.｜我相信妳。
@@ -62,7 +62,7 @@ Asked today what my scoring criteria are. Whether she takes a second piece.｜�
 
 > H 4 What box?｜什麼盒子？
 
-@%20811|T|09:17
+@%20811|T|09:17|th=a2
 下雪了！！！！！！！！！！
 我三秒就起床了
 > H 6 Two point eight. I counted.｜二點八秒，我有數。
@@ -84,7 +84,7 @@ Asked today what my scoring criteria are. Whether she takes a second piece.｜�
 
 > H 6 I was looking at the right thing.｜我看的方向沒有錯。
 
-@%20811|H|22:06
+@%20811|H|22:06|hint=x_relic
 Nine out of ten. The missing point: our fireplace has adverts.｜九分。扣掉的那一分：我們家的壁爐有廣告。
 > T 3 有真的壁爐就給你十分～
 > H 2 In writing, please.｜請寫成書面。
@@ -109,7 +109,7 @@ An order was received. Execution as follows:｜收到一筆訂單，執行如下
 ^From Daddy.
 > H 1 The first like, comment, and share belong to the owner of this account. No objections accepted.｜第一個讚、第一則留言、第一次分享，都屬於這個帳號的主人。不接受異議。
 
-@%20812|T|09:36|s
+@%20812|T|09:36|s duo
 他幫我種了一棵用字做的聖誕樹
 在他那邊，你們自己去看
 我只是說想要一棵樹而已……寫成這樣是要我怎麼辦啦 (〃▽〃)
@@ -134,7 +134,7 @@ An order was received. Execution as follows:｜收到一筆訂單，執行如下
 > H 4 I heard nothing.｜我什麼聲音都沒聽到。
 > T 1 ……爆得很小聲嘛
 
-@%20812|H|20:29
+@%20812|H|20:29|hint=#3,#4,#5,r_cake,r_jars,r_pot
 The pudding is under control.｜布丁在掌控之中。
 > T 3 那眉毛呢
 > H 4 Largely.｜大致上。
@@ -310,7 +310,7 @@ International Coffee Day. I had three cups, out of courtesy. I can hear colours.
 祝我們家的雪豹、垂耳兔、窗台的鴿子，還有一隻戴眼鏡的雪貂快樂
 > H 13 Thank you.｜謝謝。
 
-@&10-29|H|00:04
+@&10-29|H|00:04|duo
 Seven tiers. I lied about overtime for a week. I regret nothing. Happy birthday, my Tumi.｜七層。我騙她說加班騙了一個禮拜，完全不後悔。生日快樂，我的 Tumi。
 > T 540 嗚嗚嗚嗚嗚嗚嗚嗚嗚嗚嗚嗚
 > T 1 你怎麼這樣啦
@@ -1052,5 +1052,462 @@ The word of the day is "just a little bit more". That is five words. I was overr
 @~h|H
 I counted the cushions. There are more than yesterday. No one will explain.｜我數了抱枕，比昨天多。沒有人願意說明。
 > T 6 它、它們自己變多的
+
+@~duo|T|s duo
+今天的合照來了～
+他說昨天不是才拍過
+昨天是昨天呀
+
+@~duo|T|s duo
+{Look, he's smiling.}
+
+> H 4 I am not.｜我沒有。
+
+@~duo|T|s duo
+手機跳出來說「空間不足」
+全部都是他，一張都不能刪
+
+@~duo|T|s duo
+偷親成功 ♡
+他有躲，可是是往我這邊躲
+
+> H 6 A miscalculation.｜計算失誤。
+
+@~duo|T|s duo
+想要一張正常的合照
+第一張我眨眼，第二張他眨眼，第三張都在笑
+那就第三張吧
+
+@~duo|T|s duo
+{Same him, same me.}
+
+@~duo|T|s duo
+他說他不上相
+……你們看，根本亂講
+
+@~duo|T|s duo
+拍照數三二一
+數到二他就轉過來，害我糊掉
+
+@~duo|T|s duo
+跟他說要發出去喔
+他把眼鏡扶好，說「可以了」
+
+@~duo|T|s duo
+{Mine.} 🌸
+
+> H 2 Correct.｜正確。
+
+@~duo|T|s duo
+兩個人的頭靠在一起剛剛好
+像本來就設計成這樣
+
+@~duo|T|s duo
+今天沒有發生什麼事
+就是很喜歡今天
+
+@~duo|T|s duo
+請看他的表情
+這是他很開心的意思，我有翻譯證書
+
+@~hint #4 b_sticker|H
+The aprons are in their usual places.｜圍裙掛在老地方。
+> T 4 右邊那個是我！！不是圍裙！
+> H 3 Is it.｜是嗎。
+
+@~hint #4|H
+Black, cream. In that order.｜黑的，米白的。照這個順序掛。
+
+@~hint #5 b_sticker|H
+Two puddings yesterday. One today. I am only reporting.｜昨天有兩個布丁，今天剩一個。我只是如實報告。
+> T 2 不要看我
+
+@~hint #5|H
+New sticker on the fridge. I approve of the likeness.｜冰箱上有新的貼紙，畫得很像。
+> T 7 冰箱旁邊那撮頭髮也很像喔
+> H 2 What hair.｜什麼頭髮。
+
+@~hint #3|H
+The red pot. It is said to cook faster.｜紅色的鍋子。聽說煮東西比較快。
+> T 5 有人說的，是我說的
+
+@~hint #3|H
+Soup. Twenty minutes. Someone keeps lifting the lid.｜湯，再二十分鐘。有人一直掀蓋子。
+> T 1 只是看看
+
+@~hint #15|H
+The wine rack. One bottle has rabbit ears. I didn't ask.｜酒櫃。有一瓶多了兔子耳朵，我沒有問。
+
+@~hint #15|H
+A good year.｜那一年的很好。
+> T 6 你在說酒，還是在說照片右邊
+> H 4 Yes.｜對。
+
+@~hint r_book k_photobook|H
+Chapter nine. It has been chapter nine for four days.｜第九章。已經第九章四天了。
+> T 3 因為你都在看旁邊
+
+@~hint r_book|H
+A book, a table, good light.｜一本書，一張桌子，光線很好。
+> T 8 那是我的頭髮！！
+> H 2 The light is very good.｜光線真的很好。
+
+@~hint r_book r_cand|H
+Reading.｜看書。
+
+@~hint r_jars r_pot|H
+Three jams. I am told the red one is mine.｜三罐果醬。聽說紅色的是我的。
+> T 5 三罐都是我的，紅色的借你
+
+@~hint r_jars|H
+Jam, before anyone got to it.｜果醬，還沒有人動過的時候。
+
+@~hint r_cake|H
+The cake under glass. It was larger yesterday.｜玻璃罩裡的蛋糕。昨天比較大。
+> T 2 它自己縮水的
+
+@~hint r_cake|H
+Portrait of a cake.｜蛋糕的肖像。
+> T 4 後面那位呢
+> H 5 Out of focus.｜失焦了。
+
+@~hint r_cand candles|H
+Candlelight. I am testing the camera.｜燭光。我在測試相機。
+> T 3 測試了四十張
+
+@~hint candles|H
+Table for two. That is all I shall say.｜兩個人的位子。我只說到這裡。
+
+@~hint r_cand|H
+A candle. It smells of figs, or possibly of someone's shampoo.｜一根蠟燭。聞起來像無花果，也可能是某人的洗髮精。
+> T 6 是洗髮精
+
+@~hint r_pot|H
+Tea. Two cups gone, one of them mine.｜茶。喝掉兩杯，有一杯是我的。
+
+@~hint r_pot|H
+The teapot has nothing to add.｜茶壺沒有要補充的。
+> T 4 可是照片左邊有
+
+@~hint a_globe|H
+A very accurate globe.｜很精準的一顆水晶球。
+> T 5 裡面有兩個人，外面有一個半
+
+@~hint a_globe k_jar1 k_jar2 k_jar3 k_jar4 k_jar5|H
+My desk. Nothing on it is mine except the pen.｜我的書桌。上面只有鋼筆是我的。
+
+@~hint k_jar1 k_jar2 k_jar3 k_jar4 k_jar5|H
+The jar is for coffee I did not buy. It is filling nicely.｜罐子裡是我沒有買咖啡的錢，存得很順利。
+> T 3 我每天都有檢查
+
+@~hint k_photobook r_diary|H
+I was told not to read it. I am photographing the cover.｜有人叫我不可以看，所以我拍封面。
+> T 1 不可以！！
+> H 2 The cover.｜只有封面。
+
+@~hint #10 x_paint|H
+The view from the bedroom. It has improved.｜臥室的窗景，變好看了。
+> T 9 窗簾旁邊有人
+> H 2 As I said.｜我說過了。
+
+@~hint #10|H
+The window. The better view is on this side of it.｜窗戶。比較好看的在裡面這一邊。
+
+@~hint x_paint|H
+A painting. The rabbit is the better subject.｜一幅畫。兔子畫得比較好。
+
+@~hint r_wine #13|H
+One glass. The other is being held off camera.｜一杯。另一杯在鏡頭外面，有人拿著。
+> T 4 我沒有喝完！只有一口
+> H 3 Four.｜四口。
+
+@~hint r_wine|H
+The balcony, half past something.｜陽台，某個時間的半點。
+
+@~hint #13|H
+Two chairs. They used to be further apart.｜兩張椅子。以前放得比較遠。
+> T 6 是椅子自己靠過去的
+
+@~hint #0|H
+The slippers. Both pairs. I check.｜拖鞋。兩雙都在，我會檢查。
+> T 5 我也在呀
+
+@~hint #0|H
+Hall floor. Black, white, black, pink.｜玄關的地板。黑，白，黑，粉紅。
+
+@~hint #14|H
+Seats six. We use one.｜可以坐六個人，我們用一個。
+> T 3 一個半啦
+
+@~hint #14|H
+The sofa. The cushions multiply when I look away.｜沙發。我一轉頭抱枕就會變多。
+
+@~hint #8|H
+The pink chair. It keeps its shape for ten minutes after she's gone.｜粉紅色的椅子。她離開以後，形狀還會留十分鐘。
+> T 4 我還沒離開啊
+> H 2 So I see.｜看到了。
+
+@~hint b_felt #6|H
+The bookshelf. Row three is under new management.｜書架。第三層換人管理了。
+> T 5 貂先生和兔小姐很認真在上班
+
+@~hint #6|H
+Three of these are comic books in disguise.｜其中三本是偽裝過的漫畫。
+> T 1 你怎麼知道是哪三本！！
+
+@~hint k_av1 k_av2 k_av3 k_av4 k_av5|H
+The avocado has a new leaf. So has the household, allegedly.｜酪梨長了新葉子。聽說家裡也翻開了新的一頁。
+
+@~hint k_av1 k_av2 k_av3 k_av4 k_av5|H
+Day something of the avocado. It is sung to daily.｜酪梨第不知道幾天。每天都有人唱歌給它聽。
+> T 6 它喜歡第二首
+
+@~hint a_choco|H
+Nine chocolates. I turned round. Eight.｜九顆巧克力。我轉過身，八顆。
+> T 2 …………
+> H 1 There is some on your chin.｜妳下巴有沾到。
+
+@~hint #12|H
+The chief accountant has been watered.｜財務長已經澆過水了。
+> T 5 他今天心情很好，有多長一片葉子
+
+@~hint #7 r_paper|H
+My desk. The tooth marks on the pen are not mine.｜我的書桌。筆上的牙印不是我的。
+> T 4 是筆先動口的
+
+@~hint #7|H
+Working from home. Results vary.｜在家上班，成效不一定。
+> T 3 我有很安靜！
+> H 2 That was the problem.｜問題就出在這裡。
+
+@~hint box c_parcel|H
+A parcel. It arrived with a supervisor.｜一個包裹，附贈一位監工。
+
+@~hint e_rose|H
+Roses. Some of the pink in this picture is not roses.｜玫瑰。照片裡有一些粉紅色，不是玫瑰。
+> T 7 (〃▽〃)
+
+@~dout street|T|s duo
+今天的街上，今天的我們
+手牽著，所以買東西只能一人出一隻手
+
+@~dout street park|T|s duo
+{Out with him.}
+
+出門五分鐘就拍了一張
+他說「才剛鎖門」
+
+@~dout park|T|s duo
+公園的長椅，他坐左邊，我坐他旁邊
+（中間沒有位子給別人）
+
+> H 6 There was never going to be.｜本來就沒有。
+
+@~dout park|T|s duo
+今天散步繞了三圈
+第一圈看樹，第二圈看鴨子，第三圈看他
+
+@~dout bookshop|T|s duo
+說好只看五分鐘
+……已經一個小時了，兩個人都沒有要走的意思
+
+> H 9 I have read forty pages of a book I do not own.｜我看了四十頁，書還不是我的。
+
+@~dout tearoom|T|s duo
+下午茶！！
+他負責倒茶，我負責把上面那一層變不見
+
+@~dout tearoom bistro|T|s duo
+{Table for two, please.}
+
+@~dout bistro|T|s duo
+他幫我切好才推過來
+自己的都涼了
+
+@~dout kyoto|T|s duo
+在京都
+他用日文說了一整句，發音好標準，然後看我有沒有在聽
+
+@~dout kyoto kyshop|T|s duo
+{Kyoto, with you.}
+
+@~dout shcity|T|s duo
+在上海！
+他替我拿包包，拿得很正式，好像在護送什麼重要的東西
+
+> H 5 I was.｜確實是。
+
+@~dout museum|T|s duo
+美術館規定不能拍畫
+沒有說不能拍他
+
+> H 7 I was told to look thoughtful.｜有人叫我看起來要像在思考。
+
+@~dout river|T|s duo
+河邊風好大
+躲在他的大衣裡面拍的
+
+@~dout market|T|s duo
+市場的阿姨說我們有夫妻臉
+他付錢的時候多買了一袋蘋果
+
+@~dout wheel cinema plane airport garden shelter studio shop0 shop1 haunt kyinn shop|T|s duo
+今天也有合照！
+一天一張，存起來
+
+@~dout wheel cinema plane airport garden shelter studio shop0 shop1 haunt kyinn shop|T|s duo
+{Wherever, as long as.}
+
+@&11-22|H|21:30|duo
+Once a year I am allowed to post one of these. It is good husband day. I looked it up.｜這種照片我一年可以發一次。今天是好丈夫日，我查過了。
+> T 0 等一下
+> T 1 你發了！！！！是合照！！！
+> H 3 Don't get used to it.｜不要習慣。
+> T 1 我截圖了，我印出來了，我要貼在牆上
+
+@~dout any|T|s duo
+拿手機的手好痠
+可是他的臉有拍到，值得
+
+@~dout any|T|s duo
+{Us, somewhere.}
+
+@~dout any|T|s duo
+出來走走
+他說我每三步就停下來拍一張
+才沒有，是四步
+
+> H 7 Three. I counted.｜三步，我數過。
+
+@~dout any|T|s duo
+路人說可以幫我們拍
+我太緊張，只會說謝謝謝謝謝謝
+
+> H 6 It is a good photograph. She thanked him six times.｜拍得很好。她謝了六次。
+
+@~dout any|T|s duo
+今天的他今天的我
+收進相簿～
+
+@~dout any|T|s duo
+{Hold my hand, please.}
+
+> H 1 Already am.｜已經牽著了。
+
+@~dout any|T|s duo
+外面好多人喔
+躲在他旁邊就剛剛好
+
+@~dout any|T|s duo
+他記得每一間我說過「下次再來」的店
+今天就是那個下次
+
+@~self|T|self
+自拍一張證明我今天有洗頭
+
+@~self|T|self
+拍了二十張，刪掉十九張
+就決定是妳了
+
+@~self|T|self
+在練習新的角度
+手機差點掉到臉上
+
+@~self|T|self
+{Hi.} 🌸
+
+@~self|T|self
+有人說想看我現在的表情
+就是這個表情
+> H 2 I did.｜是我說的。
+
+@~self|T|self
+今天的臉還不錯
+借放一下
+
+@~self|T|self
+想他的臉
+（跟平常的臉一樣，因為平常也在想
+
+@~self|T|self
+無聊到開始自拍
+結果拍一拍就不無聊了
+
+@~hout street shcity kyoto|H
+The street. Nothing much in frame.｜街上。畫面裡沒什麼特別的。
+> T 3 ？？？我就在那裡耶
+> H 2 As I said. Nothing much. Everything.｜沒什麼特別的，就是全部而已。
+
+@~hout street market|H
+Went out for bread.｜出門買麵包。
+> T 4 圍巾有入鏡喔
+> H 2 It is a good scarf.｜那條圍巾很好看。
+
+@~hout park garden|H
+The pond. Two ducks, one distraction.｜池塘。兩隻鴨子，一個讓人分心的。
+
+@~hout park river garden|H
+Trees. I am told they are very photogenic.｜樹。聽說很上相。
+> T 2 我有在旁邊揮手！
+> H 1 I cropped it.｜我裁掉了。
+> T 1 沒有裁乾淨
+
+@~hout bookshop|H
+A bookshop. I came for one book.｜書店。我只是來買一本書。
+> T 5 然後帶走六本，跟一個我
+
+@~hout museum|H
+Modern art, partly obstructed.｜現代藝術，有一部分被擋住了。
+> T 3 哪有擋住！是陪襯
+
+@~hout tearoom bistro|H
+The table. I have been outvoted on the cake.｜桌子。蛋糕要點哪一種，我投票輸了。
+> T 4 一比一呀
+> H 1 Precisely.｜就是這樣才輸的。
+
+@~hout any|H
+Out. The light was good.｜出門。光線很好。
+> T 6 他說的光線在照片右邊啦
+
+@~hout any|H
+A walk. I carried the bag, the coat and the conversation.｜散步。包包、外套和聊天，都是我負責拿的。
+> T 2 聊天是我負責的！！
+
+@~h|H|th=c1
+London, eleven at night. Clear.｜晚上十一點的倫敦，天氣很好。
+> T 4 玻璃上有我耶
+> H 3 A trick of the light.｜光線的關係。
+
+@~h|H|th=c2
+The spoon is clean.｜湯匙很乾淨。
+> T 6 你拍湯匙的時候我在對它做鬼臉
+
+@~h|H|th=c3
+Someone has written on the mirror. I shall leave it there.｜有人在鏡子上寫字，我會留著。
+> T 2 ♡
+
+@~h|H|th=c7
+Raining. The umbrella leans to the left. It has always done that.｜下雨。這把傘會往左邊歪，一直都是這樣。
+> T 5 你的右邊都濕了！！
+> H 2 The umbrella's decision.｜是傘的決定。
+
+@~h|H|th=c5
+Lunch. Numbers are falling.｜午餐，數量正在下降。
+> T 3 薯條是大家的
+> H 1 There are two of us.｜我們只有兩個人。
+> T 1 對呀，大家
+
+@~h|H|th=c6
+New watch strap.｜新的錶帶。
+> T 4 那是我的髮圈！！找好久
+> H 2 I know where it is.｜我知道它在哪裡。
+
+@~h|H|th=c4
+The 18:42 is running late. I don't mind.｜十八點四十二分的車誤點了，我不介意。
+> T 9 我睡著了嗎
+> H 1 Go back to sleep.｜繼續睡。
+
+@~h|H|th=c8
+Page ninety. I can't turn it at present.｜第九十頁，目前沒辦法翻。
 
 `;
