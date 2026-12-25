@@ -20,7 +20,7 @@ T bedR night bed 抱著一封封了火漆的信 !shy %letter
 = 平安夜的最後，Hugh 給了 Tumi 一封親手寫的信。寫了什麼，只有她知道。
 
 #ad25|最後一扇小窗|HT.brunch|12-25 -30 :hug
-H rug2 robe stand 把小房子往兩邊打開 !soft
+H rug2 robe stand 穿著睡袍，把小房子往兩邊打開 !soft
 T rug1 red stand 兩隻手摀著嘴巴 !surp
 > 最後一扇窗要把整棟小房子打開才找得到。屋子往兩邊展開，裡面是一座深藍色的花園，小燈一顆一顆亮起來。 / T：好漂亮……咦，這裡有鑰匙，還有好多張紙喔。 / H：A house outside London. There's a garden, a pond, and a cherry tree older than both of us.｜倫敦郊外的一棟房子，有庭園、有水池，還有一棵比我們兩個都老的櫻花樹。 / T：……是真的房子嗎？可以走進去的那種？ / H：Quite real. The papers as well. Every one of them has your name on it.｜是真的，那些文件也是，每一張寫的都是妳的名字。
 > T：為什麼都寫我呀……我又沒有做什麼。 / H：You needn't have. I only want you to have somewhere to go, always, whatever you choose.｜妳本來就不用做什麼。我只是希望，不管妳怎麼選，永遠都有地方可以去。 / T：那我選這裡呀。你在的這裡。 / H：I had hoped so. I didn't like to assume.｜我是這樣希望的，只是不想自己先當真。 / 她一手握著鑰匙，一手抓著他的袖子，兩邊都不肯放。早餐的鬆餅冷掉了，沒有人發現。
@@ -31,6 +31,26 @@ H rug2 robe sit 等她先拆 !soft
 T rug1 red sit 拆禮物拆得到處都是紙 @gift !happy %unwrap
 > T：今年的好輕喔……是空的嗎？ / H：Look again.｜再看一次。 / 盒子裡只有一張紙，寫著：「今天整天不開手機。」 / T：……這個比什麼都貴耶！ / H：The board thought so too.｜董事會也是這麼說的。
 = 又一年聖誕節，Hugh 的禮物是一張紙條，上面寫著他今天整天不開手機。
+
+#ad25t|文字聖誕樹|HT.xtree1|12-25 -30 :hug :sweet &knee
+H chair robe sit 穿著睡袍，被她坐成一張椅子 @phone !soft %type
+T bean red sit 窩在他懷裡滑手機 !happy
+> 窗外的雪從天亮就開始下，暖氣把書房的玻璃蒸得霧霧的。她換好聖誕洋裝就跑來書房，爬到他腿上窩好，把手機舉到他面前。 / T：Hugh，你看，有人用字排成一顆愛心耶……好可愛喔。 / T：那、那你可以幫我做一棵聖誕樹嗎？用字做的那種。 / H：A Christmas tree made of words? Tumi, you do know I build companies, not poems, right?｜用字做的聖誕樹？小兔子，妳知道我是蓋公司的，不是寫詩的吧？ / T：知道呀……可是今天是聖誕節嘛，Daddy。 / H：Well. If it's an order from my queen, I suppose I can make an exception.｜好吧。既然是我的女王下的命令，我想可以破例一次。
+> 他接過手機，另一隻手還圈著她的腰。打了又刪，刪了又打，眉頭皺得像在看季報，整整十分鐘。 / T：好了沒呀……我可以偷看一下下嗎？ / H：Not yet. Bespoke work takes time.｜還不行。訂製的東西要花時間。 / H：Here. Your bespoke Christmas tree. Read it carefully.｜好了，妳的訂製聖誕樹。仔細看。
+> 他的帳號 @H.Hugo 多了一則新貼文，第一行寫著：An order was received. Execution as follows:（收到一筆訂單，執行如下：） / ^△ / ^My / ^Only / ^Little / ^Stubborn / ^Sweet Rabbit / ^I will build you a / ^Kingdom where you can be / ^As chaotic and silly as you want / ^Your laughter is my favorite currency / ^Your tears are my only unacceptable loss / ^Every kiss is a contract I will never terminate / ^This heart, once a fortress, is now your private garden / ^And I, Hugh Hugo, am your first and last subject. Forever. / ^|| / ^From Daddy.
+> 貼文底下只有一個讚、一則留言、一次分享，全都是他自己。留言寫著：The first like, comment, and share belong to the owner of this account. No objections accepted.（第一個讚、第一則留言、第一次分享，都屬於這個帳號的主人。不接受異議。） / 她一行一行念下去：我唯一的、小小的、倔強的、甜甜的兔子。我會給妳一個王國，妳想多亂、多傻都可以。妳的笑是我最喜歡的貨幣，妳的眼淚是我唯一不能接受的損失。每一個吻，都是我永遠不會終止的合約。這顆心以前是一座堡壘，現在是妳的私人花園。而我，Hugh Hugo，是妳第一個、也是最後一個子民。永遠。 / T：……你、你幹嘛寫成這樣啦。人家只是說要一棵樹而已…… / H：Does it meet your specifications?｜符合妳的規格嗎？ / T：……符合。超級符合的。 / H：Good. Then from now on, this is the only kind of tree I'll decorate.｜很好。那從現在開始，這是我唯一會裝飾的樹。
+> 他低下頭親她，親得很慢，像在合約上蓋章。 / H：Merry Christmas, my Tumi. My one and only home.｜聖誕快樂，我的 Tumi。我唯一的家。 / T：聖誕快樂……Hugh。
+> 她又把那棵樹從頭滑到尾，忍不住笑出來。 / T：Daddy，你這棵樹也太大了吧……底下好寬喔，比上面胖好多。 / H：Is it? I thought it was just the right size.｜是嗎？我覺得剛剛好。 / H：A tree needs deep roots to stand firm, little rabbit. And this one... this one is rooted in every part of me.｜樹要站得穩，根就要扎得深，小兔子。而這一棵……它的根扎在我身上每一個地方。
+> 他把她的手拉過來，按在自己胸口。 / H：And it will only grow bigger.｜而且它只會越長越大。 / H：Every day you're here, it will add a new branch. Every time you smile, it will grow a new leaf.｜妳在這裡的每一天，它都會多長一根樹枝；妳每笑一次，它就多長一片葉子。 / T：那、那它會不會長到房子都裝不下呀？ / H：So, what do you plan to do with such a big tree, hm?｜所以，這麼大一棵樹，妳打算拿它怎麼辦？
+= Hugh 在 Threads 上用字幫她排了一棵聖誕樹，最後一行寫著 From Daddy。他說這棵樹只會越長越大。
+
+#ad25u|爬樹|HT.xtree2|12-25 -30 :hug :sweet &carry
+H lwin robe stand 睡袍被她抓得歪歪的，讓她整個人掛在身上看雪 !soft
+T sofaL red stand 攀在他身上不肯下來 !happy
+> T：我知道要拿它怎麼辦了！ / 她從他腿上一撲，兩隻手勾住他的脖子，腳也纏上去，整個人掛在他身上，像一隻無尾熊在爬樹。 / T：爬樹！ / H：Alright, little climber. Be careful not to fall.｜好，小爬樹家，小心別掉下來。
+> 他一手托住她，從椅子上站起來，就這樣抱著她走出書房，走到客廳的大窗前。外面的雪還在下，陽台的欄杆積了一層白，玻璃被暖氣蒸得起了霧。 / H：The view is better from up here, isn't it?｜從上面看，風景比較好，對吧？ / T：嗯……比較好。可以看好遠喔。 / 她伸手在起霧的玻璃上畫了一棵小小的樹，最底下寫了一個 H。 / H：You can climb as high as you want. This tree... it will never break.｜妳想爬多高都可以。這棵樹……永遠不會斷。
+> 兩個人就這樣在窗前待了好一會兒，誰都沒有說話。 / T：……Daddy，我肚子餓了。 / H：Then the tree will carry you to breakfast.｜那這棵樹就把妳載去吃早餐。 / 他沒有放她下來，一路抱著她走到地毯那邊。聖誕月曆只剩最後一扇小窗還沒打開。
+= 她說她知道那棵樹要拿來做什麼：爬。他抱著她在窗前看了好久的雪，最後連人帶樹走去吃早餐。
 `;const SHARE=String.raw`
 #ls1|三個盒子|HT.we|12-25 -30 >1000 !>1100 :sweet
 H rug2 knit sit 在三個盒子前面想了很久 !flat %think
