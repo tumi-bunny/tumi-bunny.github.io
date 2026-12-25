@@ -3,7 +3,7 @@
 <title>聖誕拍立得 GIF 產生器</title>
 <meta name="description" content="用自己的角色做一張會動的像素聖誕拍立得。放證件照、把指令貼給 GPT、再回來挑字體和裝飾，下載 GIF 送朋友。">
 <meta property="og:title" content="聖誕拍立得 GIF 產生器"><meta property="og:description" content="放兩張角色照片，做一張會動的像素聖誕拍立得送朋友。"><meta property="og:type" content="website"><meta property="og:url" content="https://tumi-bunny.github.io/xmas-gif/"><meta property="og:image" content="https://tumi-bunny.github.io/xmas-gif/demo.gif">
-<link rel="icon" href="st/tree.webp"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head><body>
+<link rel="icon" href="st/tree.webp"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=2"></head><body>
 <header class="top"><div class="w hero"><div><h1>聖誕拍立得<br>GIF 產生器</h1><p class="lead">放兩張角色照片，做一張會動的像素聖誕賀圖，寫上名字送給朋友。</p><a class="btn cream" href="#s1">開始做</a></div><img src="demo.gif" width="480" height="480" alt="完成的樣子：Hugh 和 Tumi 站在聖誕樹前的像素拍立得，會眨眼、下雪、燈會閃"></div></header>
 <main>
 <section class="w flow" aria-labelledby="fh"><h2 id="fh">使用流程</h2><ol>
@@ -29,7 +29,7 @@
 <section class="w" id="s5"><h2><span>5</span>挑字和裝飾</h2><div class="make"><div class="stage"><canvas id="cv" width="480" height="480" role="img" aria-label="GIF 預覽"></canvas><p class="note" id="cap">還沒放四格圖，先用 Hugh 和 Tumi 示範。</p></div><div class="ops">
 <fieldset><legend>拍立得上的字</legend><label>名字（左上）<input id="oName" maxlength="30"></label><label>祝福的話（中間）<input id="oBig" maxlength="24" list="wish"></label><datalist id="wish"><option>Merry Christmas</option><option>聖誕快樂</option><option>Happy Holidays</option><option>Joy to the World</option><option>平安夜快樂</option></datalist><label>日期（右下）<input id="oDate" maxlength="24"></label></fieldset>
 <fieldset><legend>手寫字體</legend><div class="seg" id="ftFor" role="group" aria-label="字體要套用到"><button type="button" data-f="all">全部</button><button type="button" data-f="fName">名字</button><button type="button" data-f="fBig">祝福</button><button type="button" data-f="fDate">日期</button></div><div class="fonts" id="fonts"></div></fieldset>
-<fieldset><legend>顏色</legend><div class="cols"><label>代表色 1<input type="color" id="cA"></label><label>代表色 2<input type="color" id="cB"></label><label>字的顏色<input type="color" id="cI"></label></div><p class="note">代表色用在格紋和紙膠帶。字會自動用比較深的那個顏色，也可以自己選。</p><button type="button" class="btn line sm" id="inkAuto">字的顏色改回自動</button></fieldset>
+<fieldset><legend>顏色</legend><div class="sw" data-c="ca" role="group" aria-label="格紋顏色 1"></div><div class="sw" data-c="cb" role="group" aria-label="格紋顏色 2"></div><div class="sw" data-c="ink" role="group" aria-label="字的顏色"></div><p class="note">紙膠帶會跟著格紋的兩個顏色走。「＋ 存這個色」會把目前的顏色加進色票，三個項目共用；點色票右上角的 × 可以刪除。</p></fieldset>
 <fieldset><legend>裝飾貼紙</legend><div class="seg" id="slots" role="group" aria-label="要換哪個位置"><button type="button" data-s="0">左上</button><button type="button" data-s="1">左下</button><button type="button" data-s="2">右下</button></div><div class="stk" id="stk"></div><div class="row"><button type="button" class="btn go sm" id="rnd">隨機挑三個</button><button type="button" class="btn line sm" id="noSt">都不要</button></div></fieldset>
 <fieldset><legend>畫面</legend><div class="tg"><label><input type="checkbox" id="tN">夜景</label><label><input type="checkbox" id="tS">飄雪</label><label><input type="checkbox" id="tL">樹上彩燈</label></div></fieldset>
 <button type="button" class="btn go big" id="save" disabled>下載 GIF</button><p id="st" role="status"></p><div id="out" hidden><img id="outI" alt="做好的 GIF"><p class="note">手機沒有自動下載的話，長按這張圖就能儲存。</p><button type="button" class="btn line" id="share" hidden>分享</button></div></div></div></section>
@@ -43,4 +43,4 @@
 </main>
 <footer><div class="w"><p>製作：<a href="https://www.threads.com/@daddys_little_bunny1029" target="_blank" rel="noopener">Threads @daddys_little_bunny1029</a></p><p>範本角色 Hugh 和 Tumi 是我的角色，請不要拿去做別的用途。</p><details><summary>字型授權</summary><p>辰宇落雁體、芫荽、粉圓、霞鶩漫黑、La Belle Aurore、Caveat、Sacramento、Patrick Hand、Covered By Your Grace、Reenie Beanie、Pixelify Sans：SIL Open Font License 1.1。Homemade Apple：Apache License 2.0。Cubic 11：可自由使用的開源字型。</p></details></div></footer>
 <div id="toast" role="status"></div><noscript>這個網站需要開啟 JavaScript 才能用。</noscript>
-<script type="module" src="app.js"></script></body></html>
+<script type="module" src="app.js?v=2"></script></body></html>

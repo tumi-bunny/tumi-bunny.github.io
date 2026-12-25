@@ -44,7 +44,7 @@ $('sheet').onchange=e=>{const f=e.target.files[0];e.target.value='';sheet(f)};fo
 /* ===== 第 5 步 ===== */
 const auto=()=>[D.a.name.trim(),D.b.name.trim()].filter(Boolean).join(' & ')||(mine?'':'Hugh & Tumi');
 let ft='all',slot=0;const pressed=(box,f)=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',f(b.dataset)));
-const ui=()=>{pressed($('ftFor'),d=>d.f===ft);pressed($('fonts'),d=>(ft==='all'?['fName','fBig','fDate']:[ft]).every(k=>opt[k]===+d.i));pressed($('slots'),d=>+d.s===slot);pressed($('stk'),d=>opt.stick[slot]===d.k);$('cI').value=inkOf()};
+const ui=()=>{pressed($('ftFor'),d=>d.f===ft);pressed($('fonts'),d=>(ft==='all'?['fName','fBig','fDate']:[ft]).every(k=>opt[k]===+d.i));pressed($('slots'),d=>+d.s===slot);pressed($('stk'),d=>opt.stick[slot]===d.k);sw()};
 function sync(){if(!D.nameSet){opt.name=auto();$('oName').value=opt.name}refs();fontsSoon();save()}
 const fontsSoon=()=>{clearTimeout(fl);fl=setTimeout(loadFonts,150)};
 $('fonts').innerHTML=FONTS.map((f,i)=>`<button type="button" data-i="${i}"><small>${f[0]}</small><em style="font:${Math.round(23*f[2])}px ${f[1]},cursive">Merry Xmas</em><em style="font:${Math.round(22*f[4])}px ${f[3]},cursive">聖誕快樂</em></button>`).join('');
@@ -54,12 +54,21 @@ $('stk').innerHTML=Object.entries(STICK).map(([k,n])=>`<button type="button" dat
 $('stk').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;opt.stick[slot]=opt.stick[slot]===b.dataset.k?'':b.dataset.k;ui();save()};
 $('slots').onclick=e=>{const b=e.target.closest('[data-s]');if(b){slot=+b.dataset.s;ui()}};$('rnd').onclick=()=>{shuffle();ui();save()};$('noSt').onclick=()=>{opt.stick=['','',''];ui();save()};
 for(const [i,k] of [['oName','name'],['oBig','big'],['oDate','date']]){$(i).oninput=()=>{opt[k]=$(i).value;if(k==='name')D.nameSet=!!opt.name.trim();fontsSoon();save()}}
-for(const [i,k] of [['cA','ca'],['cB','cb'],['cI','ink']])$(i).oninput=()=>{opt[k]=$(i).value;ui();save()};$('inkAuto').onclick=()=>{opt.ink='';ui();save()};
+/* 選色：跟劇情圖卡工房同一套，色票、自選、色碼、存色 */
+const PAL=[['聖誕綠','#23523F'],['莓果紅','#A02C38'],['磚橘','#B5471F'],['金色','#C9A24A'],['可可','#5A3628'],['夜藍','#2B3A63'],['灰藍','#6F8CA8'],['紫色','#5B3F8C'],['苺色','#CA6B7C'],['撫子色','#E2BDC4'],['気配の色','#CEE3C9'],['名残の色','#BEE4DD'],['墨','#2E2A2B']],SWN={ca:'格紋顏色 1',cb:'格紋顏色 2',ink:'字的顏色'};
+let mineC=[];try{const v=JSON.parse(localStorage.getItem('xmasgif.colors')||'[]');if(Array.isArray(v))mineC=v.filter(h=>/^#[0-9A-F]{6}$/.test(h)).slice(-30)}catch(e){}
+const keepC=()=>{try{localStorage.setItem('xmasgif.colors',JSON.stringify(mineC))}catch(e){}},boxes=document.querySelectorAll('.sw'),now=k=>(k==='ink'?inkOf():opt[k]).toUpperCase();
+const chips=()=>boxes.forEach(b=>{const chip=([n,h],d)=>`<span class="chipw"><button type="button" class="chip" data-hex="${h}" style="background:${h}" title="${n} ${h}" aria-label="${n} ${h}"></button>${d?`<button type="button" class="x" data-del="${h}" aria-label="刪除 ${h}">×</button>`:''}</span>`;b.querySelector('.chips').innerHTML=(b.dataset.c==='ink'?'<button type="button" class="auto" data-auto>自動（用比較深的那個）</button>':'')+PAL.map(p=>chip(p)).join('')+mineC.map(h=>chip(['自訂',h],1)).join('')});
+/* skip：正在打字的那一格不要覆蓋 */
+function sw(skip){boxes.forEach(b=>{const k=b.dataset.c,h=now(k),au=k==='ink'&&!opt.ink;b.querySelectorAll('.chip').forEach(c=>{const o=!au&&c.dataset.hex===h;c.classList.toggle('on',o);c.setAttribute('aria-pressed',o)});const a=b.querySelector('.auto');if(a){a.classList.toggle('on',au);a.setAttribute('aria-pressed',au)}const [c,t]=b.querySelectorAll('.pick input');if(c!==skip)c.value=h.toLowerCase();if(t!==skip)t.value=h})}
+boxes.forEach(b=>{const k=b.dataset.c;b.innerHTML=`<b>${SWN[k]}</b><div class="chips"></div><div class="pick"><input type="color" aria-label="${SWN[k]}，自選顏色"><input type="text" class="hex" maxlength="7" aria-label="${SWN[k]}，色碼" spellcheck="false" autocomplete="off"><button type="button" class="btn line sm" data-keep>＋ 存這個色</button></div>`;const [c,t]=b.querySelectorAll('.pick input'),set=(h,el)=>{opt[k]=h;sw(el);save()};
+c.oninput=()=>set(c.value,c);t.oninput=()=>{let v=t.value.trim();if(v[0]!=='#')v='#'+v;if(/^#[0-9a-f]{6}$/i.test(v))set(v.toLowerCase(),t)};t.onchange=()=>sw();
+b.onclick=e=>{const q=e.target.closest('button');if(!q)return;const d=q.dataset;if(d.hex)set(d.hex.toLowerCase());else if('auto' in d)set('');else if(d.del){mineC=mineC.filter(h=>h!==d.del);keepC();chips();sw()}else if('keep' in d){const h=now(k);if(PAL.some(p=>p[1]===h)||mineC.includes(h))return toast('這個顏色已經在色票裡了');mineC.push(h);if(mineC.length>30)mineC.shift();keepC();chips();sw();toast('已存進色票 '+h)}}});chips();
 for(const [i,k] of [['tN','night'],['tS','snow'],['tL','lamp']]){$(i).checked=opt[k];$(i).onchange=()=>{opt[k]=$(i).checked;save()}}
 let last=null;$('save').onclick=async()=>{const b=$('save');b.disabled=true;$('st').textContent='正在做 GIF…';try{const g=await makeGif(t=>$('st').textContent=`正在做 GIF… ${Math.round(t*100)}%`);last=new File([g],`聖誕賀圖_${safe(opt.name)}.gif`,{type:'image/gif'});if($('outI').src)URL.revokeObjectURL($('outI').src);$('outI').src=URL.createObjectURL(g);$('out').hidden=false;$('share').hidden=!navigator.canShare?.({files:[last]});dl(g,last.name);$('st').textContent=`做好了，${(g.size/1048576).toFixed(1)} MB。`;window.lastGif=g}catch(e){console.error(e);$('st').textContent='沒有做成功，請再按一次。'}b.disabled=false};
 $('share').onclick=()=>navigator.share({files:[last]}).catch(()=>{});
 /* ===== 開始 ===== */
-$('oBig').value=opt.big;$('oDate').value=opt.date;$('oName').value=opt.name;$('cA').value=opt.ca;$('cB').value=opt.cb;mids();sync();ui();
+$('oBig').value=opt.big;$('oDate').value=opt.date;$('oName').value=opt.name;mids();sync();ui();
 loadImg('ref.jpg').then(i=>{left=i;refs()}).catch(()=>{});loadStickers();
 const g=$('cv').getContext('2d',{willReadFrequently:true}),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let k=0,see=true;new IntersectionObserver(e=>see=e[0].isIntersecting).observe($('cv'));
 setInterval(()=>{if(see){draw(g,still?0:k);k=(k+1)%N}},MS);
