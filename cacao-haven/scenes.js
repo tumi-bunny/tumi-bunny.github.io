@@ -722,8 +722,8 @@ H rug2 robe sit 看她拆禮物 !soft
 T rug1 red sit 拆開最大的盒子 @gift !surp %unwrap
 > T：這是……鑰匙？ / H：Marylebone High Street. The one with the window you measured.｜瑪麗勒本大街，妳量過櫥窗的那一間。 / Tumi 看著鑰匙，很久沒有說話，然後把臉埋進他的睡袍裡。 / H：You're getting icing on me.｜妳把糖霜沾到我身上了。
 > T：換你拆。 / 盒子裡是一副新的眼鏡鍊，和十二張手寫的「兌換券」。第一張寫著：可以賴床一次，不准叫我。
-> T：還有一個，本來要留到紀念日。 / 是一幅請人畫的畫。穿西裝的雪貂和粉紅色的兔子牽著一條紅線，一邊是倫敦的雪，一邊是日本的櫻花，中間有一扇紅色的門。 / H：Our door is green.｜我們家的門是綠色的。 / T：我第一次走進來的時候，它是紅色的。 / Hugh 看了很久，沒有說話。 / H：Which wall gets the morning light?｜臥室哪一面牆，早上照得到光？
-= 聖誕禮物是一把鑰匙，瑪麗勒本大街那間店的。Hugh 收到十二張手寫兌換券，還有一幅畫，畫裡的門是紅色的。
+> T：還有一個，本來要留到紀念日。 / 是一幅請人畫的畫。穿西裝的雪貂和粉紅色的兔子牽著一條紅線，一邊是倫敦的雪，一邊是日本的櫻花，中間有一扇深棕紅色的門。 / H：That's our front door.｜那是我們家的門。 / T：我第一次走進來的時候，看到的就是這扇門。 / Hugh 看了很久，沒有說話。 / H：Which wall gets the morning light?｜臥室哪一面牆，早上照得到光？
+= 聖誕禮物是一把鑰匙，瑪麗勒本大街那間店的。Hugh 收到十二張手寫兌換券，還有一幅畫，畫裡是他們家那扇深棕紅色的門。
 #x1225c|聖誕大餐|HT.dinner|12-25 :meal
 H din1 suit sit 戴著紙皇冠 !flat %party
 T din2 red sit 拉響聖誕拉炮 !happy %cheer
