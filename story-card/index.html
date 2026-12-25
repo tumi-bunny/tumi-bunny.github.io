@@ -126,7 +126,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
   </div>
   <div class="f"><label>字級 <output data-o="size"></output></label><input type="range" min="22" max="80" step="1" data-k="size"></div>
   <div class="f"><label>行距 <output data-o="lh"></output></label><input type="range" min="1.3" max="2.6" step="0.05" data-k="lh"></div>
-  <div class="f"><label>段落間距 <output data-o="pg"></output></label><input type="range" min="0" max="1.6" step="0.1" data-k="pg"></div>
+  <div class="f"><label>段落間距 <output data-o="pgL"></output></label><input type="range" min="0" max="3" step="0.1" data-k="pgL"></div>
   <div class="row">
     <label class="ck"><input type="checkbox" data-k="indent">段首空兩格</label>
     <label class="ck"><input type="checkbox" data-k="justify">左右對齊</label>
@@ -227,7 +227,7 @@ const SAMPLE=`窗外的雨終於停了。她把傘靠在門邊，水珠沿著傘
 const SAMPLE2=`信紙只有一張，摺痕很深。第一行寫著：*如果你讀到這封信，代表你終於回到了這裡。*
 她的手指停在那一行字上，好一陣子都沒有往下讀。`;
 const DEF={segs:[{head:'',text:''}],segNew:true,title:'',sub:'',titleAll:false,titleScale:1.6,preset:'4:5',w:1080,h:1350,padX:110,padY:130,
- font:'serif',hlStyle:'color',size:40,lh:1.9,pg:0.5,indent:true,justify:true,hlBold:false,
+ font:'serif',hlStyle:'color',size:40,lh:1.9,pgL:1,indent:true,justify:true,hlBold:false,
  bg:'#F0EBD5',text:'#3A3334',hl:'#CA6B7C',titleColor:'#CA6B7C',panelColor:'#FFFFFF',
  imgOp:35,imgFit:'cover',imgZoom:100,imgX:50,imgY:50,panel:false,panelOp:55,frame:false,bar:'bottom',pageNum:true,footer:'',prefix:'story'};
 const STYLE_KEYS=Object.keys(DEF).filter(k=>!['segs','title','sub','prefix'].includes(k));
@@ -236,6 +236,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 let S=Object.assign(clone(DEF),LS.get('sc.s',{}));
 if(typeof S.story==='string'){if(S.story.trim()&&!LS.get('sc.s',{}).segs)S.segs=[{head:'',text:S.story}];delete S.story}
 if(!Array.isArray(S.segs)||!S.segs.length)S.segs=clone(DEF.segs);
+delete S.pg;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 function segList(){
   const n=S.segs.length;
@@ -257,7 +258,7 @@ const toastEl=$('#toast');let tt;
 function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2200)}
 
 /* ---------- UI sync ---------- */
-const FMT={titleScale:v=>v.toFixed(1)+'×',padX:v=>v+'px',padY:v=>v+'px',size:v=>v+'px',lh:v=>v.toFixed(2),pg:v=>v.toFixed(1)+' 字',imgOp:v=>v+'%',imgZoom:v=>v+'%',imgX:v=>v+'%',imgY:v=>v+'%',panelOp:v=>v+'%'};
+const FMT={titleScale:v=>v.toFixed(1)+'×',padX:v=>v+'px',padY:v=>v+'px',size:v=>v+'px',lh:v=>v.toFixed(2),pgL:v=>v.toFixed(1)+' 行',imgOp:v=>v+'%',imgZoom:v=>v+'%',imgX:v=>v+'%',imgY:v=>v+'%',panelOp:v=>v+'%'};
 function outs(){document.querySelectorAll('[data-o]').forEach(o=>{const k=o.dataset.o;o.textContent=FMT[k]?FMT[k](+S[k]):S[k]})}
 function syncUI(){document.querySelectorAll('[data-k]').forEach(el=>{const v=S[el.dataset.k];if(el.type==='checkbox')el.checked=!!v;else el.value=v});outs();swatches()}
 function swHTML(k){
@@ -362,7 +363,7 @@ const hasTitle=pi=>(S.title||S.sub)&&(pi===0||S.titleAll);
 function titleH(){const ts=S.size*S.titleScale,ss=S.size*.72;return (S.title?ts*1.45:0)+(S.sub?ss*1.9:0)+S.size*1.1}
 function wrapPlain(ctx,text,maxW){const out=[];let cur='';for(const ch of Array.from(text)){if(cur&&ctx.measureText(cur+ch).width>maxW&&!NO_START.includes(ch)){out.push(cur);cur=ch}else cur+=ch}if(cur)out.push(cur);return out}
 function paginate(ctx){
-  const cw=S.w-2*S.padX,lh=S.size*S.lh,gap=S.size*S.pg;
+  const cw=S.w-2*S.padX,lh=S.size*S.lh,gap=S.size*S.lh*S.pgL;
   const bottom=S.h-S.padY-((S.pageNum||S.footer)?S.size*1.5:0);
   const top=pi=>S.padY+(hasTitle(pi)?titleH():0);
   const pages=[],sp=[];let page=[],y=top(0);
