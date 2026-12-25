@@ -1,11 +1,11 @@
 import {opt,FONTS,STICK,S,N,MS,draw,loadFonts,loadStickers,shuffle,useSheet,loadImg,parse,makeGif,inkOf} from './engine.js';
-import {ACC,KIND,FIX,build} from './prompt.js?v=5';
+import {ACC,KIND,FIX,DUO,SCARF,build} from './prompt.js?v=6';
 import {pickColors,hexLab,dist,lively} from './color.js';
 const $=i=>document.getElementById(i),el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
 let tt;const toast=(m,t=2800)=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),t)};
 /* ===== 記在這台裝置的文字設定（照片不記） ===== */
 const KEY='xmasgif.v1',P0=()=>({name:'',look:'',wear:'',acc:0,accText:'',glass:false});
-let D={a:P0(),b:{...P0(),acc:1},mid:[],nameSet:false,solo:false,colSet:false,pc:{a:null,b:null}};
+let D={a:P0(),b:{...P0(),acc:1},mid:[],nameSet:false,solo:false,pose:'',act:'a',scarf:false,colSet:false,pc:{a:null,b:null}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){D={...D,...s.D};D.a={...P0(),...D.a};D.b={...P0(),...D.b};D.pc={a:null,b:null,...D.pc};D.mid=(Array.isArray(D.mid)?D.mid:[]).slice(0,3);for(const k in s.opt||{})if(k in opt&&typeof opt[k]===typeof s.opt[k])opt[k]=s.opt[k];for(const k of ['fName','fBig','fDate'])if(!FONTS[opt[k]])opt[k]=0}else{opt.big='Merry Christmas';opt.date='25 December 2026';shuffle()}}catch(e){opt.big='Merry Christmas';opt.date='25 December 2026';shuffle()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({D:{...D,mid:D.mid.map(({kind,name,text})=>({kind,name,text}))},opt}))}catch(e){}};
 /* ===== 照片：可以拖曳、放大的方形裁切 ===== */
@@ -27,8 +27,12 @@ const HINT={animal:['例如：雪豹','毛色、眼睛顏色、個性，例如�
 const mids=()=>{$('mid').replaceChildren();D.mid.forEach((m,i)=>{const r=el(`<div class="m"><div>${PIC('放照片<br>（可以不放）','pm-'+i)}<div>${RNG}</div></div><div class="mf"><label>種類<select>${Object.entries(KIND).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label><label>名字或是什麼<input maxlength="20"></label><button type="button" class="btn line sm">拿掉</button><label class="wd">長什麼樣子<textarea maxlength="200"></textarea></label></div></div>`),[se,nm]=r.querySelectorAll('.mf select,.mf input'),tx=r.querySelector('textarea'),[rg,ag]=r.querySelectorAll('.m>div:first-child input[type=range],.m>div:first-child .btn');
 const h=()=>{nm.placeholder=HINT[m.kind][0];tx.placeholder=HINT[m.kind][1]};se.value=m.kind;nm.value=m.name;tx.value=m.text;h();se.onchange=()=>{m.kind=se.value;h();sync()};nm.oninput=()=>{m.name=nm.value;sync()};tx.oninput=()=>{m.text=tx.value;sync()};r.querySelector('.mf .btn').onclick=()=>{D.mid.splice(i,1);mids();sync()};$('mid').append(r);r.querySelector('.pic input').setAttribute('aria-label','放中間的照片');picker(r.querySelector('.pic'),()=>m.pic,v=>m.pic=v,rg,ag)});$('addMid').hidden=D.mid.length>2;$('addMid').textContent=D.mid.length?'再加一個':'加一個'};
 $('addMid').onclick=()=>{D.mid.push({kind:'animal',name:'',text:''});mids();sync();$('mid').lastChild.querySelector('select').focus()};
+/* 兩個人的互動 */
+$('poses').innerHTML=[['','站在樹的兩邊'],...Object.entries(DUO).map(([k,v])=>[k,v.n])].map(([k,n])=>`<button type="button" data-p="${k}">${n}</button>`).join('');
+function duoUI(){const has=D.mid.length>0,p=DUO[D.pose],a=D.a.name.trim()||'左邊的人',b=D.b.name.trim()||'右邊的人',v=p?.w?.[1]||'';$('duoNo').hidden=!has;$('duoOk').hidden=has;$('poses').querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.p===(p?D.pose:'')));$('actL').hidden=!p?.w;$('scL').hidden=!SCARF.includes(D.pose);if(p?.w){$('actL').firstChild.textContent=p.w;const o=$('act').options;o[0].textContent=`${a}${v}${b}`;o[1].textContent=`${b}${v}${a}`}$('act').value=D.act;$('sc').checked=D.scarf}
+$('poses').onclick=e=>{const b=e.target.closest('[data-p]');if(b){D.pose=b.dataset.p;sync()}};$('act').onchange=()=>{D.act=$('act').value;sync()};$('sc').onchange=()=>{D.scarf=$('sc').checked;sync()};
 /* ===== 第 2 步：例圖和指令 ===== */
-const data=()=>({solo:D.solo,a:{...D.a,photo:!!pics.a},b:{...D.b,photo:!!pics.b},mid:D.mid.map(m=>({...m,photo:!!m.pic}))});
+const data=()=>({solo:D.solo,pose:D.pose,act:D.act,scarf:D.scarf,a:{...D.a,photo:!!pics.a},b:{...D.b,photo:!!pics.b},mid:D.mid.map(m=>({...m,photo:!!m.pic}))});
 function refs(){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{const c=$('ref'),mp=D.mid.filter(m=>m.pic),ppl=pics.a||pics.b,h=1024;const solo=D.solo;if(solo){const l=[pics.a,...mp.map(m=>m.pic)].filter(Boolean),two=l.length>2;c.width=two?2048:1536;c.height=h;const x=c.getContext('2d');x.fillStyle='#82add0';x.fillRect(0,0,c.width,h);if(left)x.drawImage(left,0,0,1024,h);const t=document.createElement('canvas');t.width=t.height=Z;l.forEach((p,i)=>{paint(t,p);x.drawImage(t,1024+(two?i%2:0)*504,16+(two?i>>1:i)*504)});if(!l.length){x.fillStyle='#fffaf0';x.fillRect(1024,16,Z,Z);x.fillStyle='#6d594a';x.font='500 34px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';x.textAlign='center';x.fillText('角色的照片',1024+Z/2,16+Z/2+12)}$('pt').textContent=build(data());$('refNote').textContent=pics.a?'例圖拼好了，可以下載。':'還沒放照片。沒有照片也可以，但要在第 1 步把長相寫清楚。';return}
 c.width=1024+(ppl||!mp.length?512:0)+(mp.length?(mp.length>2?348:512):0);c.height=h;const x=c.getContext('2d');x.fillStyle='#82add0';x.fillRect(0,0,c.width,h);if(left)x.drawImage(left,0,0,1024,h);const t=document.createElement('canvas');t.width=t.height=Z;const put=(p,X,Y,z)=>{paint(t,p);x.drawImage(t,X,Y,z,z)};
 if(ppl||!mp.length)['a','b'].forEach((k,i)=>{const Y=16+i*504;if(pics[k])put(pics[k],1024,Y,Z);else{x.fillStyle='#fffaf0';x.fillRect(1024,Y,Z,Z);x.fillStyle='#6d594a';x.font='500 34px "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';x.textAlign='center';x.fillText(ppl?'這位沒有照片，看文字':(i?'右邊的人':'左邊的人')+'的照片',1024+Z/2,Y+Z/2+12)}});
@@ -47,7 +51,7 @@ $('sheet').onchange=e=>{const f=e.target.files[0];e.target.value='';sheet(f)};fo
 const auto=()=>[D.a.name.trim(),D.solo?'':D.b.name.trim()].filter(Boolean).join(' & ')||(mine?'':'Hugh & Tumi');
 let ft='all',slot=0;const pressed=(box,f)=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',f(b.dataset)));
 const ui=()=>{pressed($('ftFor'),d=>d.f===ft);pressed($('fonts'),d=>(ft==='all'?['fName','fBig','fDate']:[ft]).every(k=>opt[k]===+d.i));pressed($('slots'),d=>+d.s===slot);pressed($('stk'),d=>opt.stick[slot]===d.k);sw()};
-function sync(){picUI();sw();if(!D.nameSet){opt.name=auto();$('oName').value=opt.name}refs();fontsSoon();save()}
+function sync(){duoUI();picUI();sw();if(!D.nameSet){opt.name=auto();$('oName').value=opt.name}refs();fontsSoon();save()}
 const fontsSoon=()=>{clearTimeout(fl);fl=setTimeout(loadFonts,150)};
 $('fonts').innerHTML=FONTS.map((f,i)=>`<button type="button" data-i="${i}"><small>${f[0]}</small><em style="font:${Math.round(23*f[2])}px ${f[1]},cursive">Merry Xmas</em><em style="font:${Math.round(22*f[4])}px ${f[3]},cursive">聖誕快樂</em></button>`).join('');
 $('fonts').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;for(const k of ft==='all'?['fName','fBig','fDate']:[ft])opt[k]=+b.dataset.i;fontsSoon();ui();save()};

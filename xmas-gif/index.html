@@ -3,7 +3,7 @@
 <title>聖誕拍立得 GIF 產生器</title>
 <meta name="description" content="用自己的角色做一張會動的像素聖誕拍立得。放證件照、把指令貼給 GPT、再回來挑字體和裝飾，下載 GIF 送朋友。">
 <meta property="og:title" content="聖誕拍立得 GIF 產生器"><meta property="og:description" content="放兩張角色照片，做一張會動的像素聖誕拍立得送朋友。"><meta property="og:type" content="website"><meta property="og:url" content="https://tumi-bunny.github.io/xmas-gif/"><meta property="og:image" content="https://tumi-bunny.github.io/xmas-gif/demo.gif">
-<link rel="icon" href="st/tree.webp"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=3"></head><body>
+<link rel="icon" href="st/tree.webp"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=6"></head><body>
 <header class="top"><div class="w hero"><div><h1>聖誕拍立得<br>GIF 產生器</h1><p class="lead">放一張或兩張角色照片，做一張會動的像素聖誕賀圖，寫上名字送給朋友。</p><a class="btn cream" href="#s1">開始做</a></div><img src="demo.gif" width="480" height="480" alt="完成的樣子：Hugh 和 Tumi 站在聖誕樹前的像素拍立得，會眨眼、下雪、燈會閃"></div></header>
 <main>
 <section class="w flow" aria-labelledby="fh"><h2 id="fh">使用流程</h2><ol>
@@ -16,7 +16,8 @@
 
 <section class="w" id="s1"><h2><span>1</span>填資料</h2><p class="sub">請用自己的角色，或對方同意你使用的照片。正面、看得清楚臉和髮型的最好。</p>
 <div class="seg who" id="cnt" role="group" aria-label="要畫幾個人"><button type="button" data-n="2">兩個人</button><button type="button" data-n="1">一個人</button></div><div class="two" id="ppl"></div>
-<div class="card"><h3 id="midH">兩個人中間要放什麼？</h3><p>可以放動物塑、寵物、小孩，最多三個。都沒有的話，也可以寫自己喜歡的東西，例如蛋糕、吉他、一疊書。什麼都不加，就會畫一堆大大小小的彩色禮物。</p><div id="mid"></div><button type="button" class="btn line" id="addMid">加一個</button></div></section>
+<div class="card"><h3 id="midH">兩個人中間要放什麼？</h3><p>可以放動物塑、寵物、小孩，最多三個。都沒有的話，也可以寫自己喜歡的東西，例如蛋糕、吉他、一疊書。</p><div id="mid"></div><button type="button" class="btn line" id="addMid">加一個</button></div>
+<div class="card" id="duo"><h3>兩個人要做什麼？</h3><p id="duoNo" hidden>中間放了東西，兩個人會站在樹的兩邊。想要抱抱、親親的話，先把中間的東西拿掉。</p><div id="duoOk"><p>中間不放東西的話，可以選兩個人的互動，彩色禮物會改放在兩旁。</p><div class="poses" id="poses" role="group" aria-label="兩個人的互動"></div><div class="f" id="poseMore"><label id="actL"><span></span><select id="act"><option value="a"></option><option value="b"></option></select></label><label class="ck" id="scL"><input type="checkbox" id="sc">再加一條圍巾，兩個人一起圍</label></div></div></div></section>
 
 <section class="band"><div class="w" id="s2"><h2><span>2</span>下載例圖和指令</h2><div class="two a"><div><canvas id="ref" width="1536" height="1024" role="img" aria-label="要給 GPT 的例圖"></canvas><p class="note" id="refNote"></p></div><div><div class="row"><button type="button" class="btn go" id="dlRef">下載例圖</button><button type="button" class="btn go" id="cpP">複製指令</button></div><p>左邊是畫風範本，右邊是你放的照片。資料改過的話，記得重新下載和複製。</p><details><summary>看完整指令</summary><pre id="pt" tabindex="0"></pre></details></div></div></div></section>
 
@@ -43,4 +44,4 @@
 </main>
 <footer><div class="w"><p>製作：<a href="https://www.threads.com/@daddys_little_bunny1029" target="_blank" rel="noopener">Threads @daddys_little_bunny1029</a></p><p>範本角色 Hugh 和 Tumi 是我的角色，請不要拿去做別的用途。</p><details><summary>字型授權</summary><p>辰宇落雁體、芫荽、粉圓、霞鶩漫黑、La Belle Aurore、Caveat、Sacramento、Patrick Hand、Covered By Your Grace、Reenie Beanie、Pixelify Sans：SIL Open Font License 1.1。Homemade Apple：Apache License 2.0。Cubic 11：可自由使用的開源字型。</p></details></div></footer>
 <div id="toast" role="status"></div><noscript>這個網站需要開啟 JavaScript 才能用。</noscript>
-<script type="module" src="app.js?v=5"></script></body></html>
+<script type="module" src="app.js?v=6"></script></body></html>
