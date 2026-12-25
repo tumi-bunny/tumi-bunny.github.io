@@ -67,6 +67,47 @@ T sofaL knit sit 等他讀完 !shy
 > T：我寫給聖誕老人的信忘記寄了……可是我寫得很清楚喔。 / 信上要的是：很高，有巧克力和檀木的味道，看起來很兇，可是會在拿鐵上畫兔子耳朵。 / H：The ears were crooked.｜那對耳朵畫歪了。 / T：歪的也要呀。還有最後一條，只可以給我一個人。
 > T：那你有沒有寫過？ / H：I'm some years past the age limit.｜我超過年齡限制很多年了。 / 他還是去拿了筆，寫得很快，摺起來放進她手心。上面只有一句話：「我的已經找到了，名額請讓給別人。」 / T：……聖誕老人看得懂你的字嗎？ / H：Do you?｜那妳看得懂嗎？ / 她沒有回答，整個人撲過去抱住他。
 = Tumi 忘了寄的那封信，讓 Hugh 收到了。他也補寫了一封，說自己的禮物已經找到了。
+
+#ls6|交換缺點|HT.bed HT.late|12-25 -30 >1360 :hug
+H bedL lounge bed 認真考慮要不要改 !flat %think
+T bedR night bed 扳著手指頭數他的缺點 !happy %count
+> T：我們來交換缺點！肯改的人可以得到一個親親，不肯改的要賠一個。 / H：I fail to see how one loses.｜我看不出來怎樣才會輸。 / T：從你開始喔。你累的時候都不說，每次都要我自己猜。 / H：…That's fair. I'll say so.｜……有道理，我以後會說。 / 她在他的鼻子上蓋了一個獎勵。 / H：And you hide when you're lonely, little one.｜那妳呢，小傢伙，妳寂寞的時候會躲起來。 / T：可是你找我的樣子很好看嘛，我不要改～ / 於是她賠了一個。後來誰也不肯改，一直賠到很晚。
+= 睡前的遊戲是交換缺點，不肯改的人要賠一個親親。最後兩個人都沒有改。
+
+#ls7|變成薑餅人|HT.lazy HT.wake|12-26 -30 >490 !>540 :hug
+H bedL lounge bed 剛從一個很糟的夢裡醒來 !flat
+T bedR night bed 笑到把被子都踢掉了 !happy
+> 昨天照著彼此的樣子烤了兩個薑餅人。Hugh 夢到自己變成其中一個。 / H：I was ten centimetres tall, and you chose me for breakfast.｜我只有十公分高，妳挑了我當早餐。 / T：那你有沒有趕快跑？ / H：I had no knees.｜我沒有膝蓋。 / T：哈哈哈～好可憐喔，小小隻的 Hugh！
+> T：後來呢？我有沒有認出你？ / H：I pushed up my glasses. They were icing.｜我推了一下眼鏡，那副眼鏡是糖霜做的。 / T：我就知道！你變成餅乾我也認得出來。 / H：My left foot was in your mouth at the time.｜當時我的左腳在妳嘴巴裡。 / T：……那、那是在親你啦。 / 後來她把 Hugh 造型的那一個收進櫃子裡，說這個不可以吃。
+= Hugh 夢到自己變成薑餅人，差一點被吃掉。Tumi 把長得像他的那一個收起來了，不准任何人吃。
+
+#ls8|醜毛衣|HT.eve|12-26 -30 >1270 :sweet
+H sofaR lounge sit 把毛衣拎得離自己遠遠的 !flat
+T sofaL knit sit 笑到站不起來 !happy %clap
+> 兩個人約好，替對方設計一件最醜的聖誕毛衣。Hugh 的是大紅色，胸口縫了一顆立體的雪貂頭，兩隻袖子掛滿了鈴鐺。 / H：It's looking at me.｜牠在看我。 / T：牠就是你呀～快點穿嘛！ / H：They will hear me in Kensington.｜我一動，肯辛頓都聽得到。
+> Tumi 的是亮粉色，繡著一隻長了惡魔角的兔子。捏一下口袋，背後那對長耳朵就會彈起來。 / T：為什麼我有角啦！ / H：I drew from life.｜我是照實畫的。 / T：Mr. Hugo，你過來，我要用角撞你～ / 叮叮噹噹響了好一陣子。說好照片不外流，十分鐘以後，小梅傳來一張笑到倒地的貼圖。
+= 兩個人替對方設計了醜毛衣，一件會響，一件耳朵會彈起來。照片說好不外流，小梅已經看到了。
+
+#ls9|抽屜裡的雪花球|HT.eve|12-30 -30 >1270 :hug
+H desk knit sit 把一個東西往抽屜裡推 !flat %hide
+T shelf knit stand 已經看到了 !surp
+> T：那是什麼呀？你剛剛藏起來了喔。 / H：A paperweight.｜紙鎮。 / 是一顆雪花球，在巷子裡的古董店買的。店主說，半夜十二點對著它想一件最捨不得忘記的事，它就會替你留著。 / T：裡面有小人耶！這個是我，這個……鼻子上沾到抹茶的是你！
+> T：你怎麼選這一天啦，你那天好狼狽喔。 / H：You were laughing.｜因為妳在笑。 / 她輕輕搖了一下。裡面飄起來的不是雪，是櫻花。 / T：那你什麼時候會拿出來看？ / H：Budget meetings, chiefly.｜主要是開預算會議的時候。 / T：那小的給你帶去公司，大的在家裡等你～
+= Hugh 的抽屜裡有一顆雪花球，留著他鼻子沾到抹茶、Tumi 笑倒的那一天。他說那是紙鎮。
+
+#ls10|年度報告|HT.eve|12-31 -30 >1260 :hug
+H sofaR knit sit 清了清喉嚨，開始報告 !flat %read
+T sofaL knit sit 坐得很端正地聽 !happy
+> H：The annual report on Tumi. Shall I begin?｜Tumi 的年度報告，可以開始了嗎？ / T：老師請說～ / H：Sweets: over budget. Hiding places: four, all located.｜甜點，超出預算。躲藏地點四處，全部找到。 / T：哪有四個，是五個！ / H：…I shall amend the figure.｜……這個數字我修正一下。
+> 最後一頁沒有數字，是他用鋼筆寫的。 / H：She believes she hides her feelings well. She does not, and I am grateful.｜她以為自己很會藏心事。其實藏得很差，我很慶幸。 / T：這個聽起來像缺點耶…… / H：Read on. Outlook for next year.｜往下看，明年展望。 / 那一欄只寫了一句：「希望她再任性一點。」 / T：這個很簡單呀！那我現在就要抱抱，抱到明年。
+= 今年的最後一份報告是 Tumi 的年度報告。明年展望只有一條：希望她再任性一點。
+
+#ls11|樹上的三樣東西|HT.we|1-3 -30 >1000 :sweet
+H tree2 knit stand 假裝在數燈泡 !flat %count
+T tree knit stand 從樹枝裡面翻出奇怪的東西 !surp %hang
+> 今天先把吊飾收起來。Tumi 在樹枝最裡面，找到三樣她沒看過的東西。 / T：Hugh，這個怎麼是收據呀？ / H：The first latte with rabbit ears.｜第一杯畫了兔子耳朵的拿鐵。 / T：這個你也留著喔！ / 第二樣是一對小銀鈴，綁著紅色緞帶。 / H：When I hear them, I know I'm home.｜聽到它們響，我就知道到家了。
+> 第三樣掛在星星正下方，是一根縫得歪歪的粉紅色布胡蘿蔔，臉是用簽字筆畫的。 / T：這個是我做壞的那一根！我明明丟掉了。 / H：I retrieved it.｜我撿回來了。 / T：那為什麼掛得比別人都高呀？ / H：Seniority.｜依照地位。 / 吊飾都收進盒子裡了，只有胡蘿蔔沒有。它改掛在書房的檯燈上。
+= 收聖誕吊飾的時候，發現 Hugh 偷偷在樹上掛了三樣東西：一張收據、一對銀鈴、一根 Tumi 做壞的布胡蘿蔔。
 `;const KEEPS=String.raw`
 #ag1|麵包味的香水|HT.wake|:hug
 H van shirt stand 打領帶打到一半停住 !soft
