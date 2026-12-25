@@ -717,7 +717,7 @@ H bedL lounge bed 假裝還在睡 !sleep
 T bedR red bed 跪在床上搖他 !happy
 > T：Hugh！聖誕節了！ / H：It's six in the morning.｜現在早上六點。 / T：聖誕節的六點！
 = 聖誕節，Tumi 六點就把 Hugh 搖醒。
-#x1225b|拆禮物|HT.we HT.eve|12-25 :sweet
+#x1225b|拆禮物|HT.we HT.eve|12-25 -30 :sweet
 H rug2 robe sit 看她拆禮物 !soft
 T rug1 red sit 拆開最大的盒子 @gift !surp %unwrap
 > T：這是……鑰匙？ / H：Marylebone High Street. The one with the window you measured.｜瑪麗勒本大街，妳量過櫥窗的那一間。 / Tumi 看著鑰匙，很久沒有說話，然後把臉埋進他的睡袍裡。 / H：You're getting icing on me.｜妳把糖霜沾到我身上了。
