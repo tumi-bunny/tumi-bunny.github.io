@@ -85,6 +85,8 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 <section class="ctl" aria-label="設定">
 
 <details class="sec" open><summary>劇情內容</summary><div class="in">
+  <div class="f"><label for="setSel"><span>劇情組</span><span id="setCnt"></span></label>
+    <div class="pick" style="margin-top:0"><select id="setSel" style="flex:1 1 180px"></select><button class="ghost" id="setNew">＋ 新組</button><button class="ghost" id="setDel">刪除這組</button></div></div>
   <div class="row">
     <div class="f"><label for="title">標題（第一張）</label><input type="text" id="title" data-k="title"></div>
     <div class="f"><label for="sub">副標</label><input type="text" id="sub" data-k="sub"></div>
@@ -196,6 +198,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
   <div class="bar">
     <div class="f"><label for="prefix">檔名開頭</label><input type="text" id="prefix" data-k="prefix"></div>
     <button class="btn" id="zip">全部存成 ZIP</button>
+    <button class="ghost" id="zipAll">所有劇情組打包 ZIP</button>
     <button class="ghost" id="each">逐張下載</button>
     <button class="ghost" id="share" hidden>存到相簿／分享</button>
   </div>
@@ -266,7 +269,15 @@ function swHTML(k){
 function swatches(){document.querySelectorAll('.sw').forEach(d=>d.innerHTML=swHTML(d.dataset.c))}
 function presetList(){$('#plist').innerHTML=presets.map((p,i)=>`<span><button data-pa="${i}">${p.name.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}</button><button data-pd="${i}" aria-label="刪除">×</button></span>`).join('')||'<span class="note" style="border:0">還沒有存過風格</span>'}
 
-function commit(){LS.set('sc.s',S);schedule()}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let SETS=LS.get('sc.sets',null);
+if(!Array.isArray(SETS)||!SETS.length)SETS=[{id:uid(),title:S.title,sub:S.sub,segs:clone(S.segs)}];
+let curSet=LS.get('sc.cur',SETS[0].id);if(!SETS.some(x=>x.id===curSet))curSet=SETS[0].id;
+const setName=(s,i)=>(s.title||'').trim()||`未命名劇情 ${i+1}`;
+function storeSet(){const s=SETS.find(x=>x.id===curSet);if(s){s.title=S.title;s.sub=S.sub;s.segs=clone(S.segs)}if(!LS.set('sc.sets',SETS))toast('瀏覽器空間不足，劇情組可能沒存到')}
+function setList(){$('#setSel').innerHTML=SETS.map((s,i)=>`<option value="${s.id}">${i+1}. ${esc(setName(s,i))}</option>`).join('');$('#setSel').value=curSet;$('#setCnt').textContent=`共 ${SETS.length} 組`}
+function loadSet(id){const s=SETS.find(x=>x.id===id);if(!s)return;curSet=id;LS.set('sc.cur',id);S.title=s.title||'';S.sub=s.sub||'';S.segs=clone(s.segs&&s.segs.length?s.segs:[{head:'',text:''}]);syncUI();segList();setList();LS.set('sc.s',S);schedule()}
+function commit(){LS.set('sc.s',S);storeSet();if(document.activeElement&&document.activeElement.id==='title')setList();schedule()}
 document.addEventListener('input',e=>{
   const el=e.target,k=el.dataset.k;
   if(el.dataset.seg!==undefined){const g=S.segs[+el.dataset.seg];if(g){g[el.dataset.sf]=el.value;commit()}return}
@@ -348,6 +359,7 @@ function wrap(ctx,units,maxW,ind){
 }
 const hasTitle=pi=>(S.title||S.sub)&&(pi===0||S.titleAll);
 function titleH(){const ts=S.size*S.titleScale,ss=S.size*.72;return (S.title?ts*1.45:0)+(S.sub?ss*1.9:0)+S.size*1.1}
+function wrapPlain(ctx,text,maxW){const out=[];let cur='';for(const ch of Array.from(text)){if(cur&&ctx.measureText(cur+ch).width>maxW&&!NO_START.includes(ch)){out.push(cur);cur=ch}else cur+=ch}if(cur)out.push(cur);return out}
 function paginate(ctx){
   const cw=S.w-2*S.padX,lh=S.size*S.lh,gap=S.size*S.pg;
   const bottom=S.h-S.padY-((S.pageNum||S.footer)?S.size*1.5:0);
@@ -357,8 +369,9 @@ function paginate(ctx){
   S.segs.forEach((g,si)=>{
     if(si>0&&S.segNew&&page.length)np();
     let start=-1;const mark=()=>{if(start<0)start=pages.length};
-    const head=String(g.head||'').trim();
-    if(head){const hh=S.size*2.3;if(y+hh+lh>bottom+.5&&page.length)np();mark();page.push({head,y,h:hh});y+=hh}
+    const head=String(g.head||'').replace(/[*＊]/g,'').trim();
+    if(head){const hs=Math.round(S.size*(head.length>20?0.9:1.15));ctx.font=F(true,hs);const hl=wrapPlain(ctx,head,cw*0.94);const lhh=hs*1.45;const hh=hl.length*lhh+S.size*1.0;
+      if(y+hh+lh>bottom+.5&&page.length)np();mark();page.push({head:hl,hs,lhh,y,h:hh});y+=hh}
     for(const b of parse(g.text||'')){
       if(b.br){if(page.length)np();continue}
       for(const L of wrap(ctx,b.units,cw,S.size*2)){
@@ -392,7 +405,7 @@ function draw(cv,lines,pi,total){
     if(S.sub){const ss=S.size*.72;c.font=F(false,ss);c.fillStyle=S.text;c.globalAlpha=.7;c.fillText('— '+S.sub+' —',W/2,y+ss*.9,W-2*S.padX);c.globalAlpha=1}}
   c.textAlign='left';const lh=S.size*S.lh;
   for(const L of lines){
-    if(L.head){c.textAlign='center';c.font=F(true,Math.round(S.size*1.15));c.fillStyle=S.titleColor;c.fillText(L.head,W/2,L.y+L.h*.45,W-2*S.padX);c.textAlign='left';continue}
+    if(L.head){c.textAlign='center';c.font=F(true,L.hs);c.fillStyle=S.titleColor;L.head.forEach((t,k)=>c.fillText(t,W/2,L.y+S.size*.35+L.lhh*(k+.5),W-2*S.padX));c.textAlign='left';continue}
     const ind=L.ind&&S.indent?S.size*2:0,avail=W-2*S.padX-ind;
     let gap=0;if(S.justify&&!L.last&&L.u.length>1&&L.w<avail){gap=(avail-L.w)/(L.u.length-1);if(gap>S.size*.5)gap=0}
     let x=S.padX+ind;const cy=L.y+lh/2;
@@ -462,7 +475,27 @@ $('#share').onclick=async()=>{try{const cvs=canvases();const bl=blobs.length===c
 
 /* ---------- init ---------- */
 $('#addSeg').onclick=()=>{S.segs.push({head:'',text:''});segList();commit();const ts=document.querySelectorAll('#segs textarea');const t=ts[ts.length-1];t.scrollIntoView({block:'center',behavior:'smooth'});t.focus({preventScroll:true})};
-syncUI();segList();presetList();
+$('#setSel').onchange=e=>{storeSet();loadSet(e.target.value)};
+$('#setNew').onclick=()=>{storeSet();const s={id:uid(),title:'',sub:'',segs:[{head:'',text:''}]};SETS.push(s);LS.set('sc.sets',SETS);loadSet(s.id);toast('已新增空白劇情組')};
+let delArm=false;$('#setDel').onclick=e=>{if(!delArm){delArm=true;e.target.textContent='再按一次確定';setTimeout(()=>{delArm=false;e.target.textContent='刪除這組'},3000);return}delArm=false;e.target.textContent='刪除這組';
+  const i=SETS.findIndex(x=>x.id===curSet);if(SETS.length===1){SETS[0]={id:uid(),title:'',sub:'',segs:[{head:'',text:''}]};LS.set('sc.sets',SETS);loadSet(SETS[0].id)}else{SETS.splice(i,1);LS.set('sc.sets',SETS);loadSet(SETS[Math.max(0,i-1)].id)}toast('已刪除這組劇情')};
+function importHash(){const m=location.hash.match(/^#import=(.+)$/);if(!m)return;
+  try{const json=new TextDecoder().decode(Uint8Array.from(atob(decodeURIComponent(m[1])),c=>c.charCodeAt(0)));const d=JSON.parse(json);storeSet();
+    const blank=s=>!String(s.title||'').trim()&&!(s.segs||[]).some(g=>String(g.text||'').trim()||String(g.head||'').trim());SETS=SETS.filter(s=>!blank(s));
+    let first=null;for(const s of d.sets||[]){const ns={id:uid(),title:String(s.title||''),sub:String(s.sub||''),segs:(s.segs||[]).map(g=>({head:String(g.head||''),text:String(g.text||'')}))};if(!ns.segs.length)ns.segs=[{head:'',text:''}];SETS.push(ns);first=first||ns.id}
+    if(!SETS.length)SETS=[{id:uid(),title:'',sub:'',segs:[{head:'',text:''}]}];LS.set('sc.sets',SETS);loadSet(first||SETS[0].id);setTimeout(()=>toast(`已匯入 ${(d.sets||[]).length} 組劇情`,3500),300)}
+  catch(e){toast('匯入失敗：資料格式不對')}
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}
+$('#zipAll').onclick=async e=>{const b=e.currentTarget;if(b.disabled)return;b.disabled=true;storeSet();const keep={title:S.title,sub:S.sub,segs:S.segs};let n=0;
+  try{const Z=await loadZip();const z=new Z();const safe=s=>String(s).replace(/[\\/:*?"<>|#&'\s]+/g,'_').slice(0,40);
+    for(const[i,s]of SETS.entries()){b.textContent=`打包中 ${i+1}/${SETS.length}…`;S.title=s.title;S.sub=s.sub;S.segs=s.segs;
+      const all=S.segs.map(g=>(g.head||'')+(g.text||'')).join('');try{await Promise.all([document.fonts.load(F(false,S.size),all+S.title+S.sub+S.footer+'0123456789/·—'),document.fonts.load(F(true,S.size),S.title+all)])}catch(_){}
+      const pages=paginate($('#meas').getContext('2d'));const dir=z.folder(`${String(i+1).padStart(2,'0')}_${safe(setName(s,i))}`);
+      for(let k=0;k<pages.length;k++){const cv=document.createElement('canvas');draw(cv,pages[k],k,pages.length);dir.file(`${String(k+1).padStart(2,'0')}.png`,await blobOf(cv));n++}}
+    Object.assign(S,keep);b.textContent='壓縮中…';const blob=await z.generateAsync({type:'blob'});if(await save(blob,`劇情圖卡_全部${SETS.length}組.zip`)&&!dl)toast(`已下載 ${SETS.length} 組、共 ${n} 張`,3500)}
+  catch(err){Object.assign(S,keep);toast('打包失敗，請再試一次')}
+  b.disabled=false;b.textContent='所有劇情組打包 ZIP';schedule()};
+syncUI();segList();presetList();setList();importHash();window.addEventListener('hashchange',importHash);
 const sImg=LS.get('sc.img',null);if(sImg)setImg(sImg,false);
 render();
 }
