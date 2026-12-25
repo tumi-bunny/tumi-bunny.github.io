@@ -1,4 +1,4 @@
-const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8"];const THTX=String.raw`
+const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","d2"];const THTX=String.raw`
 @%20809|T|08:55
 下雨天就應該放假
 我有提案，他說全票通過
@@ -147,6 +147,15 @@ The pudding is under control.｜布丁在掌控之中。
 {You are my gift.} 🎀
 
 > H 5 Four is a very small sample.｜四張已經算很少了。
+
+@%20813|T|12:41|s th=d2
+收到畫了！！！
+我在擠兔子餅乾，他從後面抱過來就不走了
+而且他早就看到我鼻子上有奶油，都不說
+
+> H 6 I was enjoying the view.｜我在看風景。
+> T 1 那是鼻子！！
+> H 4 Yes. That view.｜對，就是那片風景。
 
 @#ls7|T|30
 他昨天夢到自己變成薑餅人，差一點被吃掉
