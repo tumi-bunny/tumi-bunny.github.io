@@ -1,5 +1,5 @@
 import {opt,FONTS,STICK,S,N,MS,draw,loadFonts,loadStickers,shuffle,useSheet,loadImg,parse,makeGif,inkOf} from './engine.js';
-import {ACC,KIND,FIX,build} from './prompt.js?v=3';
+import {ACC,KIND,FIX,build} from './prompt.js?v=5';
 import {pickColors,hexLab,dist,lively} from './color.js';
 const $=i=>document.getElementById(i),el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
 let tt;const toast=(m,t=2800)=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),t)};
