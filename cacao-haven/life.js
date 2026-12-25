@@ -421,4 +421,28 @@ H rug2 knit stand 很認真地量她的額頭 !flat
 T rug1 knit stand 裹著毯子裝可憐 !tired
 > T：Daddy～我好像生病了，不可以去洗碗…… / 他蹲下來，用手掌貼著她的額頭，貼了很久。 / H：Thirty-six and a half.｜三十六度五。 / T：很嚴重嗎？ / H：Terribly. You'll need soup, a blanket, and someone to wash up.｜非常嚴重。需要熱湯、毯子，還有一個去洗碗的人。 || 他真的去洗碗了。她裹著毯子跟過去，站在他旁邊監督。 / H：Miraculous.｜奇蹟。 / T：是、是湯的關係啦。 / 她還沒有喝到湯。
 = Tumi 體溫三十六度五，因此免除洗碗。Hugh 說這是很嚴重的狀況。
+`;const LIFE2=String.raw`
+#pb1|會叫的拖鞋|HT.eve|:sweet &tickle
+H isl2 knit stand 在切水果，裝作沒聽到 !flat
+T isl1 knit stand 踮著腳，一步一步靠近他 !side %sneak
+> 她從背後伸出兩隻手，對準他的腰。 / H：Your slippers squeak, little rabbit.｜妳的拖鞋會叫，小兔子。 / T：我、我只是路過啦！ / H：Then I am only passing too.｜那我也只是路過。 / T：哈哈哈……Daddy 不可以！認輸認輸！ || T：Hugh，你怕不怕癢呀？ / H：No.｜不怕。 / 她試了。他動都沒動，只是把刀子放下。 / H：My turn, I believe.｜好像該換我了。 / T：等、等一下，我沒有說要輪流嘛！
+= Tumi 偷襲失敗，因為拖鞋會叫。Hugh 說他只是剛好路過她的腰。 || Tumi 想知道 Hugh 怕不怕癢，最後只證明了自己很怕。
+
+#pb2|第五部卡通|HT.eve|:sweet &grab
+H rug1 knit stand 把遙控器舉高 !flat
+T rug2 knit stand 踮著腳搆不到 !grump
+> T：Hugh，換我選了啦！ / H：You've chosen four cartoons in a row.｜妳已經連選四部卡通了。 / T：可是第五部最好看嘛……你蹲下來一點點。 / H：No, little one.｜不要，小傢伙。 / T：Mr. Hugo！長得高不可以拿來欺負人！ || T：我只要看一下下，看完就還你～ / H：You said that on Tuesday.｜妳星期二也這麼說。 / T：那、那今天的我又不是星期二的我呀。 / 他低頭看了她一會兒，把遙控器放到她手裡。 / H：One. And you sit with me.｜一部，而且妳要坐我旁邊。
+= 為了第五部卡通，Tumi 跳了七次，都沒有搆到遙控器。最後還是看了。 || Hugh 把遙控器舉得很高，撐了三分鐘。那天晚上他們看的是卡通。
+
+#pb3|充電|HT.eve|:hug &back
+H kwin shirt stand 在洗碗 !soft
+T hob knit stand 從背後抱著他 !happy
+> H：I have soap up to my elbows, little one.｜我手上都是泡泡，小傢伙。 / T：你洗你的呀，我只是借你的背充電～ / H：And how long does that take?｜要充多久？ / T：……現在才百分之三。 / 他把同一個盤子又洗了一次。 || T：Daddy 今天的背比較暖耶。 / H：You've been leaning on it for ten minutes.｜因為妳已經靠了十分鐘。 / T：那再靠十分鐘，會不會更暖？ / H：We may as well find out.｜那就試試看吧。
+= Hugh 洗碗的時候，Tumi 抱著他的腰充電。有一個盤子洗了兩次。 || Tumi 靠在 Hugh 背上二十分鐘，兩個人都說這是做實驗。
+
+#pb4|不理人的椅子|HT.dinner|:meal :sweet &fedlap
+H din1 shirt sit 一手扶著她，一手拿叉子 !soft
+T din2 knit sit 有椅子不坐 !happy
+> H：You have a chair, little rabbit.｜妳有自己的椅子，小兔子。 / T：那張椅子今天不理我嘛。 / H：How unfortunate. Open.｜真可惜。嘴巴張開。 / T：啊——……Daddy 餵的比較好吃耶！ / H：It came off the same plate.｜都是同一盤。 || T：老師，我手痠，沒辦法拿叉子。 / H：You carried one biscuit.｜妳今天只拿過一塊餅乾。 / T：那塊餅乾很重呀～ / 他沒有再問，切了一小塊，吹涼，送到她嘴邊。
+= Tumi 有椅子不坐，坐在 Hugh 腿上吃完晚餐。她說那張椅子今天不理她。 || Tumi 說手痠，晚餐是 Hugh 一口一口餵的。她今天做過最重的事是拿餅乾。
 `;
