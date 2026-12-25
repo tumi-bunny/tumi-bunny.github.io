@@ -1,4 +1,4 @@
-const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","d2"];const THTX=String.raw`
+const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","c1","c2","d2"];const THTX=String.raw`
 @%20809|T|08:55
 下雨天就應該放假
 我有提案，他說全票通過
@@ -1483,8 +1483,8 @@ A walk. I carried the bag, the coat and the conversation.｜散步。包包、�
 > T 2 聊天是我負責的！！
 
 @~h|H|th=c1
-London, eleven at night. Clear.｜晚上十一點的倫敦，天氣很好。
-> T 4 玻璃上有我耶
+London, eleven last night. Clear.｜昨天晚上十一點的倫敦，天氣很好。
+> T 4 我們家的檯燈飄在倫敦上面！！
 > H 3 A trick of the light.｜光線的關係。
 
 @~h|H|th=c2
