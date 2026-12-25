@@ -31,6 +31,42 @@ H rug2 robe sit 等她先拆 !soft
 T rug1 red sit 拆禮物拆得到處都是紙 @gift !happy %unwrap
 > T：今年的好輕喔……是空的嗎？ / H：Look again.｜再看一次。 / 盒子裡只有一張紙，寫著：「今天整天不開手機。」 / T：……這個比什麼都貴耶！ / H：The board thought so too.｜董事會也是這麼說的。
 = 又一年聖誕節，Hugh 的禮物是一張紙條，上面寫著他今天整天不開手機。
+`;const SHARE=String.raw`
+#ls1|三個盒子|HT.we|12-25 -30 >1000 !>1100 :sweet
+H rug2 knit sit 在三個盒子前面想了很久 !flat %think
+T rug1 red sit 兩隻手撐著臉看他選 !happy
+> T：三個只能選一個喔！沒選到的，五分鐘以後會自己爆炸。 / H：What a dreadful thing to do to a man at Christmas.｜聖誕節這樣對待一個男人，太狠心了。 / 米色的盒子綁著麻繩，深藍色的像裁縫店的包裝，黑色的只繫了一條酒紅色緞帶。他在黑色那個前面停了很久。 / H：…The plain one, please.｜……我選米色的。
+> 盒子裡是一對羊毛氈小偶。雪貂戴著眼鏡，抱著一塊巧克力，粉紅色的兔子捧著一碗抹茶。 / H：You made these.｜是妳親手做的。 / T：手指被戳到九次喔，你要賠我九個親親。 / 他當場就賠完了，一個都沒有少。
+> H：Purely out of interest. What was in the black one?｜純粹是好奇，黑色那個裡面是什麼？ / T：來不及啦，已經爆炸了～ / H：I heard nothing.｜我什麼聲音都沒聽到。 / T：……爆、爆得很小聲嘛。
+= 三個禮物只能選一個，Hugh 選了米色的，裡面是一對羊毛氈的雪貂和兔子。黑色那個據說已經爆炸了，可是沒有人聽到聲音。
+
+#ls2|十張拍立得|HT.eve HT.wash|12-25 -30 >1310 :hug
+H sofaR knit sit 把自己那五張蓋在膝蓋上 !soft
+T sofaL red sit 等不及要給他看 !happy
+> 兩個人約好，今天各自偷拍對方五張，晚上再交換。 / T：你看這張！你戴著紙皇冠，切肉切得好認真喔。 / H：That could end my career.｜這張可以毀掉我的事業。 / T：後面有寫字啦：「全倫敦最好看的紙皇冠」。 / H：And the pudding?｜布丁那張呢？ / T：火太大了，只拍到你的眉毛。
+> 輪到他的五張。有四張，她都在睡覺。 / T：Hugh！你怎麼都拍人家睡覺啦。 / H：I photographed what was there.｜我只是照實拍。 / 最後一張，是她剛才低著頭整理照片的樣子。背面寫著：「不列入交換。」 / T：……這張不給我呀？ / H：That one lives in my wallet.｜這張要住在我的皮夾裡。
+= 兩個人交換了今天偷拍的拍立得。Hugh 拍的五張裡，四張是 Tumi 在睡覺，還有一張他不肯交出來。
+
+#ls3|跟她一樣高的襪子|HT.we|12-26 -30 >690 !>760 :sweet
+H rug2 lounge sit 假裝不知道裡面有什麼 !flat
+T rug1 knit sit 半個人鑽在襪子裡找東西 !happy %unwrap
+> 平安夜，Tumi 掛出一隻跟自己一樣高的粉紅色聖誕襪，貼著「請裝滿」。到今天還沒有拆完。 / T：巧克力、小說、大兔子……咦，這個不是我們家沙發的抱枕嗎？ / H：Santa ran short of stock.｜聖誕老人庫存不足。 / T：連我們家的毯子也在裡面耶！ / H：He was working to a deadline.｜他有截止時間要趕。
+> 最底下壓著一張紙條：「本店今年虧損，明年請掛小一點的。」 / T：好可憐喔……那我借他，利息一天一百個親親。 / H：That's extortion, little rabbit.｜這是高利貸，小兔子。 / T：第一期今天就要收喔～ / 襪子拆空以後很暖和。她整個人鑽進去，只露出一張臉，等他來付利息。
+= 平安夜那隻跟 Tumi 一樣高的聖誕襪，今天才拆到底。裡面有巧克力、小說、兔子玩偶，還有他們家自己的抱枕。
+
+#ls4|薑餅豪宅|HT.we|12-27 -30 >1020 :sweet
+H isl2 apron stand 拿尺量薑餅牆 !flat %shape
+T isl1 apron stand 抱著軟糖小熊不肯交出來 !side
+> 平安夜垮掉的薑餅屋，今天重蓋。Hugh 本來說，他只是看看。 / H：That wall isn't straight. May I?｜那面牆是歪的，我可以動一下嗎？ / 四十分鐘以後，屋頂貼滿了杏仁片，院子裡有甘草糖鋪的車道，旁邊還有一間巧克力車庫。 / T：Mr. Hugo，我的小熊門把呢？ / H：It failed the inspection.｜安全檢查沒有過。
+> H：Dark chocolate in the joints. A mint balcony. A fence, for privacy.｜接縫用黑巧克力加固，陽台是薄荷的，外面有圍籬，注重隱私。 / T：好厲害喔……可是小熊要住哪裡？ / 他看著那隻軟糖小熊，想了很久，把車庫改成了牠的房間。 / T：老師最好了～ / H：It has the best light in the house.｜那一間採光最好。
+= Hugh 把薑餅屋改建成有車道、有陽台的薑餅豪宅。軟糖小熊住在本來的車庫裡，那一間採光最好。
+
+#ls5|寄晚了的信|HT.eve|12-28 -30 >1250 :hug
+H sofaR lounge sit 讀她寫給聖誕老人的信 !soft %letter
+T sofaL knit sit 等他讀完 !shy
+> T：我寫給聖誕老人的信忘記寄了……可是我寫得很清楚喔。 / 信上要的是：很高，有巧克力和檀木的味道，看起來很兇，可是會在拿鐵上畫兔子耳朵。 / H：The ears were crooked.｜那對耳朵畫歪了。 / T：歪的也要呀。還有最後一條，只可以給我一個人。
+> T：那你有沒有寫過？ / H：I'm some years past the age limit.｜我超過年齡限制很多年了。 / 他還是去拿了筆，寫得很快，摺起來放進她手心。上面只有一句話：「我的已經找到了，名額請讓給別人。」 / T：……聖誕老人看得懂你的字嗎？ / H：Do you?｜那妳看得懂嗎？ / 她沒有回答，整個人撲過去抱住他。
+= Tumi 忘了寄的那封信，讓 Hugh 收到了。他也補寫了一封，說自己的禮物已經找到了。
 `;const KEEPS=String.raw`
 #ag1|麵包味的香水|HT.wake|:hug
 H van shirt stand 打領帶打到一半停住 !soft
