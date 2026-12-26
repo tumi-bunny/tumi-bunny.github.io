@@ -33,3 +33,5 @@ fieldset{border:0;border-top:2px solid var(--line);margin:0;padding:14px 0 18px;
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 .card.legs{border:2px solid #a02c38;margin-top:16px;margin-bottom:16px}.card.legs h3{color:#a02c38}
+#own{margin-top:18px}#own .row{margin:8px 0 16px}#own .bad{color:#a02c38;font-weight:700}
+[hidden]{display:none!important}

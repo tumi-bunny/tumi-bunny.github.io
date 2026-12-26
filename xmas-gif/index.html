@@ -3,7 +3,7 @@
 <title>聖誕拍立得 GIF 產生器</title>
 <meta name="description" content="用自己的角色做一張會動的像素聖誕拍立得。放證件照、把指令貼給 GPT、再回來挑字體和裝飾，下載 GIF 送朋友。">
 <meta property="og:title" content="聖誕拍立得 GIF 產生器"><meta property="og:description" content="放兩張角色照片，做一張會動的像素聖誕拍立得送朋友。"><meta property="og:type" content="website"><meta property="og:url" content="https://tumi-bunny.github.io/xmas-gif/"><meta property="og:image" content="https://tumi-bunny.github.io/xmas-gif/demo.gif">
-<link rel="icon" href="st/tree.webp"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=12"></head><body>
+<link rel="icon" href="st/tree.webp"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=13"></head><body>
 <header class="top"><div class="w hero"><div><h1>聖誕拍立得<br>GIF 產生器</h1><p class="lead">放一張或兩張角色照片，做一張會動的像素聖誕賀圖，寫上名字送給朋友。</p><a class="btn cream" href="#s1">開始做</a></div><img src="demo.gif" width="480" height="480" alt="完成的樣子：Hugh 和 Tumi 站在聖誕樹前的像素拍立得，會眨眼、下雪、燈會閃"></div></header>
 <main>
 <section class="w flow" aria-labelledby="fh"><h2 id="fh">使用流程</h2><ol>
@@ -20,9 +20,9 @@
 </section>
 
 <section class="w" id="s1b"><h2><span>2</span><em id="pickT">選畫面</em></h2><p class="sub" id="pickP">兩種選一種，點了才會打開下面的選項。再點一次可以取消。都不選的話，兩個人站在樹的兩邊，中間放一堆彩色禮物。</p>
-<div class="pick2" id="pick" role="group" aria-label="選畫面"><button type="button" data-m="mid" aria-controls="cMid"><img src="st/pick-mid.webp" alt="" width="360" height="390"><span><b id="pickM">中間放動物或東西</b>動物塑、寵物、小孩，或是蛋糕、吉他這些喜歡的東西。<i>兩個人站在樹的兩邊</i></span></button><button type="button" data-m="duo" aria-controls="duo"><img src="st/pick-duo.webp" alt="" width="360" height="390"><span><b>兩個人互動</b>抱抱、親臉頰、摸摸頭、背背、公主抱等等，總共八種。<i>中間不放東西</i></span></button></div>
+<div class="pick2" id="pick" role="group" aria-label="選畫面"><button type="button" data-m="mid" aria-controls="cMid"><img src="st/pick-mid.webp" alt="" width="360" height="390"><span><b id="pickM">中間放動物或東西</b>動物塑、寵物、小孩，或是蛋糕、吉他這些喜歡的東西。<i>兩個人站在樹的兩邊</i></span></button><button type="button" data-m="duo" aria-controls="duo"><img src="st/pick-duo.webp" alt="" width="360" height="390"><span><b>兩個人互動</b>抱抱、親臉頰、摸摸頭、背背、公主抱等等，有八種，也可以自己寫。<i>中間不放東西</i></span></button></div>
 <div class="card" id="cMid" hidden><h3 id="midH">中間要放什麼？</h3><p>最多三個。先選種類，再寫名字和樣子，有照片也可以放。</p><div id="mid"></div><button type="button" class="btn line" id="addMid">加一個</button></div>
-<div class="card" id="duo" hidden><h3>兩個人要做什麼？</h3><p>彩色禮物會放在兩旁。</p><div class="poses" id="poses" role="group" aria-label="兩個人的互動"></div><div class="f" id="poseMore"><label id="actL"><span></span><select id="act"><option value="a"></option><option value="b"></option></select></label><label class="ck" id="scL"><input type="checkbox" id="sc">再加一條圍巾，兩個人一起圍</label></div></div></section>
+<div class="card" id="duo" hidden><h3>兩個人要做什麼？</h3><p>彩色禮物會放在兩旁。</p><div class="poses" id="poses" role="group" aria-label="兩個人的互動"></div><div id="own" hidden><p class="note">自己寫的動作沒有試畫過，可能要多生幾次才會成功。</p><b>先套一個範例來改</b><div class="row" id="ownEx"></div><div class="f"><label>兩個人的姿勢<textarea id="ownP" maxlength="120" placeholder="例如：兩個人撐同一把紅色的傘，左邊的人用一隻手拿著傘"></textarea></label><label>第 3 格（左下）的小動作（可以不寫，就只變表情）<textarea id="ownM" maxlength="80" placeholder="例如：左邊的人把傘往右邊的人那邊傾一點點"></textarea></label></div><ul class="chk"><li>寫清楚是誰的手、放在哪裡，可以寫名字，或寫「左邊的人」「右邊的人」</li><li>動作越小越容易成功，一次只動一個地方</li><li>手的數量、臉不能擋住、樹和禮物不動，這些會自動加進指令</li></ul><p class="bad" id="ownBig" role="status" hidden>坐下、躺下、轉圈、跑跳這類大動作，四格容易對不齊。建議改成站著的小動作。</p></div><div class="f" id="poseMore"><label id="actL"><span></span><select id="act"><option value="a"></option><option value="b"></option></select></label><label class="ck" id="scL"><input type="checkbox" id="sc">再加一條圍巾，兩個人一起圍</label></div></div></section>
 
 <section class="band"><div class="w" id="s2"><h2><span>3</span>下載例圖和指令</h2><div class="two a"><div><canvas id="ref" width="1536" height="1024" role="img" aria-label="要給 GPT 的例圖"></canvas><p class="note" id="refNote"></p></div><div><div class="row"><button type="button" class="btn go" id="dlRef">下載例圖</button><button type="button" class="btn go" id="cpP">複製指令</button></div><p>左邊是畫風範本，右邊是你放的照片。資料改過的話，記得重新下載和複製。</p><details><summary>看完整指令</summary><pre id="pt" tabindex="0"></pre></details></div></div></div></section>
 
@@ -54,4 +54,4 @@
 </main>
 <footer><div class="w"><p>製作：<a href="https://www.threads.com/@daddys_little_bunny1029" target="_blank" rel="noopener">Threads @daddys_little_bunny1029</a></p><p>範本角色 Hugh 和 Tumi 是我的角色，請不要拿去做別的用途。</p><details><summary>字型授權</summary><p>辰宇落雁體、芫荽、粉圓、霞鶩漫黑、La Belle Aurore、Caveat、Sacramento、Patrick Hand、Covered By Your Grace、Reenie Beanie、Pixelify Sans：SIL Open Font License 1.1。Homemade Apple：Apache License 2.0。Cubic 11：可自由使用的開源字型。</p></details></div></footer>
 <div id="toast" role="status"></div><noscript>這個網站需要開啟 JavaScript 才能用。</noscript>
-<script type="module" src="app.js?v=12"></script></body></html>
+<script type="module" src="app.js?v=13"></script></body></html>
