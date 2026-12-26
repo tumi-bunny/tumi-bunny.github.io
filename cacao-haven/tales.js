@@ -61,7 +61,7 @@ T din2 kimono sit 穿著和服，打開三層的盒子，一格一格介紹 !hap
 = 元旦的早餐有三層，每一格都有意思。Hugh 把蛋捲讓給 Tumi，自己選了活到腰彎彎的蝦子。
 #zo3|不用拍手|HT.trip|@zo3 !>900
 H garden coat stand 站得很直，在心裡背順序 !flat
-T garden kimono stand 穿著和服，圍著他的圍巾 !happy
+T garden kimono stand 穿著新和服，毛領蓬蓬的 !happy
 > 城的西邊有一間很小的日本寺院。他們排在一位老太太後面，要去做今年第一次的參拜。 / T：投硬幣，然後雙手合起來，許願不可以說出來喔。 / 他很認真地拍了兩下手，聲音非常響。老太太回頭看他。 / T：那、那是神社的！寺院不用拍手啦！ / H：I've been practising all week.｜我練了一個禮拜。 / 老太太笑出來，也陪他拍了兩下。 / T：……你許了什麼願？ / H：You said not to tell.｜妳說不可以講的。 / H：I didn't ask for anything. I said thank you.｜我沒有許願，我說了謝謝。 / 她把圍巾拉高，一直拉到眼睛下面。
 = 新年第一次參拜，Hugh 在寺院拍了兩下手，那是神社的規矩。後面的老太太也陪他拍了。
 #zo4|末吉|HT.trip|@zo3 >900 :hug
@@ -85,8 +85,8 @@ T rack knit stand 把手機舉高，讓朋友看得到門 !happy @phone
 > 她的朋友從小就過農曆年，今天打視訊來教他們貼春聯。畫面裡的臉只看得到一半。 / T：她說左邊跟右邊不一樣，要先念念看。 / H：I can't read either of them.｜兩張我都看不懂。 / T：我看得懂一半呀！這個是春天，這個是……很開心的意思。 / 他貼得筆直。退後兩步，才發現「福」字上下顛倒。 / H：Ah.｜啊。 / T：她說倒過來才對耶！「倒」跟「到」聽起來一樣，是福氣到了！ / H：Then it was deliberate.｜那我是故意的。 / T：你剛剛明明「啊」了一聲。 / 手機裡的朋友笑到整個人都不見了。
 = Tumi 的朋友視訊教他們貼春聯。Hugh 把「福」字貼反了，結果反的才對。
 #zc3|領子裡的福氣|HT.trip|@zc3 :hug
-H street coat stand 站在後面，幫她擋著人潮 !soft
-T street coat stand 踮著腳看獅子 !surp %clap
+H ctown coat stand 站在後面，幫她擋著人潮 !soft
+T ctown coat stand 踮著腳看獅子 !surp %clap
 > 陳太太一家帶他們去唐人街。還沒轉彎就聽得到鼓聲，整條街都掛著紅燈籠。 / T：牠看過來了！Hugh，牠會眨眼睛！ / H：It has better eyelashes than most people I know.｜牠的睫毛比我認識的大部分人都長。 / 獅子把青菜咬碎，一口氣撒出來，剛好全部撒在他身上。陳太太拍拍他的手臂，說這樣一整年都有福氣。 / H：I've lettuce in my collar.｜我領子裡有生菜。 / T：不可以拿掉喔！那個是福氣！ / 他真的沒有拿掉。回到家她幫他脫大衣，福氣掉了一地。 / T：掃的時候要往裡面掃，朋友說的。
 = 大年初一去唐人街看舞獅。獅子把青菜撒在 Hugh 身上，他帶著一領子的福氣走回家。
 #zc4|大家的生日|HT.dinner|@zc4 :meal

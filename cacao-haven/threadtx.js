@@ -222,7 +222,7 @@ Annual report delivered. Outlook for next year, one line: more of the same, plea
 
 > H 5 I had the better view.｜我這邊的風景比較好。
 
-@#zo1|T|22
+@#zo1|T|22|pic=o_kado
 新年的準備完成～～
 門松是給神明看的路牌
 Hugh 問神明會不會停車 www
@@ -230,7 +230,7 @@ Hugh 問神明會不會停車 www
 > H 6 It's a residents' bay. I only asked.｜那是住戶專用車位，我只是問問。
 > T 2 祂不開車啦
 
-@#zo2|T|35
+@#zo2|T|35|pic=o_osechi
 新年快樂！！！
 三層的都是我做的，栗子泥好漂亮
 不要看第二層右邊，那個是試吃的洞
@@ -242,14 +242,14 @@ Hugh 問神明會不會停車 www
 I applauded. One doesn't, apparently.｜我拍手了。聽說這裡不用。
 > T 4 老太太說你很有誠意喔
 
-@#zo4|T|18
+@#zo4|T|18|pic=o_kuji
 我抽到末吉
 他抽到大吉
 所以我把他帶回家了(〃▽〃)
 
 > H 5 I believe I'd have come anyway.｜不用抽，我也會跟妳回家。
 
-@#zc2|T|20
+@#zc2|T|20|pic=z_chun
 朋友教我們貼春聯
 Hugh 用水平儀量，貼得超級直
 然後「福」字是反的
@@ -257,7 +257,7 @@ Hugh 用水平儀量，貼得超級直
 
 > H 6 I've been congratulated on it twice. I've stopped explaining.｜已經有兩個人稱讚我了，我不解釋了。
 
-@#zc3|T|40
+@#zc3|T|40|pic=z_lion
 獅子把青菜全部撒在他頭上
 他說好
 就這樣戴著走回家了
