@@ -5,6 +5,7 @@ const px=c=>c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,S,S).d
 /* 每 4×4 個點取平均 */
 const cells=c=>{const d=px(c),o=new Float32Array(Q*Q*3);for(let y=0;y<Q;y++)for(let x=0;x<Q;x++){let r=0,g=0,b=0;for(let j=0;j<C;j++)for(let i=0;i<C;i++){const k=((y*C+j)*S+x*C+i)*4;r+=d[k];g+=d[k+1];b+=d[k+2]}const k=(y*Q+x)*3,n=C*C;o[k]=r/n;o[k+1]=g/n;o[k+2]=b/n}return o};
 const skin=(a,k)=>{const r=a[k],g=a[k+1],b=a[k+2];return r>190&&g>135&&g<222&&b>95&&b<200&&r-g>18&&r-g<80&&g-b>8&&g-b<60};
+const leaf=(a,k)=>a[k+1]>a[k]+6&&a[k+1]>a[k+2]+4;
 /* a 的這一小格，在 b 附近一格內找得到差不多的顏色嗎？ */
 const far=(a,b,x,y)=>{const k=(y*Q+x)*3;let m=1e9;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=x+i,Y=y+j;if(X<0||Y<0||X>=Q||Y>=Q)continue;const n=(Y*Q+X)*3;m=Math.min(m,Math.abs(a[k]-b[n])+Math.abs(a[k+1]-b[n+1])+Math.abs(a[k+2]-b[n+2]))}return m};
 export const figure=raw=>{const a=cells(raw[0]),B=[a[0],a[1],a[2]];let l=Q,t=Q,r=0,b=0;for(let y=0;y<Q;y++)for(let x=0;x<Q;x++){const k=(y*Q+x)*3;if(Math.abs(a[k]-B[0])+Math.abs(a[k+1]-B[1])+Math.abs(a[k+2]-B[2])>70){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)}}return{l:l*C,t:t*C,r:(r+1)*C,b:(b+1)*C}};
@@ -28,13 +29,20 @@ export const borrow=(to,from,cs,box)=>{const [dx,dy]=local(to,from,box),src=docu
 /* 鎖住不該動的東西：以左上那格當底，其他格只換「真的有動」的那幾塊，樹和禮物就不會抖 */
 export const lock=(raw,keep=[])=>{const A=raw.map(cells),F=figure(raw),W=F.r-F.l,H=F.b-F.t,top=(F.t+H*.17)/C|0,cp=c=>{const o=document.createElement('canvas');o.width=o.height=S;o.getContext('2d',{willReadFrequently:true}).drawImage(c,0,0);return o};
 return raw.map((c,n)=>{if(!n)return cp(c);const m=new Uint8Array(Q*Q);for(let y=top;y<Q-1;y++)for(let x=1;x<Q-1;x++)if(Math.max(far(A[0],A[n],x,y),far(A[n],A[0],x,y))>64)m[y*Q+x]=1;
+/* 兩格都是樹葉的綠：只是被星星照亮，不算有動 */
+for(let k=top*Q;k<Q*Q;k++)if(m[k]&&leaf(A[0],k*3)&&leaf(A[n],k*3))m[k]=0;
 /* 兩旁地上的禮物一律用左上那格的，只有手（膚色）例外 */
 for(let y=(F.b-H*.3)/C|0;y<Q;y++)for(let x=0;x<Q;x++){const X=x*C;if(X>F.l+W*.29&&X<F.r-W*.29)continue;const k=y*Q+x;if(!skin(A[0],k*3)&&!skin(A[n],k*3))m[k]=0}
 const o=cp(raw[0]),vis=new Uint8Array(Q*Q);for(let s=0;s<Q*Q;s++){if(!m[s]||vis[s])continue;const g=[s];vis[s]=1;for(let i=0;i<g.length;i++){const X=g[i]%Q,Y=g[i]/Q|0;for(let b=-3;b<=3;b++)for(let a=-3;a<=3;a++){const x=X+a,y=Y+b;if(x<0||y<0||x>=Q||y>=Q)continue;const k=y*Q+x;if(m[k]&&!vis[k]){vis[k]=1;g.push(k)}}}
 if(g.length<4)continue;let l=Q,t=Q,r=0,b=0;for(const k of g){l=Math.min(l,k%Q);r=Math.max(r,k%Q);t=Math.min(t,k/Q|0);b=Math.max(b,k/Q|0)}
 /* 兩旁地上的禮物、樹上的燈：沒有膚色的一小塊就不換 */
 const cx=(l+r+1)/2*C,sk=Math.max(...[0,n].map(i=>g.filter(k=>skin(A[i],k*3)).length)),side=cx<F.l+W*.3||cx>F.r-W*.3;if(side&&t*C>F.b-H*.32&&sk<4)continue;
+if(sk<3&&g.length<26&&(b+1)*C<F.t+H*.42)continue;
 const green=g.filter(k=>[0,n].some(i=>{const v=A[i],j=k*3;return v[j+1]>v[j]+8&&v[j+1]>v[j+2]})).length;if(sk<3&&g.length<40&&green>g.length*.45)continue;
 borrow(o,c,g,[l*C,t*C,(r+1)*C,(b+1)*C])}
 /* 自己修過的地方照修的 */
 if(keep[n]?.size){const x=o.getContext('2d');for(const k of keep[n])x.drawImage(c,k%Q*C,(k/Q|0)*C,C,C,k%Q*C,(k/Q|0)*C,C,C)}return o})};
+/* 再對齊一次：只看不會動的地方（樹的上半部、兩旁的禮物） */
+export const align=raw=>{const F=figure(raw),W=F.r-F.l,H=F.b-F.t,A=px(raw[0]),pts=[];for(let y=F.t+H*.13|0;y<F.b;y+=3)for(let x=F.l|0;x<F.r;x+=3){const top=y<F.t+H*.3,gift=y>F.b-H*.2&&(x<F.l+W*.22||x>F.r-W*.22);if((top||gift)&&x>14&&x<S-14&&y<S-14)pts.push([x,y,(y*S+x)*4])}
+return raw.map((c,n)=>{if(!n)return c;const B=px(c);let v=1e15,b=[0,0];for(let dy=-13;dy<=13;dy++)for(let dx=-13;dx<=13;dx++){let t=(Math.abs(dx)+Math.abs(dy))*30;for(const [x,y,i] of pts){const j=((y+dy)*S+x+dx)*4;t+=Math.min(120,Math.abs(A[i]-B[j])+Math.abs(A[i+1]-B[j+1])+Math.abs(A[i+2]-B[j+2]))}if(t<v){v=t;b=[dx,dy]}}if(!b[0]&&!b[1])return c;
+const o=document.createElement('canvas');o.width=o.height=S;const x=o.getContext('2d',{willReadFrequently:true});x.fillStyle=`rgb(${[...B.slice(0,3)]})`;x.fillRect(0,0,S,S);x.drawImage(c,-b[0],-b[1]);return o})};
