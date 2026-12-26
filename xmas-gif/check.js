@@ -25,21 +25,23 @@ return{list:res.sort((a,b)=>b.score-a.score).slice(0,4),fig:F}};
 /* 兩格之間，這一塊附近差了幾個點 */
 export const local=(to,from,[l,t,r,b])=>{const A=px(to),B=px(from),m=16,x0=Math.max(10,l-m),y0=Math.max(10,t-m),x1=Math.min(S-10,r+m),y1=Math.min(S-10,b+m);let best=[0,0],v=1e15;for(let dy=-10;dy<=10;dy++)for(let dx=-10;dx<=10;dx++){let s=(Math.abs(dx)+Math.abs(dy))*20;for(let y=y0;y<y1;y+=2)for(let x=x0;x<x1;x+=2){if(x>=l&&x<r&&y>=t&&y<b)continue;const i=(y*S+x)*4,j=((y+dy)*S+x+dx)*4;s+=Math.min(150,Math.abs(A[i]-B[j])+Math.abs(A[i+1]-B[j+1])+Math.abs(A[i+2]-B[j+2]))}if(s<v){v=s;best=[dx,dy]}}return best};
 /* 把 from 的這幾小格蓋到 to 上 */
-export const borrow=(to,from,cs,box)=>{const [dx,dy]=local(to,from,box),src=document.createElement('canvas');src.width=src.height=S;src.getContext('2d').drawImage(from,-dx,-dy);const x=to.getContext('2d'),set=new Set();for(const k of cs)for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const X=k%Q+i,Y=(k/Q|0)+j;if(X>=0&&Y>=0&&X<Q&&Y<Q)set.add(Y*Q+X)}for(const k of set){const X=k%Q*C,Y=(k/Q|0)*C;x.drawImage(src,X,Y,C,C,X,Y,C,C)}};
+export const borrow=(to,from,cs,box,off)=>{const [dx,dy]=off||local(to,from,box),src=document.createElement('canvas');src.width=src.height=S;src.getContext('2d').drawImage(from,-dx,-dy);const x=to.getContext('2d'),set=new Set();for(const k of cs)for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const X=k%Q+i,Y=(k/Q|0)+j;if(X>=0&&Y>=0&&X<Q&&Y<Q)set.add(Y*Q+X)}for(const k of set){const X=k%Q*C,Y=(k/Q|0)*C;x.drawImage(src,X,Y,C,C,X,Y,C,C)}};
 /* 鎖住不該動的東西：以左上那格當底，其他格只換「真的有動」的那幾塊，樹和禮物就不會抖 */
-export const lock=(raw,keep=[])=>{const A=raw.map(cells),F=figure(raw),W=F.r-F.l,H=F.b-F.t,top=(F.t+H*.17)/C|0,cp=c=>{const o=document.createElement('canvas');o.width=o.height=S;o.getContext('2d',{willReadFrequently:true}).drawImage(c,0,0);return o};
+export const lock=(raw,keep=[],mid=false)=>{const A=raw.map(cells),F=figure(raw),W=F.r-F.l,H=F.b-F.t,top=(F.t+H*.17)/C|0,cp=c=>{const o=document.createElement('canvas');o.width=o.height=S;o.getContext('2d',{willReadFrequently:true}).drawImage(c,0,0);return o};
 return raw.map((c,n)=>{if(!n)return cp(c);const m=new Uint8Array(Q*Q);for(let y=top;y<Q-1;y++)for(let x=1;x<Q-1;x++)if(Math.max(far(A[0],A[n],x,y),far(A[n],A[0],x,y))>64)m[y*Q+x]=1;
 /* 兩格都是樹葉的綠：只是被星星照亮，不算有動 */
 for(let k=top*Q;k<Q*Q;k++)if(m[k]&&leaf(A[0],k*3)&&leaf(A[n],k*3))m[k]=0;
 /* 兩旁地上的禮物一律用左上那格的，只有手（膚色）例外 */
 for(let y=(F.b-H*.3)/C|0;y<Q;y++)for(let x=0;x<Q;x++){const X=x*C;if(X>F.l+W*.29&&X<F.r-W*.29)continue;const k=y*Q+x;if(!skin(A[0],k*3)&&!skin(A[n],k*3))m[k]=0}
+/* 中間有動物或小孩：有動就整塊一起換，不然毛色太接近會只換到一半、變花 */
+const blk=new Set();if(mid){const b=[];let c=0;for(let y=(F.b-H*.32)/C|0;y<Q-1;y++)for(let x=(F.l+W*.28)/C|0;x*C<F.r-W*.28;x++){const k=y*Q+x;b.push(k);c+=m[k]}if(c>=6)for(const k of b){m[k]=1;blk.add(k)}}
 const o=cp(raw[0]),vis=new Uint8Array(Q*Q);for(let s=0;s<Q*Q;s++){if(!m[s]||vis[s])continue;const g=[s];vis[s]=1;for(let i=0;i<g.length;i++){const X=g[i]%Q,Y=g[i]/Q|0;for(let b=-3;b<=3;b++)for(let a=-3;a<=3;a++){const x=X+a,y=Y+b;if(x<0||y<0||x>=Q||y>=Q)continue;const k=y*Q+x;if(m[k]&&!vis[k]){vis[k]=1;g.push(k)}}}
 if(g.length<4)continue;let l=Q,t=Q,r=0,b=0;for(const k of g){l=Math.min(l,k%Q);r=Math.max(r,k%Q);t=Math.min(t,k/Q|0);b=Math.max(b,k/Q|0)}
 /* 兩旁地上的禮物、樹上的燈：沒有膚色的一小塊就不換 */
 const cx=(l+r+1)/2*C,sk=Math.max(...[0,n].map(i=>g.filter(k=>skin(A[i],k*3)).length)),side=cx<F.l+W*.3||cx>F.r-W*.3;if(side&&t*C>F.b-H*.32&&sk<4)continue;
 if(sk<3&&g.length<26&&(b+1)*C<F.t+H*.42)continue;
 const green=g.filter(k=>[0,n].some(i=>{const v=A[i],j=k*3;return v[j+1]>v[j]+8&&v[j+1]>v[j+2]})).length;if(sk<3&&g.length<40&&green>g.length*.45)continue;
-borrow(o,c,g,[l*C,t*C,(r+1)*C,(b+1)*C])}
+borrow(o,c,g,[l*C,t*C,(r+1)*C,(b+1)*C],g.some(k=>blk.has(k))?[0,0]:null)}
 /* 自己修過的地方照修的 */
 if(keep[n]?.size){const x=o.getContext('2d');for(const k of keep[n])x.drawImage(c,k%Q*C,(k/Q|0)*C,C,C,k%Q*C,(k/Q|0)*C,C,C)}return o})};
 /* 再對齊一次：只看不會動的地方（樹的上半部、兩旁的禮物） */

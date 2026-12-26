@@ -1,10 +1,10 @@
 /* 第 5 步的檢查和修圖：指出哪幾格不一樣，可以借別格來補、用畫筆塗，樹和禮物自動鎖住 */
-import {align,inspect,lock,borrow,local,figure,POS} from './check.js?v=10';
-import {build,useSheet} from './engine.js?v=10';
+import {align,inspect,lock,borrow,local,figure,POS} from './check.js?v=11';
+import {build,useSheet} from './engine.js?v=11';
 const S=480,C=4,Q=S/C,$=i=>document.getElementById(i),mk=()=>{const c=document.createElement('canvas');c.width=c.height=S;return c},dup=c=>{const o=mk();o.getContext('2d',{willReadFrequently:true}).drawImage(c,0,0);return o};
 let org=[],cur=[],view=[],keep=[],skip=[],hist=[],fig,found=[],ok=new Set(),P=0,R=0,T='borrow',from=0,size=5,color='#e8c4a8',pick=false,api={};
 const nm=i=>`第 ${i+1} 格`,list=a=>a.map(i=>i+1).join('、'),sub=i=>skip[i]?[i-1,i+1,i-2,i+2,i-3,i+3].find(j=>j>=0&&j<4&&!skip[j])??i:i;
-const calc=()=>{view=$('lk').checked?lock(cur,keep):cur.map(dup);const z=build([0,1,2,3].map(i=>view[sub(i)]),$('lk').checked);if(z.info)useSheet(z);paint()};
+const calc=()=>{view=$('lk').checked?lock(cur,keep,!!api.mid?.()?.length):cur.map(dup);const z=build([0,1,2,3].map(i=>view[sub(i)]),$('lk').checked);if(z.info)useSheet(z);paint()};
 const snap=()=>{hist.push({cur:cur.map(dup),keep:keep.map(k=>new Set(k)),skip:[...skip]});if(hist.length>12)hist.shift()};
 const mark=(n,cs)=>{for(const k of cs)for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const x=k%Q+i,y=(k/Q|0)+j;if(x>=0&&y>=0&&x<Q&&y<Q)keep[n].add(y*Q+x)}};
 /* 放大看的範圍：全圖、左、中、右 */
