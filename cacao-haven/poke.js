@@ -109,6 +109,8 @@ That was a signature. It is now a small rabbit.｜剛剛那本來是簽名，現
 Do not read that. It's confidential. It's also very dull.｜那個不能看，是機密。而且很無聊。
 Page nineteen. Do you want to do page twenty?｜第十九頁。第二十頁要不要你來？
 #officeH
+That was the air conditioning. It has fingers today.｜是冷氣吧，今天的冷氣有手指。
+Did someone come in? No? Never mind.｜剛剛有人進來嗎？……沒有？那沒事。
 Two minutes. I say that to everyone.｜兩分鐘。我對每個人都這麼說。
 This isn't the ground floor. How are you doing that?｜這裡不是一樓，你是怎麼辦到的？
 If she sent you, tell her I ate the lunch.｜如果是她派你來的，跟她說午餐我吃了。
@@ -116,10 +118,13 @@ Do you have an appointment?｜請問有預約嗎？
 Office hours are nine until she rings.｜上班時間是九點到她打電話來為止。
 I was working. I was looking at her photograph, which counts.｜我在工作。我在看她的照片，那也算。
 #factoryH
+If that was the conveyor belt, we have a problem.｜剛剛要是輸送帶碰到我，那事情就大了。
 Hair net, please.｜請戴髮網。
 No samples until the end of the tour.｜參觀結束之前不能試吃。
 Mind the chocolate. It's still warm.｜小心巧克力，還是熱的。
 #shopT
+是風鈴嗎？……可是門沒有開耶。
+（被嚇一跳）啊，練切歪掉了……沒關係，這隻是在歪頭賣萌。
 歡迎光臨！……啊，是窗外的那一位！
 戳我可以，不可以戳練切喔，它很軟～
 今天的和菓子是小兔子，你看它的屁股！
@@ -131,32 +136,215 @@ Mind the chocolate. It's still warm.｜小心巧克力，還是熱的。
 I don't work here. I only carry things.｜我不是店員，我只負責搬東西。
 You'll have to ask the owner. She's the one with flour on her nose.｜這要問老闆，鼻子上有麵粉的那位。
 #parkT
+（回頭）……是你喔，鴿子。你要排隊喔，餅乾只有一塊。
+草草刺刺的，它們在搔我癢！
+是松鼠嗎！松鼠戳我了嗎！我今天運氣好好！
+T：Daddy，有松鼠戳我！ / H：It wants the sandwich.｜牠是想要三明治。 / T：不是，牠是喜歡我啦！……好吧，也喜歡三明治。
 噓，不可以動，鴿子要過來了！
 你也出來散步呀～
 #parkH
+If that was a squirrel, I have nothing for you.｜如果是松鼠的話，我身上沒有吃的。
+A duck, presumably.｜應該是鴨子吧。
+H：Something is tugging at my coat.｜有東西在扯我的外套。 / T：是鴨子老大！快把麵包交出來！
 Do not startle the pigeons.｜不要嚇到鴿子。
 You've come out as well. Good. It's better than the window.｜你也出來了，很好，比窗邊舒服。
 #streetT
+是、是有人要跟我問路嗎？我也不認識路耶……
+啊，對不起！……（回頭）喔，是郵筒。對不起喔，郵筒。
+櫥窗裡的小熊剛剛推我一下，它一定是想跟我回家！
+不是我自己要進去的喔，是有東西推我進去的！
+T：Hugh！剛剛有人把我推進這間店！ / H：How very convenient.｜真是剛好。 / T：既然都進來了……就看五分鐘嘛！
+T：你剛剛是不是偷拉我的帽子？ / H：Both my hands are full of your shopping.｜我兩隻手都提著妳買的東西。 / T：……那是誰呀？
 你從家裡一直跟到這裡喔？好厲害！
 （看看左邊，看看右邊）……剛剛是誰呀？
 #streetH
+I beg your pardon.｜不好意思。（對著一根路燈）
+Terribly sorry. After you.｜抱歉，您先請。（旁邊沒有人）
+Someone brushed past. Rather invisibly.｜剛剛有人擦身而過，只是看不見。
+H：That's the third nudge towards the bakery.｜這是第三次有人把我往麵包店推了。 / T：那是命運啦！不可以違抗命運！
+H：I believe a shoulder just walked into me.｜好像有誰的肩膀撞到我了。 / T：是袋子啦，袋子說它也想要有人牽。
 I'm walking. Do keep up.｜我在走路，跟上。
 You followed me out? Mind the kerb.｜你跟著我出來了？小心路邊。
 #bookshopT
+嗚哇，是書要掉下來了嗎！……沒有，它們都站得好好的。
+T：（小小聲）Hugh，你撞到我了。 / H：(whispering) That was the poetry section.｜（小聲）那是詩集那一櫃。 / T：……那我原諒它。
 噓——書店裡要小小聲。
 你幫我看一下，最上面那本是不是很好看？
 #bookshopH
+A book just nudged me. I shall have to buy it now.｜剛剛有本書推了我一下，這下只好買了。
 This is a bookshop. We whisper.｜這裡是書店，要小聲。
 I came for one book. Don't count these.｜我只是來買一本書。不要數我手上的。
 #cinemaT
+T：（抓緊）剛剛有東西碰我的肩膀！ / H：That was my arm.｜那是我的手。 / T：……喔。那可以留在那裡。
 現在不可以講話，男主角要哭了。
 爆米花分你看，不分你吃。
 #cinemaH
+Was that the seat behind?｜是後面的人踢到椅子嗎？
 Shh. I've no idea what is happening either.｜噓，我也不知道在演什麼。
 #tearoomT
+T：你剛剛是不是想偷吃我的草莓？ / H：I'm sitting on my hands.｜我的手乖乖放著。 / T：那為什麼我的椅子動了一下……
+呀，奶油差點沾到鼻子……有沾到嗎？
 這一塊蛋糕是我的喔。……好啦，給你看一眼。
 #tearoomH
+My chair moved. I didn't move it.｜椅子動了一下，不是我動的。
+H：Someone has jogged my elbow.｜有人碰了我的手肘。 / T：那塊司康掉到我盤子裡了耶，謝謝～
 I'm afraid this table is taken.｜抱歉，這張桌子有人了。
+#openT
+嗚哇，誰推我！……是風喔？
+風是不是有長手呀？它剛剛拍了我一下。
+（看看後面）……是路人不小心撞到我嗎？沒有人耶。
+我的帽子想飛走！快抓住它！
+是樹枝勾到我的嗎？我不可以跟你走喔，我有老公了。
+（摸摸後腦勺）下、下東西了嗎？
+T：風好大！我的頭髮一直在打我～ / H：Come round this side.｜走這一邊。 / T：你幫我擋風的時候好帥喔。
+#openH
+A gust. With fingers.｜一陣風，還是有手指的那種。
+Something landed on me. I've decided it was a leaf.｜有東西掉在我身上，我決定當作是葉子。
+The wind is being rather personal today.｜今天的風有點沒分寸。
+Was that rain? One drop?｜剛剛是下雨嗎？就一滴？
+#togT
+T：Hugh～你為什麼撞我？ / H：I didn't.｜我沒有。 / T：有啦！……你是不是想牽手，又不好意思說？
+T：是不是你戳我！ / H：Which hand would I have used?｜我是用哪一隻手戳的？ / T：……兩隻都被我牽著耶。
+T：剛剛有人拍我肩膀！ / H：There's no one behind us.｜後面沒有人。 / T：你不要這樣講啦，好可怕！（整個人貼過來）
+T：我沒有踩到你吧？ / H：Twice. I assumed it was affection.｜兩次。我以為那是在表達感情。
+T：你走路不要一直擠我嘛～ / H：You're walking diagonally.｜是妳走路會斜斜的。 / T：我是在靠近你，不是斜斜的！
+T：Daddy，有人戳我的背…… / H：Then walk in front.｜那妳走前面。 / T：不要，前面沒有你。
+#togH
+H：Was that your elbow?｜剛剛是妳的手肘嗎？ / T：我的手都在你的口袋裡耶。 / H：Then whose was it?｜那是誰的？
+H：Did you want something, little rabbit?｜小兔子，怎麼了嗎？ / T：我沒有叫你呀？ / H：Someone tapped me.｜剛剛有人拍我。 / T：那一定是我的心在叫你～
+H：You bumped into me.｜妳撞到我了。 / T：是你停下來了嘛！ / H：I stopped to look at you.｜我停下來是為了看妳。
+H：Mind the kerb.｜小心路邊。 / T：不是我啦，是有東西推我們！ / H：Then hold on properly.｜那就好好牽著。
+H：That's twice now.｜這是第二次了。 / T：真的不是我！……好啦，第一次是我。
+#bugT
+呀！有蟲蟲！在我肩膀上！……飛、飛走了嗎？
+（原地轉三圈）不可以停在我頭髮上啦！
+我不是花喔，我只是聞起來像花！
+是蝴蝶嗎？是的話可以停久一點。……是別的就不行喔。
+T：Daddy！！有蟲蟲！快幫我趕走！ / H：Hold still. …It's a leaf.｜不要動。……是一片葉子。 / T：……葉子也會嚇人的嘛。
+T：Hugh，蜜蜂是不是喜歡我？ / H：It has excellent taste. Stand still.｜牠很有眼光。站好，不要動。
+#bugH
+A wasp. I shall be very brave.｜是黃蜂。我會很勇敢。
+Something with legs. I'd rather not know how many.｜是有腳的東西。有幾隻腳，我不想知道。
+H：Don't look at my shoulder.｜先不要看我的肩膀。 / T：為什麼？……呀！！！ / H：I did say.｜我說了吧。
+#sprT
+花瓣掉到我鼻子上了！
+哈、哈啾！……是花粉推我的。
+#sprH
+A petal. I thought someone had tapped me.｜原來是花瓣，我以為有人拍我。
+#sumT
+好熱喔……剛剛是太陽在戳我嗎？
+有蚊子！牠一直選我，都不選你！
+#sumH
+A mosquito. It has good taste, it went for her first.｜是蚊子。牠很有眼光，先挑了她。
+#autT
+有一片葉子敲我的頭！它說它很漂亮，要我撿它。
+#autH
+That was a conker. On the head. I am quite all right.｜剛剛是一顆七葉樹果實，打在頭上。我沒事。
+#winT
+冰冰的！剛剛有一根冰棒碰我的脖子！
+風鑽進我的圍巾裡了，它也想取暖～
+~T：你的手好冰！不可以放進我的領子裡！ / H：I'm wearing gloves.｜我戴著手套。 / T：……那是誰的手！
+#winH
+A cold finger, or an icicle. Neither is welcome.｜不是冰冷的手指，就是冰柱。兩個我都不歡迎。
+My ears have gone. If you find them, they're hers.｜我的耳朵凍到不見了。撿到的話請還給她，都是她的。
+#orainT
+有一滴雨跑進我的領子裡了！冰冰的！
+雨傘剛剛被風拉走了一下，它想自己去散步。
+T：雨傘在推我！ / H：It's leaning on you. On purpose.｜它是故意往妳那邊靠的。 / T：……那你淋濕了耶！
+#orainH
+Half of me is dry. It's the less important half.｜我有一半是乾的，是比較不重要的那一半。
+#osnowT
+有人丟我雪球！……是樹上掉下來的喔？那我要跟樹打雪仗！
+T：Mr. Hugo，是不是你丟我雪球！ / H：It fell from the tree.｜那是樹上掉下來的。 / T：樹才不會瞄準！
+#osnowH
+Snow, down the collar. I shall not make a sound.｜雪掉進領子裡了，我不會叫出來的。
+H：Was that a snowball?｜剛剛那是雪球嗎？ / T：是樹！是樹丟的！（把手藏到背後）
+#fogT
+霧裡面是不是有人呀……你、你是好人嗎？
+#fogH
+I can't see who that was. I can't see my own shoes.｜看不到是誰，我連自己的鞋子都看不到。
+#dusT
+（回頭）……影子，是你嗎？你要乖乖跟好喔。
+#dusH
+It's late. If you're following us, do see yourself home safely.｜很晚了。如果你在跟著我們，也請平安回家。
+#insT
+咦？剛剛是不是有人叫我？
+（往旁邊讓一讓）你先過，你先過～
+我碰到什麼了嗎！我什麼都沒有打破喔！
+#insH
+Excuse me, were you in the queue?｜不好意思，請問您在排隊嗎？（旁邊沒有人）
+I felt that. I shall pretend I didn't.｜我有感覺到，我會假裝沒有。
+#museumT
+不是我碰的！是畫先碰我的！
+（把手背到後面）我只有用眼睛摸。
+T：Hugh，畫裡面的人剛剛是不是動了？ / H：She's been dead since 1790.｜她一七九〇年就過世了。 / T：……我們去看風景畫好不好。
+#museumH
+One does not touch. That includes me.｜展品請勿觸摸，我也算在內。
+#planeT
+是亂流嗎！（抓住他的手）……喔，不是呀。那我也要抓著。
+#planeH
+Turbulence, I expect. Very local turbulence.｜應該是亂流。範圍很小的那種。
+#innT
+飯店的窗戶也有人看喔！這裡很高耶！
+這個枕頭剛剛自己動了……我要換一個。
+#innH
+Room service? I didn't ring.｜客房服務嗎？我沒有按鈴。
+Even here? You're very thorough.｜連這裡也來？你真仔細。
+#bistroT
+不可以拿我的麵包喔，我有在數的。
+#bistroH
+We haven't decided yet. She is on page one.｜我們還沒決定好，她才看到菜單第一頁。
+#wheelT
+呀！不要晃！！這裡好高！！
+~T：是你在晃嗎！！ / H：I haven't moved since the bottom.｜我從地面上來之後就沒有動過。 / T：那你現在也不要動，讓我抱著！
+#wheelH
+Please don't rock it. I'm being held on to rather tightly.｜請不要搖，我現在被抓得很緊。
+#hauntT
+是你嗎，小女孩？……你的手手好冰，要不要戴我的手套？
+~T：Daddy！有人摸我的頭！ / H：There's a wire on the ceiling. Painted black.｜天花板上有一條鐵絲，漆成黑色的。 / T：……你的手在流汗耶。
+#hauntH
+A mechanism. Certainly a mechanism.｜是機關，一定是機關。（握得更緊了）
+#shelterT
+是哪一隻用鼻子頂我！……每一隻都是喔！
+#shelterH
+I can't move. He's chosen my lap.｜我不能動，牠選了我的腿。
+#clinicT
+嗚……不可以戳左邊，左邊腫腫的……
+#clinicH
+Not the cheek, please. She's sore.｜請不要碰臉頰，她在痛。
+#airportT
+借過一下，我在找一個很高很高的人！
+#airportH
+I'm waiting for someone. You'll know her when you see her. Pink.｜我在等人。你看到就會知道是她，粉紅色的。
+#kyotoT
+是神社的鈴鐺在叫我嗎？
+（小小聲）不可以在這裡玩喔，神明會看到。
+#kyotoH
+I've bowed to three people and a lantern. I may have missed you.｜我跟三個人和一盞燈籠鞠過躬了，可能漏了你。
+#shcityT
+人好多喔，不可以擠我啦，小籠包的湯會跑出來！
+Hugh 不在這裡，我要自己勇敢！……剛剛是誰呀！
+#newshopT
+地板剛剛叫了一聲，是在歡迎我嗎？
+油漆還沒有乾喔，你碰到的話，手指會變成粉紅色！
+#newshopH
+Mind the paint. It's on me already.｜小心油漆，我身上已經有了。
+#marketT
+阿姨，不可以再塞了啦，他拿不動了！
+#marketH
+Thank you, no, really— Thank you.｜謝謝，不用，真的……謝謝。（手上又多了一包）
+#studioT
+現在是要看鏡頭嗎！我的手要放哪裡！
+#studioH
+Don't look at me. Look at her.｜不要看我，看她。
+#riverT
+是太陽把我戳醒的……好暖喔。
+#riverH
+Quietly. The sun's coming up.｜小聲一點，太陽要出來了。
+#gardenT
+是老橡樹爺爺嗎？你好，我們回來了喔。
+#gardenH
+I'm digging. Mind your toes.｜我在挖土，小心你的腳趾。
 #outT
 咦，你也在這裡喔！
 #outH
@@ -404,4 +592,4 @@ Twenty today. She's making you a loyalty card.｜今天第二十次了，她在�
 集點卡滿了！送你一個……我想一下……送你一個大大的揮手！
 #d50H
 Fifty. The card is full. The prize is a biscuit and my respect.｜五十次，集點卡滿了。獎品是一塊餅乾，還有我的敬意。
-`;const POKER=(()=>{const P={};let k="";for(const l of POKES.split("\n").map(x=>x.trim()).filter(Boolean)){if(l[0]==="#"){k=l.slice(1);P[k]=[];continue}const near=l[0]==="~",s=near?l.slice(1):l,two=/^[HT]：/.test(s),D=s.split(" / ").map(x=>{const m=x.match(/^([HT])：(.*)$/),[t,tr]=(m?m[2]:x).split("｜");return{w:m?m[1]:"",t:t,tr:tr}});P[k].push({near:near,two:two&&D.length>1,D:D})}const last=[];let pc={H:0,T:0},pt=0;const get=()=>{try{return JSON.parse(localStorage.getItem("ht.poke"))||{}}catch(e){return{}}},put=o=>{try{localStorage.setItem("ht.poke",JSON.stringify(o))}catch(e){}};function keys(w,S,D,m,o){const s=S[w],z=S[w==="H"?"T":"H"],oth=w==="H"?"T":"H",x=s.mv||s.a.mv||"",c=s.cap||"",pr=s.prop||"",t=D.c.tags,sp=s.spot,k=sp.k||"",home=!sp.out,L=[],together=z.vis===s.vis&&(home||z.spot.k===k);const doz=!s.sleep&&/睡著/.test(c)&&!/沒有睡著|裝睡/.test(c);if(doz)return["sleep"+w];if(s.sleep)return[z.sleep&&together?"sleepB sleep"+w:z.vis&&s.vis?"sleep"+w+"o sleep"+w:"sleep"+w];if(s.pose==="tub")return["bath"+w];if(home&&t.has("sk"+w))return["sick"+w];if(t.has("cq1")&&m>=1160||t.has("cq2")&&m<1200||t.has("cqs")&&m>=1100)return["quar"+w];if(home&&z.vis&&t.has("sk"+oth))return["sick"+oth+"o"];const intv=w==="H"&&/面試/.test(c),meet=w==="H"&&/會議|開會|白板|投票/.test(c),call=x==="call"||/講電話|接了一通電話/.test(c);if(!home){L.push(intv?"intvH":meet?"meetH":call?"call"+w:w==="H"&&/office|factory/.test(k)&&/write|letter/.test(x)&&/簽|文件|合約|報告/.test(c)?"signH":x==="count"&&w==="T"?"countT shopT":/eat|nibble/.test(x)?"eat"+w:k+w);if(!P[L[0].split(" ")[0]])L[0]="out"+w;return L}if(s.duo&&s.duo!=="bed")return[(/hug|kiss|brow|rest|nest|carry|piggy|knee|lap|lean|pat/.test(s.duo)?"duo":"duo2")+w];if(s.pose==="bed")return["bed"+w];if(meet)return["meetHh meetH"];if(call)return["call"+w];const a=/偷|翻找|躲|裝睡|路過/.test(c)||/sneak|hide/.test(x)?"sneak":/古琴/.test(c)?"qin":/chop|stir|toss|whisk|knead|taste|shape/.test(x)||pr==="pan"?"cook":(x==="draw"||pr==="sketch")&&!/寫/.test(c)?"draw":/湯/.test(c)||pr==="bowl"&&/drink|hold|eat|^$/.test(x)?"soup":/eat|nibble|rice/.test(x)?"eat":/電視|影集|電影/.test(c)?"tv":x==="drink"||pr==="mug"||pr==="tea"?"drink":x==="read"||pr==="book"?"read":pr==="phone"?"phone":/write|letter|type/.test(x)||pr==="sketch"?"write":/fold|hang|wipe|wash|polish|water|plant|brush/.test(x)?"chore":/hair|bow|mask/.test(x)?"hair":x==="think"?"think":"";if(a==="phone"&&w==="T"&&!z.vis)L.push("phoneTa phoneT");else if(a&&P[a+w])L.push(a+w);return L}function ask(w,S,D,m,o){const n=performance.now();if(n-pt>18e3)pc={H:0,T:0};pt=n;const c=++pc[w],s=S[w],z=S[w==="H"?"T":"H"],G=get();if(G.d!==D.d){G.y=G.d===D.d-1&&G.n>0;G.d=D.d;G.n=0}G.n=(G.n||0)+1;put(G);const K=keys(w,S,D,m,o),calm=!K.length||!/^(sleep|bath|sick|quar|duo2?|bed)/.test(K[0]),home=!s.spot.out,wk=w==="H"&&/^(intv|meet|call|sign|office|factory)/.test(K[0]||"");let Q;if(calm&&G.n===1&&G.y)Q="again"+w;else if(calm&&(G.n===20||G.n===50))Q="d"+G.n+w;else if(calm&&(home||wk)&&(c===3||c===6||c===10||c>12&&c%4===0))Q=(c===3?"3":c===6?"6":"10")+w+(wk?"w":"");else if(K.length&&(!calm||wk||!home||Math.random()<.82))Q=K[0];else{Q="1"+w;const E=[];if(!home)E.push("out"+w);else{if(!z.vis&&!z.spot.pv)E.push("alone"+w);if(m>=1395||m<270)E.push("night"+w);else if(m<510)E.push("morn"+w);if(o.wx==="rain"||o.wx==="snow")E.push(o.wx+w);if(o.xmas)E.push("xmas"+w)}if(E.length&&Math.random()<.45)Q=E[Math.floor(Math.random()*E.length)]}const near=Math.hypot(s.x-z.x,s.y-z.y)<150,both=!o.busy&&(z.vis&&s.vis||s.spot.out&&z.spot.out&&s.spot.k===z.spot.k)&&!z.spot.pv&&!z.walk&&z.sleep===s.sleep;let A=[];for(const q of Q.split(" "))A.push(...P[q]||[]);let B=A.filter(l=>l.two?both&&(!l.near||near):!l.near||near);const F=B.filter(l=>!last.includes(l));if(F.length)B=F;if(!B.length)B=P["1"+w].filter(l=>!l.two);const W2=B.filter(l=>l.two),l=W2.length&&W2.length<B.length&&Math.random()<.5?W2[Math.floor(Math.random()*W2.length)]:B[Math.floor(Math.random()*B.length)];last.push(l);if(last.length>14)last.shift();return l.D.map(e=>({...e,w:e.w||w}))}return{ask:ask,P:P,keys:keys}})();
+`;const POKER=(()=>{const P={};let k="";for(const l of POKES.split("\n").map(x=>x.trim()).filter(Boolean)){if(l[0]==="#"){k=l.slice(1);P[k]=[];continue}const near=l[0]==="~",s=near?l.slice(1):l,two=/^[HT]：/.test(s),D=s.split(" / ").map(x=>{const m=x.match(/^([HT])：(.*)$/),[t,tr]=(m?m[2]:x).split("｜");return{w:m?m[1]:"",t:t,tr:tr}});P[k].push({near:near,two:two&&D.length>1,D:D})}const last=[];let pc={H:0,T:0},pt=0;const get=()=>{try{return JSON.parse(localStorage.getItem("ht.poke"))||{}}catch(e){return{}}},put=o=>{try{localStorage.setItem("ht.poke",JSON.stringify(o))}catch(e){}};function keys(w,S,D,m,o){const s=S[w],z=S[w==="H"?"T":"H"],oth=w==="H"?"T":"H",x=s.mv||s.a.mv||"",c=s.cap||"",pr=s.prop||"",t=D.c.tags,sp=s.spot,k=sp.k||"",home=!sp.out,L=[],together=z.vis===s.vis&&(home||z.spot.k===k);const doz=!s.sleep&&/睡著/.test(c)&&!/沒有睡著|裝睡/.test(c);if(doz)return["sleep"+w];if(s.sleep)return[z.sleep&&together?"sleepB sleep"+w:z.vis&&s.vis?"sleep"+w+"o sleep"+w:"sleep"+w];if(s.pose==="tub")return["bath"+w];if(home&&t.has("sk"+w))return["sick"+w];if(t.has("cq1")&&m>=1160||t.has("cq2")&&m<1200||t.has("cqs")&&m>=1100)return["quar"+w];if(home&&z.vis&&t.has("sk"+oth))return["sick"+oth+"o"];const intv=w==="H"&&/面試/.test(c),meet=w==="H"&&/會議|開會|白板|投票/.test(c),call=x==="call"||/講電話|接了一通電話/.test(c);if(!home){L.push(intv?"intvH":meet?"meetH":call?"call"+w:w==="H"&&/office|factory/.test(k)&&/write|letter/.test(x)&&/簽|文件|合約|報告/.test(c)?"signH":x==="count"&&w==="T"?"countT shopT":/eat|nibble/.test(x)?"eat"+w:k+w);const kk={hotel:"inn",shinn:"inn",kyinn:"inn",shop0:"newshop",shop1:"newshop",kyshop:"newshop"}[k]||k;if(L[0]===k+w)L[0]=kk+w;const mo=OBS.date(D.d).m,G=[L[0]];if(!/^(office|factory|shop)$/.test(k)&&!intv&&!meet&&!call){if(/^(street|park|kyoto|shcity|market|river|garden)$/.test(k)){G.push("open"+w);if(mo>3&&mo<11&&o.wx!=="rain")G.push("bug"+w);G.push({rain:"orain",snow:"osnow",fog:"fog"}[o.wx]||(mo<3||mo>11?"win":mo<6?"spr":mo<9?"sum":"aut"));G[G.length-1]+=w;if(m>=1110)G.push("dus"+w)}else if(!/^(plane|wheel|inn)$/.test(kk))G.push("ins"+w);if(together&&!/^(plane|wheel|clinic|haunt)$/.test(kk))G.push("tog"+w)}const H=G.filter(q=>P[q.split(" ")[0]]);return[H.length?H.join(" "):"out"+w]}if(s.duo&&s.duo!=="bed")return[(/hug|kiss|brow|rest|nest|carry|piggy|knee|lap|lean|pat/.test(s.duo)?"duo":"duo2")+w];if(s.pose==="bed")return["bed"+w];if(meet)return["meetHh meetH"];if(call)return["call"+w];const a=/偷|翻找|躲|裝睡|路過/.test(c)||/sneak|hide/.test(x)?"sneak":/古琴/.test(c)?"qin":/chop|stir|toss|whisk|knead|taste|shape/.test(x)||pr==="pan"?"cook":(x==="draw"||pr==="sketch")&&!/寫/.test(c)?"draw":/湯/.test(c)||pr==="bowl"&&/drink|hold|eat|^$/.test(x)?"soup":/eat|nibble|rice/.test(x)?"eat":/電視|影集|電影/.test(c)?"tv":x==="drink"||pr==="mug"||pr==="tea"?"drink":x==="read"||pr==="book"?"read":pr==="phone"?"phone":/write|letter|type/.test(x)||pr==="sketch"?"write":/fold|hang|wipe|wash|polish|water|plant|brush/.test(x)?"chore":/hair|bow|mask/.test(x)?"hair":x==="think"?"think":"";if(a==="phone"&&w==="T"&&!z.vis)L.push("phoneTa phoneT");else if(a&&P[a+w])L.push(a+w);return L}function ask(w,S,D,m,o){const n=performance.now();if(n-pt>18e3)pc={H:0,T:0};pt=n;const c=++pc[w],s=S[w],z=S[w==="H"?"T":"H"],G=get();if(G.d!==D.d){G.y=G.d===D.d-1&&G.n>0;G.d=D.d;G.n=0}G.n=(G.n||0)+1;put(G);const K=keys(w,S,D,m,o),calm=!K.length||!/^(sleep|bath|sick|quar|duo2?|bed)/.test(K[0]),home=!s.spot.out,wk=w==="H"&&/^(intv|meet|call|sign|office|factory)/.test(K[0]||"");let Q;if(calm&&home&&G.n===1&&G.y)Q="again"+w;else if(calm&&home&&(G.n===20||G.n===50))Q="d"+G.n+w;else if(calm&&(home||wk)&&(c===3||c===6||c===10||c>12&&c%4===0))Q=(c===3?"3":c===6?"6":"10")+w+(wk?"w":"");else if(K.length&&(!calm||wk||!home||Math.random()<.82))Q=K[0];else{Q="1"+w;const E=[];if(!home)E.push("out"+w);else{if(!z.vis&&!z.spot.pv)E.push("alone"+w);if(m>=1395||m<270)E.push("night"+w);else if(m<510)E.push("morn"+w);if(o.wx==="rain"||o.wx==="snow")E.push(o.wx+w);if(o.xmas)E.push("xmas"+w)}if(E.length&&Math.random()<.45)Q=E[Math.floor(Math.random()*E.length)]}const near=!home||Math.hypot(s.x-z.x,s.y-z.y)<150,both=!o.busy&&(z.vis&&s.vis||s.spot.out&&z.spot.out&&s.spot.k===z.spot.k)&&!z.spot.pv&&!z.walk&&z.sleep===s.sleep;let A=[];for(const q of Q.split(" "))A.push(...P[q]||[]);let B=A.filter(l=>l.two?both&&(!l.near||near):!l.near||near);const F=B.filter(l=>!last.includes(l));if(F.length)B=F;if(!B.length)B=P["1"+w].filter(l=>!l.two);const W2=B.filter(l=>l.two),l=W2.length&&W2.length<B.length&&Math.random()<.5?W2[Math.floor(Math.random()*W2.length)]:B[Math.floor(Math.random()*B.length)];last.push(l);if(last.length>22)last.shift();return l.D.map(e=>({...e,w:e.w||w}))}return{ask:ask,P:P,keys:keys}})();
