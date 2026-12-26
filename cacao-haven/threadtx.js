@@ -1,4 +1,4 @@
-const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","c1","c2","c3","c4","c5","c6","c7","c8","d1","d2","d3","d4","d5"];const THTX=String.raw`
+const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","c1","c2","c3","c4","c5","c6","c7","c8","d1","d2","d3","d4","d5","d6","d7"];const THTX=String.raw`
 @%20809|T|08:55
 下雨天就應該放假
 我有提案，他說全票通過
@@ -310,6 +310,16 @@ International Tea Day. Together we invented something remarkable. It turns out t
 
 > H 4 It came true some time ago.｜很久以前就實現了。
 
+@%20816|T|12:41|s th=d7
+聖誕花圈那張也到了！！！
+照著我們家那個花圈畫的，連小蝴蝶結都有
+他說帽子好像有一點太大
+我說剛剛好，因為很可愛
+
+> H 7 I notice the rabbit wasn't asked to wear one.｜我注意到，那隻兔子不用戴。
+> T 2 她有披小斗篷呀～很公平！
+> H 4 I'd like to see the minutes of that meeting.｜我想看一下當時的會議紀錄。
+
 @%20821|T|12:41|s th=d1
 這張是平常的我們
 他在看書，我在旁邊鬧他
@@ -343,6 +353,16 @@ International Tea Day. Together we invented something remarkable. It turns out t
 起司蛋糕日
 樓上關門太大聲，蛋糕塌了一半
 我們兩個吃完，都覺得這樣比較濃
+
+@%21076|T|21:16|s th=d6
+中秋節快樂～～
+今年請人把我們畫在月亮下面
+我負責看他，他負責看我
+結果月亮在旁邊，都沒有人理它
+
+> H 6 It was behind me the whole time. I only found out from the picture.｜它一直在我後面，我看到畫才知道。
+> T 2 那我們現在去陽台跟它說對不起？
+> H 1 Bring your scarf.｜圍巾帶著。
 
 @&08-30|T|20:30|pic=j_marsh
 烤棉花糖
