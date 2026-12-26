@@ -1,4 +1,4 @@
-const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","c1","c2","c3","c5","c6","c7","d2","d3","d4","d5"];const THTX=String.raw`
+const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","c1","c2","c3","c4","c5","c6","c7","c8","d1","d2","d3","d4","d5"];const THTX=String.raw`
 @%20809|T|08:55
 下雨天就應該放假
 我有提案，他說全票通過
@@ -310,6 +310,15 @@ International Tea Day. Together we invented something remarkable. It turns out t
 
 > H 4 It came true some time ago.｜很久以前就實現了。
 
+@%20821|T|12:41|s th=d1
+這張是平常的我們
+他在看書，我在旁邊鬧他
+戳臉那裡畫得超像的(〃▽〃)
+
+> H 6 I was on page 212. I am still on page 212.｜我那時候看到第 212 頁，現在也還在第 212 頁。
+> T 2 所以是我贏了～
+> H 4 I lost at the first poke.｜從第一下就輸了。
+
 @%20827|T|12:41|s th=d5
 又收到一張！！！
 這張我幫它取名叫「冬天的圍巾」
@@ -616,7 +625,7 @@ Seven tiers. I lied about overtime for a week. I regret nothing. Happy birthday,
 下雪了！在窗台上捏了一個小小的雪人
 它跟我一樣高（蹲著的時候）
 
-@~mur snow|T|s th=b7
+@~mur snow|T|s
 雪地上的腳印
 大的是他的，小的是我的
 有一段只有大的，因為我被抱起來了
