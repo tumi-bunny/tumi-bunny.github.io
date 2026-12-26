@@ -1,4 +1,4 @@
-const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","c1","c2","c3","c5","c6","c7","d2","d3"];const THTX=String.raw`
+const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","c1","c2","c3","c5","c6","c7","d2","d3","d4","d5"];const THTX=String.raw`
 @%20809|T|08:55
 下雨天就應該放假
 我有提案，他說全票通過
@@ -309,6 +309,26 @@ International Tea Day. Together we invented something remarkable. It turns out t
 {Happy birthday, my Daddy.} 🎂
 
 > H 4 It came true some time ago.｜很久以前就實現了。
+
+@%20827|T|12:41|s th=d5
+又收到一張！！！
+這張我幫它取名叫「冬天的圍巾」
+天氣冷的時候，他就是這樣把我整隻圈起來的
+只留一顆頭在外面
+
+> H 7 She's warmer than the radiator. It's purely practical.｜她比暖氣還暖，純粹是實用考量。
+> T 2 那你的手放在我下巴上，是什麼考量？
+> H 5 …Also practical.｜……也是實用考量。
+
+@%21020|T|20:16|s th=d4
+壽星收到一張畫！！！
+我請人把我們畫成雪貂和小粉兔
+皇冠是我特別拜託的，因為今天他最大
+他看了好久，說這隻雪貂很會享受
+
+> H 5 He has cake, and a rabbit on his cheek. I can't compete.｜他有蛋糕，臉上還有一隻兔子，我比不過。
+> T 2 那你過來嘛，我幫你補一個
+> H 2 On my way.｜馬上到。
 
 @&07-30|T|15:30|pic=j_cheese
 起司蛋糕日
