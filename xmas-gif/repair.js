@@ -1,6 +1,6 @@
 /* 第 5 步的檢查和修圖：指出哪幾格不一樣，可以借別格來補、用畫筆塗，樹和禮物自動鎖住 */
-import {align,inspect,lock,borrow,local,figure,POS} from './check.js?v=11';
-import {build,useSheet} from './engine.js?v=11';
+import {align,inspect,lock,borrow,local,figure,POS} from './check.js?v=12';
+import {build,useSheet} from './engine.js?v=12';
 const S=480,C=4,Q=S/C,$=i=>document.getElementById(i),mk=()=>{const c=document.createElement('canvas');c.width=c.height=S;return c},dup=c=>{const o=mk();o.getContext('2d',{willReadFrequently:true}).drawImage(c,0,0);return o};
 let org=[],cur=[],view=[],keep=[],skip=[],hist=[],fig,found=[],ok=new Set(),P=0,R=0,T='borrow',from=0,size=5,color='#e8c4a8',pick=false,api={};
 const nm=i=>`第 ${i+1} 格`,list=a=>a.map(i=>i+1).join('、'),sub=i=>skip[i]?[i-1,i+1,i-2,i+2,i-3,i+3].find(j=>j>=0&&j<4&&!skip[j])??i:i;

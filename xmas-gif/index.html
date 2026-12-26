@@ -3,7 +3,7 @@
 <title>聖誕拍立得 GIF 產生器</title>
 <meta name="description" content="用自己的角色做一張會動的像素聖誕拍立得。放證件照、把指令貼給 GPT、再回來挑字體和裝飾，下載 GIF 送朋友。">
 <meta property="og:title" content="聖誕拍立得 GIF 產生器"><meta property="og:description" content="放兩張角色照片，做一張會動的像素聖誕拍立得送朋友。"><meta property="og:type" content="website"><meta property="og:url" content="https://tumi-bunny.github.io/xmas-gif/"><meta property="og:image" content="https://tumi-bunny.github.io/xmas-gif/demo.gif">
-<link rel="icon" href="st/tree.webp"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=11"></head><body>
+<link rel="icon" href="st/tree.webp"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=12"></head><body>
 <header class="top"><div class="w hero"><div><h1>聖誕拍立得<br>GIF 產生器</h1><p class="lead">放一張或兩張角色照片，做一張會動的像素聖誕賀圖，寫上名字送給朋友。</p><a class="btn cream" href="#s1">開始做</a></div><img src="demo.gif" width="480" height="480" alt="完成的樣子：Hugh 和 Tumi 站在聖誕樹前的像素拍立得，會眨眼、下雪、燈會閃"></div></header>
 <main>
 <section class="w flow" aria-labelledby="fh"><h2 id="fh">使用流程</h2><ol>
@@ -27,7 +27,8 @@
 <section class="band"><div class="w" id="s2"><h2><span>3</span>下載例圖和指令</h2><div class="two a"><div><canvas id="ref" width="1536" height="1024" role="img" aria-label="要給 GPT 的例圖"></canvas><p class="note" id="refNote"></p></div><div><div class="row"><button type="button" class="btn go" id="dlRef">下載例圖</button><button type="button" class="btn go" id="cpP">複製指令</button></div><p>左邊是畫風範本，右邊是你放的照片。資料改過的話，記得重新下載和複製。</p><details><summary>看完整指令</summary><pre id="pt" tabindex="0"></pre></details></div></div></div></section>
 
 <section class="w" id="s3"><h2><span>4</span>請 GPT 生圖</h2><div class="two"><div class="card"><h3>步驟</h3><ol class="num"><li>打開 <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>，開一個新對話。<b>每生一張都開新的</b>，在同一個對話連續生，會受前一張影響，臉容易跑掉。</li><li>按輸入框旁邊的「＋」，放入剛剛下載的例圖。</li><li>在輸入框貼上指令，送出。</li><li>等它畫好，會是一張 2×2 的四格圖，背景是素色灰藍。</li><li>點開圖片，按下載存<b>原圖</b>。不要用截圖，截圖會糊掉、對不齊。</li></ol></div>
-<div class="card"><h3>存圖前先看一下</h3><ul class="chk"><li>四格的人物、樹和大小都一樣</li><li>動物有沒有多一隻腳，特別是舉手那格</li><li>配件有沒有戴對人、有沒有多出眼鏡</li><li>背景是乾淨的素色，沒有字和格線</li></ul><p>有問題的話，打開下面的修改句，複製貼到同一個對話，請它修。</p></div></div>
+<div class="card"><h3>存圖前先看一下</h3><ul class="chk"><li>四格的人物、樹和大小都一樣</li><li>配件有沒有戴對人、有沒有多出眼鏡</li><li>背景是乾淨的素色，沒有字和格線</li></ul><p>有問題的話，打開下面的修改句，複製貼到同一個對話，請它修。</p></div></div>
+<div class="card legs"><h3>中間有動物？先數腳腳</h3><p>AI 很容易幫動物多畫一隻腳，<b>舉手的那格（左下）最常出錯</b>：手舉起來了，地上的腳卻沒有少，就變成五隻腳。</p><ul class="chk"><li>四格都數一次，舉起來的加上地上的，最多四隻</li><li>腳被身體擋住、看起來比較少，沒有關係</li><li>耳朵兩隻、尾巴一條</li></ul><p>多了的話，用下面的修改句請它修，或到第 5 步自己塗掉。</p></div>
 <details class="card"><summary>畫歪了？打開看可以直接貼的修改句</summary><div id="fix"></div></details></section>
 
 <section class="band"><div class="w" id="s4"><h2><span>5</span>放回四格圖</h2><label class="drop" id="drop"><input type="file" id="sheet" accept="image/*"><b>選擇四格圖，或拖到這裡</b><small>GPT 給的那張 2×2 原圖</small></label><p id="sheetMsg" role="status"></p><div id="ck" hidden><h3>檢查一下再往下</h3><p id="ckMsg" role="status"></p><div id="ckList"></div>
@@ -53,4 +54,4 @@
 </main>
 <footer><div class="w"><p>製作：<a href="https://www.threads.com/@daddys_little_bunny1029" target="_blank" rel="noopener">Threads @daddys_little_bunny1029</a></p><p>範本角色 Hugh 和 Tumi 是我的角色，請不要拿去做別的用途。</p><details><summary>字型授權</summary><p>辰宇落雁體、芫荽、粉圓、霞鶩漫黑、La Belle Aurore、Caveat、Sacramento、Patrick Hand、Covered By Your Grace、Reenie Beanie、Pixelify Sans：SIL Open Font License 1.1。Homemade Apple：Apache License 2.0。Cubic 11：可自由使用的開源字型。</p></details></div></footer>
 <div id="toast" role="status"></div><noscript>這個網站需要開啟 JavaScript 才能用。</noscript>
-<script type="module" src="app.js?v=11"></script></body></html>
+<script type="module" src="app.js?v=12"></script></body></html>
