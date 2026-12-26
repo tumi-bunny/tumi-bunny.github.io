@@ -1,4 +1,4 @@
-const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","c1","c2","c3","c4","c5","c6","c7","c8","d1","d2","d3","d4","d5","d6","d7"];const THTX=String.raw`
+const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","c1","c2","c3","c4","c5","c6","c7","c8","d1","d2","d3","d4","d5","d6","d7","d8","e1"];const THTX=String.raw`
 @%20809|T|08:55
 下雨天就應該放假
 我有提案，他說全票通過
@@ -338,6 +338,26 @@ International Tea Day. Together we invented something remarkable. It turns out t
 > H 7 She's warmer than the radiator. It's purely practical.｜她比暖氣還暖，純粹是實用考量。
 > T 2 那你的手放在我下巴上，是什麼考量？
 > H 5 …Also practical.｜……也是實用考量。
+
+@%20839|T|12:41|s th=d8
+下午茶那張也到了！！！
+他倒茶好認真喔，像一位小管家
+我坐在他的書上面
+餅乾只有咬一口，真的只有一口
+
+> H 6 She is sitting on my Hamlet.｜她坐在我的《哈姆雷特》上面。
+> T 2 我在幫他保暖呀～
+> H 5 There were two biscuits when I began to pour.｜我開始倒茶的時候，餅乾有兩塊。
+
+@%21120|T|12:41|s th=e1
+今天換我最大！！！
+所以我趴在蛋糕最上面，非常合理
+旁邊那隻負責扶著，他說怕倒 (〃▽〃)
+草莓都是我的
+
+> H 5 Happy birthday, little strawberry. I've got hold of it.｜生日快樂，小草莓。我扶好了。
+> T 2 不可以放手喔
+> H 3 I hadn't planned to.｜沒有這個打算。
 
 @%21020|T|20:16|s th=d4
 壽星收到一張畫！！！
