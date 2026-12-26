@@ -1,0 +1,39 @@
+/* 第 4 步的檢查和修圖：指出哪幾格不一樣，可以借別格來補、用畫筆塗，樹和禮物自動鎖住 */
+import {inspect,lock,borrow,local,figure,POS} from './check.js?v=7';
+import {build,useSheet} from './engine.js?v=7';
+const S=480,C=4,Q=S/C,$=i=>document.getElementById(i),mk=()=>{const c=document.createElement('canvas');c.width=c.height=S;return c},dup=c=>{const o=mk();o.getContext('2d',{willReadFrequently:true}).drawImage(c,0,0);return o};
+let org=[],cur=[],view=[],keep=[],skip=[],hist=[],fig,found=[],ok=new Set(),P=0,R=0,T='borrow',from=0,size=5,color='#e8c4a8',pick=false,api={};
+const nm=i=>`第 ${i+1} 格`,list=a=>a.map(i=>i+1).join('、'),sub=i=>skip[i]?[i-1,i+1,i-2,i+2,i-3,i+3].find(j=>j>=0&&j<4&&!skip[j])??i:i;
+const calc=()=>{view=$('lk').checked?lock(cur,keep):cur.map(dup);const z=build([0,1,2,3].map(i=>view[sub(i)]));if(z.info)useSheet(z);paint()};
+const snap=()=>{hist.push({cur:cur.map(dup),keep:keep.map(k=>new Set(k)),skip:[...skip]});if(hist.length>12)hist.shift()};
+const mark=(n,cs)=>{for(const k of cs)for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const x=k%Q+i,y=(k/Q|0)+j;if(x>=0&&y>=0&&x<Q&&y<Q)keep[n].add(y*Q+x)}};
+/* 放大看的範圍：全圖、左、中、右 */
+const zone=r=>{const W=fig.r-fig.l,H=fig.b-fig.t,z=Math.max(W*.46,H*.46),y=Math.min(S-z,Math.max(0,fig.b+8-z*(r===2?.86:1.18)));if(!r)return[0,0,S];if(r===2){const q=Math.min(z,W*.5);return[fig.l+W/2-q/2,Math.min(S-q,fig.b+8-q),q]}return[r===1?Math.max(0,fig.l-6):Math.min(S-z,fig.r+6-z),Math.max(0,Math.min(y,S-z)),z]};
+const shot=(c,[x,y,z],sk)=>{const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.fillStyle='#8fb4d0';g.fillRect(0,0,c.width,c.height);return i=>{g.drawImage(view[i],x,y,z,z,0,0,c.width,c.height)}};
+const four=(box,crop,rect,odd=[])=>{box.replaceChildren();for(let i=0;i<4;i++){const b=document.createElement('button');b.type='button';b.className='pz'+(odd.includes(i)?' odd':'');b.setAttribute('aria-label',`修${nm(i)}`);const c=document.createElement('canvas');c.width=c.height=240;shot(c,crop)(i);if(rect&&odd.includes(i)){const g=c.getContext('2d'),k=240/crop[2];g.strokeStyle='#a02c38';g.lineWidth=4;g.strokeRect((rect[0]-crop[0])*k-4,(rect[1]-crop[1])*k-4,(rect[2]-rect[0])*k+8,(rect[3]-rect[1])*k+8)}const t=document.createElement('span');t.textContent=nm(i)+(skip[i]?'（跳過）':'');b.append(c,t);b.onclick=()=>edit(i);box.append(b)}};
+const where=o=>{const x=(o.box[0]+o.box[2])/2,y=(o.box[1]+o.box[3])/2,W=fig.r-fig.l,H=fig.b-fig.t;return (x<fig.l+W/3?'左側':x>fig.r-W/3?'右側':'中間')+(y<fig.t+H*.62?'偏上':y>fig.t+H*.84?'靠近地面':'')};
+const crop=o=>{const [l,t,r,b]=o.box,z=Math.min(S,Math.max(130,Math.max(r-l,b-t)*1.5));return[Math.max(0,Math.min(S-z,(l+r)/2-z/2)),Math.max(0,Math.min(S-z,(t+b)/2-z/2)),z]};
+const report=()=>{found=inspect(view).list.filter(o=>!ok.has(o.box.map(v=>v/24|0)+''));const L=$('ckList');L.replaceChildren();
+$('ckMsg').textContent=found.length?`有 ${found.length} 個地方，四格長得不一樣。如果是本來就要的動作（揮手、摸頭），按「這是對的」就好。`:'四格之間沒有看到奇怪的地方。手指和五官還是請自己看一眼。';
+found.forEach((o,n)=>{const d=document.createElement('div');d.className='card fd';const has=o.has,no=[0,1,2,3].filter(i=>!has.includes(i)),h=document.createElement('h4');h.textContent=o.hand&&has.length&&no.length?`${where(o)}：第 ${list(has)} 格有手，第 ${list(no)} 格沒有`:`${where(o)}：第 ${list(o.odd)} 格跟其他格不一樣`;
+const p=document.createElement('p');p.textContent=o.hand&&has.length&&no.length?'做成動畫，手會忽然出現又不見。如果不是在揮手，也可能是多畫了一隻手。':'做成動畫，這一塊會跳一下。';const z=document.createElement('div');z.className='four';four(z,crop(o),o.box,o.odd);
+const row=document.createElement('div');row.className='row';const B=(t,c,f)=>{const b=document.createElement('button');b.type='button';b.className='btn sm '+c;b.textContent=t;b.onclick=f;row.append(b)};
+const reps=o.hand&&has.length&&no.length?[no[0],has[0]]:[o.main[0],...o.grp.slice(1).map(g=>g[0])].slice(0,3);for(const r of reps)B(`四格都照第 ${r+1} 格`,'go',()=>{snap();const src=dup(view[r]);for(let i=0;i<4;i++)if(i!==r){borrow(cur[i],src,o.cells,o.box);mark(i,o.cells)}calc();report();api.toast('補好了，不滿意可以按「復原」')});
+B('這是對的','line',()=>{ok.add(o.box.map(v=>v/24|0)+'');report()});B('自己修','line',()=>edit(o.odd[0]));B('複製請 AI 改的句子','line',()=>api.copy(`${o.odd.map(i=>POS[i]).join('、')}那格，畫面${where(o)}的地方跟其他格不一樣。請照${POS[o.main[0]]}那格的樣子重畫那一塊${o.hand?'，並且數一次每個人是不是只有兩隻手':''}，其他地方和其他格都不變。`,'已複製，貼到同一個對話'));
+d.append(h,p,z,row);L.append(d)});
+const m=api.mid?.()||[],be=m.some(v=>v==='animal'||v==='pet');$('ckMid').hidden=!m.length;if(m.length){$('ckMidT').textContent=be?'中間的動物，請數一下手腳':'中間的，請看一下';$('ckMidP').textContent=be?'每隻都是兩隻耳朵、四隻腳、一條尾巴。舉起一隻腳的那格最容易出錯：腳舉起來了，地上原本那隻卻還在，就變成五隻腳。看到多的，點那一格，把地上那隻塗掉。':'樣子、大小和位置四格都要一樣。哪一格怪怪的，點那一格來修。';four($('ckMid4'),zone(2))}};
+/* 修圖板 */
+const seg=(id,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
+const paint=()=>{if(!view.length)return;shot($('ed'),zone(R))(P);seg('edP',P);seg('edR',R);seg('edT',T);seg('edF',from);seg('edS',size);$('edF').querySelectorAll('button').forEach(b=>b.disabled=+b.dataset.v===P);$('boxF').hidden=T!=='borrow';$('boxC').hidden=T!=='pen';$('edC').value=color;$('edPick').setAttribute('aria-pressed',pick);$('edSkip').checked=!!skip[P];$('edUndo').disabled=!hist.length;
+$('edTip').textContent=T==='borrow'?`在圖上塗過的地方，會換成第 ${from+1} 格的樣子。`:pick?'點圖上的顏色，例如肚子的毛色。':'在圖上塗，把多出來的地方蓋掉。先按「吸顏色」，再點旁邊的顏色。'};
+const edit=i=>{P=i;if(from===P)from=P?0:1;$('edBox').open=true;paint();$('edBox').scrollIntoView({block:'start'})};
+let on=false,src=null,off=[0,0],cells=new Set();const at=e=>{const r=$('ed').getBoundingClientRect(),[x,y,z]=zone(R);return[(e.clientX-r.left)/r.width*z+x,(e.clientY-r.top)/r.height*z+y]};
+const dab=e=>{const [x,y]=at(e),X=x/C-size/2,Y=y/C-size/2,g=[cur[P],view[P]].map(c=>c.getContext('2d'));for(let j=0;j<size;j++)for(let i=0;i<size;i++){if(size>3&&Math.hypot(i-(size-1)/2,j-(size-1)/2)>size/2+.1)continue;const a=Math.round(X)+i,b=Math.round(Y)+j;if(a<0||b<0||a>=Q||b>=Q)continue;for(const k of g){if(T==='pen'){k.fillStyle=color;k.fillRect(a*C,b*C,C,C)}else k.drawImage(src,a*C+off[0],b*C+off[1],C,C,a*C,b*C,C,C)}cells.add(b*Q+a)}shot($('ed'),zone(R))(P)};
+export const init=a=>{api=a;for(const [id,f] of [['edP',v=>{P=v;if(from===P)from=P?0:1}],['edR',v=>R=v],['edT',v=>{T=v;pick=false}],['edF',v=>from=v],['edS',v=>size=v]])$(id).onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;f(isNaN(b.dataset.v)?b.dataset.v:+b.dataset.v);paint()};
+const c=$('ed');c.onpointerdown=e=>{if(!view.length)return;e.preventDefault();const [x,y]=at(e);if(pick&&T==='pen'){const d=view[P].getContext('2d').getImageData(x|0,y|0,1,1).data;color='#'+[...d].slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join('');pick=false;paint();return}
+snap();on=true;cells=new Set();c.setPointerCapture(e.pointerId);if(T==='borrow'){src=dup(view[from]);const m=30;off=local(view[P],src,[x-m,y-m,x+m,y+m].map((v,i)=>Math.max(14,Math.min(S-14,v|0))))}dab(e)};
+c.onpointermove=e=>{if(on)for(const v of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e])dab(v)};for(const n of ['pointerup','pointercancel'])c.addEventListener(n,()=>{if(!on)return;on=false;for(const k of cells)keep[P].add(k);calc();report()});
+$('edC').oninput=()=>{color=$('edC').value;pick=false;paint()};$('edPick').onclick=()=>{pick=!pick;paint()};
+$('edUndo').onclick=()=>{const h=hist.pop();if(!h)return;({cur,keep,skip}=h);calc();report()};$('edReset').onclick=()=>{snap();cur[P]=dup(org[P]);keep[P]=new Set();calc();report()};
+$('edSkip').onchange=()=>{if($('edSkip').checked&&skip.filter(Boolean).length>1){$('edSkip').checked=false;return api.toast('最多跳過兩格，不然就不會動了。')}snap();skip[P]=$('edSkip').checked;calc();report()};$('lk').onchange=()=>{calc();report()}};
+export const load=raw=>{org=raw.map(dup);cur=raw.map(dup);keep=[0,1,2,3].map(()=>new Set());skip=[];hist=[];ok=new Set();fig=figure(raw);P=2;from=0;R=0;T='borrow';$('ck').hidden=false;calc();report();return found.length};

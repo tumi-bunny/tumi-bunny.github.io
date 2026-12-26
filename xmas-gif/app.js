@@ -1,5 +1,6 @@
-import {opt,FONTS,STICK,S,N,MS,draw,loadFonts,loadStickers,shuffle,useSheet,loadImg,parse,makeGif,inkOf} from './engine.js';
-import {ACC,KIND,FIX,DUO,SCARF,build} from './prompt.js?v=6';
+import {opt,FONTS,STICK,S,N,MS,draw,loadFonts,loadStickers,shuffle,useSheet,loadImg,parse,makeGif,inkOf} from './engine.js?v=7';
+import * as fixer from './repair.js?v=7';
+import {ACC,KIND,FIX,DUO,SCARF,build} from './prompt.js?v=7';
 import {pickColors,hexLab,dist,lively} from './color.js';
 const $=i=>document.getElementById(i),el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
 let tt;const toast=(m,t=2800)=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),t)};
@@ -45,7 +46,7 @@ $('cpP').onclick=()=>{if(okRef())copy(build(data()),'指令已複製，和例圖
 $('fix').innerHTML=FIX.map((f,i)=>`<div class="fx"><div><b>${f[0]}</b>${f[1]}</div><button type="button" class="btn line sm" data-i="${i}">複製</button></div>`).join('');$('fix').onclick=e=>{const b=e.target.closest('[data-i]');if(b)copy(FIX[b.dataset.i][1],'已複製，貼到同一個對話')};
 /* ===== 第 4 步：四格圖 ===== */
 let mine=false;const say=(t,bad)=>{$('sheetMsg').textContent=t;$('sheetMsg').className=bad?'bad':''};
-const sheet=async f=>{if(!f)return;say('處理中…');const u=URL.createObjectURL(f);try{const im=await loadImg(u),w=im.naturalWidth,h=im.naturalHeight;if(Math.min(w,h)<600)return say('這張圖太小了，可能是縮圖或截圖。請到 GPT 下載原圖。',1);if(Math.max(w,h)/Math.min(w,h)>1.12)return say('這張不是正方形的四格圖。請確認是 GPT 畫的 2×2 四格原圖，不是例圖。',1);await new Promise(r=>setTimeout(r,40));const z=await parse(im);if(!z.info)return say('背景不是素色，沒辦法去背。請到第 3 步複製「背景不是素色」那句，請 GPT 修好再放一次。',1);useSheet(z);mine=true;sync();$('save').disabled=false;$('cap').textContent='這就是 GIF 的樣子，改了會馬上更新。';$('out').hidden=true;say('放好了！往下挑字體和裝飾。');$('s5').scrollIntoView()}catch(e){console.error(e);say('這張圖讀不到，請放 GPT 給的 PNG 或 JPG 原圖。',1)}finally{URL.revokeObjectURL(u)}};
+const sheet=async f=>{if(!f)return;say('處理中…');const u=URL.createObjectURL(f);try{const im=await loadImg(u),w=im.naturalWidth,h=im.naturalHeight;if(Math.min(w,h)<600)return say('這張圖太小了，可能是縮圖或截圖。請到 GPT 下載原圖。',1);if(Math.max(w,h)/Math.min(w,h)>1.12)return say('這張不是正方形的四格圖。請確認是 GPT 畫的 2×2 四格原圖，不是例圖。',1);await new Promise(r=>setTimeout(r,40));const z=await parse(im);if(!z.info)return say('背景不是素色，沒辦法去背。請到第 3 步複製「背景不是素色」那句，請 GPT 修好再放一次。',1);mine=true;const bad=fixer.load(z.raw);sync();$('save').disabled=false;$('cap').textContent='這就是 GIF 的樣子，改了會馬上更新。';$('out').hidden=true;say(bad?'放好了！先看一下下面標出來的地方。':'放好了！');$('ck').scrollIntoView()}catch(e){console.error(e);say('這張圖讀不到，請放 GPT 給的 PNG 或 JPG 原圖。',1)}finally{URL.revokeObjectURL(u)}};
 $('sheet').onchange=e=>{const f=e.target.files[0];e.target.value='';sheet(f)};for(const n of ['dragover','dragleave','drop'])$('drop').addEventListener(n,e=>{e.preventDefault();$('drop').classList.toggle('over',n==='dragover');if(n==='drop')sheet(e.dataTransfer.files[0])});
 /* ===== 第 5 步 ===== */
 const auto=()=>[D.a.name.trim(),D.solo?'':D.b.name.trim()].filter(Boolean).join(' & ')||(mine?'':'Hugh & Tumi');
@@ -86,6 +87,7 @@ $('cnt').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;D.solo=b.
 for(const [i,k] of [['tN','night'],['tS','snow'],['tL','lamp']]){$(i).checked=opt[k];$(i).onchange=()=>{opt[k]=$(i).checked;save()}}
 let last=null;$('save').onclick=async()=>{const b=$('save');b.disabled=true;$('st').textContent='正在做 GIF…';try{const g=await makeGif(t=>$('st').textContent=`正在做 GIF… ${Math.round(t*100)}%`);last=new File([g],`聖誕賀圖_${safe(opt.name)}.gif`,{type:'image/gif'});if($('outI').src)URL.revokeObjectURL($('outI').src);$('outI').src=URL.createObjectURL(g);$('out').hidden=false;$('share').hidden=!navigator.canShare?.({files:[last]});dl(g,last.name);$('st').textContent=`做好了，${(g.size/1048576).toFixed(1)} MB。`;window.lastGif=g}catch(e){console.error(e);$('st').textContent='沒有做成功，請再按一次。'}b.disabled=false};
 $('share').onclick=()=>navigator.share({files:[last]}).catch(()=>{});
+fixer.init({toast,copy,mid:()=>D.mid.map(m=>m.kind)});
 /* ===== 開始 ===== */
 $('oBig').value=opt.big;$('oDate').value=opt.date;$('oName').value=opt.name;count();mids();picUI();sync();ui();
 loadImg('ref.jpg').then(i=>{left=i;refs()}).catch(()=>{});loadStickers();
