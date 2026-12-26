@@ -127,6 +127,14 @@ s 0 H 23:15 do New Year gods need an address｜新年的神明 需要地址嗎
 @zo3
 s -5 H 23:05 Japanese temple etiquette, clapping｜日本寺院 參拜 要拍手嗎
 s 0 H 18:40 temple or shrine, which one claps｜寺院 神社 哪一個要拍手
+@zw1
+s 0 T 22:35 手機 隱藏相簿 會不會有第二個
+s 0 H 23:25 hide an album properly, second attempt｜相簿 怎麼藏才不會被發現 第二次
+@zw2
+s 0 T 17:10 蒙眼睛 蝴蝶結 怎麼打才不會掉
+@zw4
+s 0 H 22:40 photo album, more pages, same leather｜相本 加頁 同一種皮
+s 1 T 11:30 相片貼角 兔子形狀
 @zc1
 s 0 T 21:40 蘿蔔糕 自己做 會不會很難
 s 0 H 22:20 what to put on a returned plate｜還盤子的時候 要放什麼

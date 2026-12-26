@@ -1,4 +1,4 @@
-const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","c1","c2","c3","c4","c5","c6","c7","c8","d1","d2","d3","d4","d5","d6","d7","d8","e1","e2","e3","e4","e5","e6"];const THTX=String.raw`
+const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","c1","c2","c3","c4","c5","c6","c7","c8","d1","d2","d3","d4","d5","d6","d7","d8","e1","e2","e3","e4","e5","e6","e7"];const THTX=String.raw`
 @%20809|T|08:55
 下雨天就應該放假
 我有提案，他說全票通過
@@ -248,6 +248,29 @@ I applauded. One doesn't, apparently.｜我拍手了。聽說這裡不用。
 所以我把他帶回家了(〃▽〃)
 
 > H 5 I believe I'd have come anyway.｜不用抽，我也會跟妳回家。
+
+@#zw1|T|20
+我在老公手機裡找到一個資料夾
+名字叫「工作資料」，有密碼
+密碼是我的生日
+
+……裡面沒有工作
+
+> H 6 It was work. The hours were dreadful.｜那是工作，工時非常長。
+> T 1 可是你看起來做得很開心
+
+@#zw3|T|25|th=e7
+工作資料 第十八號
+巧克力公司的老闆，蒙著眼睛吃巧克力
+猜對三顆，扣一分
+因為他說還有吃到我的手指(〃▽〃)
+
+> H 8 I stand by my tasting notes.｜我維持原本的品評。
+
+@#zw4|H|45|pic=sz_book
+The archive is now open to its subject. She has already corrected three captions.｜檔案已經對本人公開。她改了三則說明。
+> T 4 因為你都寫錯了嘛
+> H 2 I'd put "perfect". She's added "and cute".｜我寫「完美」，她在後面加了「還有可愛」。
 
 @#zc2|T|20|pic=z_chun
 朋友教我們貼春聯
