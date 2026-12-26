@@ -3,11 +3,12 @@
 <title>聖誕拍立得 GIF 產生器</title>
 <meta name="description" content="用自己的角色做一張會動的像素聖誕拍立得。放證件照、把指令貼給 GPT、再回來挑字體和裝飾，下載 GIF 送朋友。">
 <meta property="og:title" content="聖誕拍立得 GIF 產生器"><meta property="og:description" content="放兩張角色照片，做一張會動的像素聖誕拍立得送朋友。"><meta property="og:type" content="website"><meta property="og:url" content="https://tumi-bunny.github.io/xmas-gif/"><meta property="og:image" content="https://tumi-bunny.github.io/xmas-gif/demo.gif">
-<link rel="icon" href="st/tree.webp"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=9"></head><body>
+<link rel="icon" href="st/tree.webp"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=10"></head><body>
 <header class="top"><div class="w hero"><div><h1>聖誕拍立得<br>GIF 產生器</h1><p class="lead">放一張或兩張角色照片，做一張會動的像素聖誕賀圖，寫上名字送給朋友。</p><a class="btn cream" href="#s1">開始做</a></div><img src="demo.gif" width="480" height="480" alt="完成的樣子：Hugh 和 Tumi 站在聖誕樹前的像素拍立得，會眨眼、下雪、燈會閃"></div></header>
 <main>
 <section class="w flow" aria-labelledby="fh"><h2 id="fh">使用流程</h2><ol>
-<li><b>填資料</b><i>在這個網站</i><p>放一個人或兩個人的證件照，寫名字，選聖誕配件，還有旁邊要放誰。</p></li>
+<li><b>填資料</b><i>在這個網站</i><p>放一個人或兩個人的證件照，寫名字，選聖誕配件。</p></li>
+<li><b>選畫面</b><i>在這個網站</i><p>中間放動物或東西，或是選兩個人的互動，例如抱抱、背背。</p></li>
 <li><b>下載例圖和指令</b><i>在這個網站</i><p>網站會自動拼好一張例圖、寫好一段指令。下載例圖，複製指令。</p></li>
 <li><b>請 GPT 生圖</b><i>到 ChatGPT</i><p>開新對話，把例圖和指令一起送出，等它畫出四格圖，存下來。</p></li>
 <li><b>放回四格圖</b><i>回到這個網站</i><p>把 GPT 畫的圖放進來，網站會自己去背、對齊，指出哪裡怪怪的，還能直接修。</p></li>
@@ -16,22 +17,26 @@
 
 <section class="w" id="s1"><h2><span>1</span>填資料</h2><p class="sub">請用自己的角色，或對方同意你使用的照片。正面、看得清楚臉和髮型的最好。</p>
 <div class="seg who" id="cnt" role="group" aria-label="要畫幾個人"><button type="button" data-n="2">兩個人</button><button type="button" data-n="1">一個人</button></div><div class="two" id="ppl"></div>
-<div class="card"><h3 id="midH">兩個人中間要放什麼？</h3><p>可以放動物塑、寵物、小孩，最多三個。都沒有的話，也可以寫自己喜歡的東西，例如蛋糕、吉他、一疊書。</p><div id="mid"></div><button type="button" class="btn line" id="addMid">加一個</button></div>
-<div class="card" id="duo"><h3>兩個人要做什麼？</h3><p id="duoNo" hidden>中間放了東西，兩個人會站在樹的兩邊。想要抱抱、親親的話，先把中間的東西拿掉。</p><div id="duoOk"><p>中間不放東西的話，可以選兩個人的互動，彩色禮物會改放在兩旁。</p><div class="poses" id="poses" role="group" aria-label="兩個人的互動"></div><div class="f" id="poseMore"><label id="actL"><span></span><select id="act"><option value="a"></option><option value="b"></option></select></label><label class="ck" id="scL"><input type="checkbox" id="sc">再加一條圍巾，兩個人一起圍</label></div></div></div></section>
+</section>
 
-<section class="band"><div class="w" id="s2"><h2><span>2</span>下載例圖和指令</h2><div class="two a"><div><canvas id="ref" width="1536" height="1024" role="img" aria-label="要給 GPT 的例圖"></canvas><p class="note" id="refNote"></p></div><div><div class="row"><button type="button" class="btn go" id="dlRef">下載例圖</button><button type="button" class="btn go" id="cpP">複製指令</button></div><p>左邊是畫風範本，右邊是你放的照片。資料改過的話，記得重新下載和複製。</p><details><summary>看完整指令</summary><pre id="pt" tabindex="0"></pre></details></div></div></div></section>
+<section class="w" id="s1b"><h2><span>2</span><em id="pickT">選畫面</em></h2><p class="sub" id="pickP">兩種選一種，點了才會打開下面的選項。再點一次可以取消。都不選的話，兩個人站在樹的兩邊，中間放一堆彩色禮物。</p>
+<div class="pick2" id="pick" role="group" aria-label="選畫面"><button type="button" data-m="mid" aria-controls="cMid"><img src="st/pick-mid.webp" alt="" width="360" height="390"><span><b id="pickM">中間放動物或東西</b>動物塑、寵物、小孩，或是蛋糕、吉他這些喜歡的東西。<i>兩個人站在樹的兩邊</i></span></button><button type="button" data-m="duo" aria-controls="duo"><img src="st/pick-duo.webp" alt="" width="360" height="390"><span><b>兩個人互動</b>抱抱、親臉頰、摸摸頭、背背、公主抱等等，總共八種。<i>中間不放東西</i></span></button></div>
+<div class="card" id="cMid" hidden><h3 id="midH">中間要放什麼？</h3><p>最多三個。先選種類，再寫名字和樣子，有照片也可以放。</p><div id="mid"></div><button type="button" class="btn line" id="addMid">加一個</button></div>
+<div class="card" id="duo" hidden><h3>兩個人要做什麼？</h3><p>彩色禮物會放在兩旁。</p><div class="poses" id="poses" role="group" aria-label="兩個人的互動"></div><div class="f" id="poseMore"><label id="actL"><span></span><select id="act"><option value="a"></option><option value="b"></option></select></label><label class="ck" id="scL"><input type="checkbox" id="sc">再加一條圍巾，兩個人一起圍</label></div></div></section>
 
-<section class="w" id="s3"><h2><span>3</span>請 GPT 生圖</h2><div class="two"><div class="card"><h3>步驟</h3><ol class="num"><li>打開 <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>，開一個新對話。<b>每生一張都開新的</b>，在同一個對話連續生，會受前一張影響，臉容易跑掉。</li><li>按輸入框旁邊的「＋」，放入剛剛下載的例圖。</li><li>在輸入框貼上指令，送出。</li><li>等它畫好，會是一張 2×2 的四格圖，背景是素色灰藍。</li><li>點開圖片，按下載存<b>原圖</b>。不要用截圖，截圖會糊掉、對不齊。</li></ol></div>
+<section class="band"><div class="w" id="s2"><h2><span>3</span>下載例圖和指令</h2><div class="two a"><div><canvas id="ref" width="1536" height="1024" role="img" aria-label="要給 GPT 的例圖"></canvas><p class="note" id="refNote"></p></div><div><div class="row"><button type="button" class="btn go" id="dlRef">下載例圖</button><button type="button" class="btn go" id="cpP">複製指令</button></div><p>左邊是畫風範本，右邊是你放的照片。資料改過的話，記得重新下載和複製。</p><details><summary>看完整指令</summary><pre id="pt" tabindex="0"></pre></details></div></div></div></section>
+
+<section class="w" id="s3"><h2><span>4</span>請 GPT 生圖</h2><div class="two"><div class="card"><h3>步驟</h3><ol class="num"><li>打開 <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>，開一個新對話。<b>每生一張都開新的</b>，在同一個對話連續生，會受前一張影響，臉容易跑掉。</li><li>按輸入框旁邊的「＋」，放入剛剛下載的例圖。</li><li>在輸入框貼上指令，送出。</li><li>等它畫好，會是一張 2×2 的四格圖，背景是素色灰藍。</li><li>點開圖片，按下載存<b>原圖</b>。不要用截圖，截圖會糊掉、對不齊。</li></ol></div>
 <div class="card"><h3>存圖前先看一下</h3><ul class="chk"><li>四格的人物、樹和大小都一樣</li><li>動物有沒有多一隻腳，特別是舉手那格</li><li>配件有沒有戴對人、有沒有多出眼鏡</li><li>背景是乾淨的素色，沒有字和格線</li></ul><p>有問題的話，打開下面的修改句，複製貼到同一個對話，請它修。</p></div></div>
 <details class="card"><summary>畫歪了？打開看可以直接貼的修改句</summary><div id="fix"></div></details></section>
 
-<section class="band"><div class="w" id="s4"><h2><span>4</span>放回四格圖</h2><label class="drop" id="drop"><input type="file" id="sheet" accept="image/*"><b>選擇四格圖，或拖到這裡</b><small>GPT 給的那張 2×2 原圖</small></label><p id="sheetMsg" role="status"></p><div id="ck" hidden><h3>檢查一下再往下</h3><p id="ckMsg" role="status"></p><div id="ckList"></div>
+<section class="band"><div class="w" id="s4"><h2><span>5</span>放回四格圖</h2><label class="drop" id="drop"><input type="file" id="sheet" accept="image/*"><b>選擇四格圖，或拖到這裡</b><small>GPT 給的那張 2×2 原圖</small></label><p id="sheetMsg" role="status"></p><div id="ck" hidden><h3>檢查一下再往下</h3><p id="ckMsg" role="status"></p><div id="ckList"></div>
 <div class="card" id="ckMid" hidden><h4 id="ckMidT"></h4><p id="ckMidP"></p><div class="four" id="ckMid4"></div></div>
 <label class="ck"><input type="checkbox" id="lk" checked>鎖住聖誕樹和禮物，四格都用第 1 格的，只有人會動</label>
 <details class="card" id="edBox"><summary>自己動手修</summary><div class="edg"><div><canvas id="ed" width="960" height="960" role="img" aria-label="修圖板，可以在上面塗"></canvas><p class="note" id="edTip"></p></div><div><b>修哪一格</b><div class="seg" id="edP" role="group" aria-label="修哪一格"><button type="button" data-v="0">1 左上</button><button type="button" data-v="1">2 右上</button><button type="button" data-v="2">3 左下</button><button type="button" data-v="3">4 右下</button></div><b>放大哪裡</b><div class="seg" id="edR" role="group" aria-label="放大哪裡"><button type="button" data-v="0">全圖</button><button type="button" data-v="1">左邊</button><button type="button" data-v="2">中間</button><button type="button" data-v="3">右邊</button></div><b>用什麼修</b><div class="seg" id="edT" role="group" aria-label="用什麼修"><button type="button" data-v="borrow">借別格來補</button><button type="button" data-v="pen">畫筆塗掉</button></div><div id="boxF"><b>借哪一格</b><div class="seg" id="edF" role="group" aria-label="借哪一格"><button type="button" data-v="0">第 1 格</button><button type="button" data-v="1">第 2 格</button><button type="button" data-v="2">第 3 格</button><button type="button" data-v="3">第 4 格</button></div></div><div id="boxC" class="row"><input type="color" id="edC" aria-label="畫筆顏色"><button type="button" class="btn line sm" id="edPick">吸顏色</button></div><b>筆的大小</b><div class="seg" id="edS" role="group" aria-label="筆的大小"><button type="button" data-v="2">小</button><button type="button" data-v="5">中</button><button type="button" data-v="10">大</button></div><label class="ck"><input type="checkbox" id="edSkip">這一格畫壞了，動畫裡跳過它</label><div class="row"><button type="button" class="btn go sm" id="edUndo">復原</button><button type="button" class="btn line sm" id="edReset">這格還原成原圖</button></div></div></div></details>
 <a class="btn go" href="#s5">看起來沒問題，去挑字和裝飾</a></div></div></section>
 
-<section class="w" id="s5"><h2><span>5</span>挑字和裝飾</h2><div class="make"><div class="stage"><canvas id="cv" width="480" height="480" role="img" aria-label="GIF 預覽"></canvas><p class="note" id="cap">還沒放四格圖，先用 Hugh 和 Tumi 示範。</p></div><div class="ops">
+<section class="w" id="s5"><h2><span>6</span>挑字和裝飾</h2><div class="make"><div class="stage"><canvas id="cv" width="480" height="480" role="img" aria-label="GIF 預覽"></canvas><p class="note" id="cap">還沒放四格圖，先用 Hugh 和 Tumi 示範。</p></div><div class="ops">
 <fieldset><legend>拍立得上的字</legend><label>名字（左上）<input id="oName" maxlength="30"></label><label>祝福的話（中間）<input id="oBig" maxlength="24" list="wish"></label><datalist id="wish"><option>Merry Christmas</option><option>聖誕快樂</option><option>Happy Holidays</option><option>Joy to the World</option><option>平安夜快樂</option></datalist><label>日期（右下）<input id="oDate" maxlength="24"></label></fieldset>
 <fieldset><legend>手寫字體</legend><div class="seg" id="ftFor" role="group" aria-label="字體要套用到"><button type="button" data-f="all">全部</button><button type="button" data-f="fName">名字</button><button type="button" data-f="fBig">祝福</button><button type="button" data-f="fDate">日期</button></div><div class="fonts" id="fonts"></div></fieldset>
 <fieldset><legend>顏色</legend><div id="fromPic" hidden><b>照片裡的顏色</b><div id="picC"></div><button type="button" class="btn go sm" id="usePic">一鍵帶入照片的顏色</button></div><div class="sw" data-c="ca" role="group" aria-label="格紋顏色 1"></div><div class="sw" data-c="cb" role="group" aria-label="格紋顏色 2"></div><div class="sw" data-c="ink" role="group" aria-label="字的顏色"></div><p class="note">紙膠帶會跟著格紋的兩個顏色走。「＋ 存這個色」會把目前的顏色加進色票，三個項目共用；點色票右上角的 × 可以刪除。</p></fieldset>
@@ -42,10 +47,10 @@
 <section class="w qa"><h2>常見問題</h2>
 <details><summary>一定要付費的 ChatGPT 嗎？</summary><p>不用，免費帳號也能生圖，只是每天能畫的張數比較少。用完了就等它恢復再畫。</p></details>
 <details><summary>按下載沒有反應</summary><p>在 Threads、Instagram 或 LINE 裡面打開的網頁，常常不能下載。請點右上角選單，改用 Safari 或 Chrome 打開。</p></details>
-<details><summary>網站說背景不是素色</summary><p>GPT 可能畫了漸層、地板或影子。到第 3 步複製「背景不是素色」那句請它修，再放一次。</p></details>
+<details><summary>網站說背景不是素色</summary><p>GPT 可能畫了漸層、地板或影子。到第 4 步複製「背景不是素色」那句請它修，再放一次。</p></details>
 <details><summary>傳給朋友後 GIF 不會動</summary><p>有些 App 會把圖片壓成靜態圖。改用「傳送檔案」的方式，通常就會動。</p></details>
 <details><summary>重新整理後資料還在嗎？</summary><p>文字和選好的設定會記在這台裝置。照片和四格圖不會記，要再放一次。</p></details></section>
 </main>
 <footer><div class="w"><p>製作：<a href="https://www.threads.com/@daddys_little_bunny1029" target="_blank" rel="noopener">Threads @daddys_little_bunny1029</a></p><p>範本角色 Hugh 和 Tumi 是我的角色，請不要拿去做別的用途。</p><details><summary>字型授權</summary><p>辰宇落雁體、芫荽、粉圓、霞鶩漫黑、La Belle Aurore、Caveat、Sacramento、Patrick Hand、Covered By Your Grace、Reenie Beanie、Pixelify Sans：SIL Open Font License 1.1。Homemade Apple：Apache License 2.0。Cubic 11：可自由使用的開源字型。</p></details></div></footer>
 <div id="toast" role="status"></div><noscript>這個網站需要開啟 JavaScript 才能用。</noscript>
-<script type="module" src="app.js?v=9"></script></body></html>
+<script type="module" src="app.js?v=10"></script></body></html>
