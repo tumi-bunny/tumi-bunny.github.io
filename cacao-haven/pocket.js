@@ -225,6 +225,17 @@ f T -30 想去 ⛩ 京都鴨川旁邊的町家小店｜如果有一天……｜�
 s -6 H 23:20 leasing a shop in Kyoto as a foreigner｜外國人 在京都租店面
 s -3 H 22:10 Kyoto cherry trees in autumn｜京都 秋天的櫻花樹
 s -2 T 21:00 京都 十月 穿什麼
+@mz0
+s 0 T 22:00 浴衣 男生 尺寸 很高
+s 0 H 23:30 what does one do at a Japanese summer festival｜日本的夏日祭典 要做什麼
+@mz1
+f T -6 想去 🎆 小梅家附近的河邊煙火｜小時候坐在橋的左邊看的｜後來：這次坐在河的旁邊看 ♡
+s -3 H 23:10 how to walk in geta without falling over｜穿木屐 怎麼走才不會跌倒
+s -2 T 21:40 撈金魚 紙網 不會破 祕訣
+@#mz3
+s 0 H 15:20 goldfish scooping, technique｜撈金魚 技巧
+@mz8
+s 0 T 22:20 風鈴 掛哪裡 最會響
 @yp1
 f T -16 想去 🎡 遊樂園的摩天輪｜聽說在最高點……｜後來：去了，鬼屋後面那個問號我看到了
 s -2 H 22:40 Ferris wheel legend, kiss at the top｜摩天輪 最高點 接吻 傳說

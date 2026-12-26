@@ -627,6 +627,17 @@ const THCM=String.raw`
 > B 18 我也去牽了，他嚇一跳，以為過馬路
 >> K 4 我現在知道是節日了
 
+@!他說綠色
+> M 5 等一下，妳的眼睛是什麼顏色
+>> T 6 ……
+>> T 1 ！！！！
+> B 14 我問 K 煙火好不好看，他說「有聲音」
+>> K 3 我說的是實話
+
+@!沒有人輸，他說這叫合併
+> A 48 The terms seem very favourable, sir.｜條件看起來非常優渥，先生。
+>> H 7 They were hers, Arthur.｜條件是她開的，亞瑟。
+
 @!不給糖就搗蛋～
 > K 16 請問「有一整間工廠」的意思是可以一直去嗎
 >> A 25 The door closes at nine, sir.｜九點關門，先生。

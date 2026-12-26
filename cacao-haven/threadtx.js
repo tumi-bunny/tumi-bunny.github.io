@@ -1,4 +1,4 @@
-const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","c1","c2","c3","c4","c5","c6","c7","c8","d1","d2","d3","d4","d5","d6","d7","d8","e1"];const THTX=String.raw`
+const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","c1","c2","c3","c4","c5","c6","c7","c8","d1","d2","d3","d4","d5","d6","d7","d8","e1","e2","e3","e4","e5","e6"];const THTX=String.raw`
 @%20809|T|08:55
 下雨天就應該放假
 我有提案，他說全票通過
@@ -265,6 +265,53 @@ Hugh 用水平儀量，貼得超級直
 
 > H 8 Two leaves are still unaccounted for.｜還有兩片沒有找到。
 > T 2 在你口袋裡，我放的～
+
+@#mz3|T|15|pic=mt_apple
+第一攤到第三攤，走了二十分鐘
+手上什麼都沒有拿，因為都在他手上
+
+> H 4 I had one free finger.｜我還剩一根手指是空的。
+> T 1 那根是我在牽的
+
+@#mz4|T|25|th=e2
+網子破了兩張
+他說要示範給我看
+然後一次就撈到了（？？？
+
+> H 7 It came to me.｜是牠自己游過來的。
+> T 2 金魚也這樣喔……
+
+@#mz5|T|40|th=e3
+小梅拍的
+我問他剛剛那朵是什麼顏色
+他說綠色
+
+……可是那朵是金色的
+
+> H 6 Two of them were green.｜有兩朵是綠色的。
+
+@#mz6|T|30|th=e5
+最後一支
+沒有人輸，他說這叫合併
+
+@#mz7|T|600|th=e4
+今天他被我戴了一個面具
+表情完全沒有變
+可是耳朵紅紅的(￣▽￣)
+
+> H 9 It's a warm evening.｜今天晚上比較熱。
+> T 1 都要十二點了耶
+
+@#mz8|H|30|pic=mt_bell
+Two goldfish. No tank. I'm told it rings when the summer goes past.｜兩隻金魚，不用魚缸。聽說夏天走過去的時候，它會響。
+> T 5 叮～
+> H 1 That was you.｜剛剛那聲是妳。
+
+@#yw12|T|20|th=e6
+畫裡的我沒有掉進去
+只有袖子掉進去
+
+> H 5 I was holding the rest.｜其他的部分我抓著。
 
 @#zc4|H|25
 Everyone's birthday, I'm told. We've had noodles. A cake has been mentioned.｜聽說今天是所有人的生日。麵吃過了，有人提到蛋糕。
