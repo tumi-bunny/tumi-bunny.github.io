@@ -1,4 +1,4 @@
-const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","c1","c2","c3","c4","c5","c6","c7","c8","d1","d2","d3","d4","d5","d6","d7","d8","e1","e2","e3","e4","e5","e6","e7","e8","f1","f2"];const THTX=String.raw`
+const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","c1","c2","c3","c4","c5","c6","c7","c8","d1","d2","d3","d4","d5","d6","d7","d8","e1","e2","e3","e4","e5","e6","e7","e8","f1","f2","f3","f4","f5"];const THTX=String.raw`
 @%20809|T|08:55
 下雨天就應該放假
 我有提案，他說全票通過
@@ -230,19 +230,19 @@ Hugh 問神明會不會停車 www
 > H 6 It's a residents' bay. I only asked.｜那是住戶專用車位，我只是問問。
 > T 2 祂不開車啦
 
-@#zo2|T|35|pic=o_osechi
+@#zo2|T|35|th=f3
 新年快樂！！！
-三層的都是我做的，栗子泥好漂亮
-不要看第二層右邊，那個是試吃的洞
+年菜全部都是我做的，栗子泥好漂亮
+他手上那層本來也是滿的喔
 
-> H 7 I counted four holes.｜我數到四個洞。
-> T 1 有兩個是你！
+> H 7 I was asked to hold it. It was already empty.｜我只是被叫去拿著，拿到的時候就空了。
+> T 1 是你一直偷夾蝦子啦！
 
 @#zo3|H|50
 I applauded. One doesn't, apparently.｜我拍手了。聽說這裡不用。
 > T 4 老太太說你很有誠意喔
 
-@#zo4|T|18|pic=o_kuji
+@#zo4|T|18|th=f4
 我抽到末吉
 他抽到大吉
 所以我把他帶回家了(〃▽〃)
