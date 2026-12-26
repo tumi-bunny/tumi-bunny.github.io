@@ -60,13 +60,13 @@ T din2 kimono sit 穿著和服，打開三層的盒子，一格一格介紹 !hap
 > 元旦的早餐裝在三層的黑盒子裡，她準備了三天。 / T：黑豆是身體健康，栗子泥是會賺錢，蝦子是要活到腰都彎彎的。 / H：And the egg roll?｜那蛋捲呢？ / T：是會變聰明。你已經很聰明了，所以可以留給我。 / H：Is that what it means, or is it your favourite?｜是它的意思，還是妳只是愛吃？ / T：……兩、兩個都是嘛！ / 他把蛋捲全部夾到她那一格，自己拿了蝦子。 / H：I'll have the bent back. I mean to be here for it.｜彎著腰的給我。我打算活到那個時候。 / T：……那我也要一隻。
 = 元旦的早餐有三層，每一格都有意思。Hugh 把蛋捲讓給 Tumi，自己選了活到腰彎彎的蝦子。
 #zo3|不用拍手|HT.trip|@zo3 !>900
-H garden coat stand 站得很直，在心裡背順序 !flat
-T garden kimono stand 穿著新和服，毛領蓬蓬的 !happy
+H temple coat stand 站得很直，在心裡背順序 !flat
+T temple kimono stand 穿著新和服，毛領蓬蓬的 !happy
 > 城的西邊有一間很小的日本寺院。他們排在一位老太太後面，要去做今年第一次的參拜。 / T：投硬幣，然後雙手合起來，許願不可以說出來喔。 / 他很認真地拍了兩下手，聲音非常響。老太太回頭看他。 / T：那、那是神社的！寺院不用拍手啦！ / H：I've been practising all week.｜我練了一個禮拜。 / 老太太笑出來，也陪他拍了兩下。 / T：……你許了什麼願？ / H：You said not to tell.｜妳說不可以講的。 / H：I didn't ask for anything. I said thank you.｜我沒有許願，我說了謝謝。 / 她把圍巾拉高，一直拉到眼睛下面。
 = 新年第一次參拜，Hugh 在寺院拍了兩下手，那是神社的規矩。後面的老太太也陪他拍了。
 #zo4|末吉|HT.trip|@zo3 >900 :hug
-H garden coat stand 把籤紙摺得整整齊齊 !soft
-T garden kimono stand 盯著手上的籤，和服的袖子都忘了收 !surp
+H temple coat stand 把籤紙摺得整整齊齊 !soft
+T temple kimono stand 盯著手上的籤，和服的袖子都忘了收 !surp
 > 出來的時候可以抽籤。他抽到大吉，她抽到末吉。 / T：為什麼你第一次就大吉！ / H：What does yours say?｜妳的上面寫什麼？ / T：「等的人會晚一點到。」「東西找得到，在低的地方。」 / H：That's me, and your hair ties.｜一個是我，一個是妳的髮圈。 / T：……好準喔。可是它還是末吉嘛。 / 不太好的籤要綁在樹上，不帶回家。他替她綁好，把自己那張放進她手裡。 / H：Take mine. I've had this year's luck. It's standing here complaining.｜拿我的。我今年的運氣已經來了，正站在這裡抱怨。 / T：……那、那一人保管半年。
 = Hugh 抽到大吉，Tumi 抽到末吉。末吉綁在樹上了，大吉兩個人一人保管半年。
 #zo5|敲門|HT.eve|@zo5 !>1262 :sweet

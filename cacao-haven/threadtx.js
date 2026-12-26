@@ -1,4 +1,4 @@
-const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","c1","c2","c3","c4","c5","c6","c7","c8","d1","d2","d3","d4","d5","d6","d7","d8","e1","e2","e3","e4","e5","e6","e7"];const THTX=String.raw`
+const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","c1","c2","c3","c4","c5","c6","c7","c8","d1","d2","d3","d4","d5","d6","d7","d8","e1","e2","e3","e4","e5","e6","e7","e8","f1","f2"];const THTX=String.raw`
 @%20809|T|08:55
 下雨天就應該放假
 我有提案，他說全票通過
@@ -214,7 +214,7 @@ Annual report delivered. Outlook for next year, one line: more of the same, plea
 > T 7 我可以更任性一點嗎
 > H 1 That was the line.｜就是那一行。
 
-@#x1231|T|14|s duo song=Auld Lang Syne
+@#x1231|T|14|s th=e8 song=Auld Lang Syne
 {Happy New Year} 🎆
 
 大家都在看煙火
