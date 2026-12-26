@@ -1,4 +1,4 @@
-const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","c1","c2","c3","c5","c6","c7","d2"];const THTX=String.raw`
+const THPIC=["a1","a2","a3","a4","a5","a6","a7","a8","b1","b2","b3","b4","b5","b6","b8","c1","c2","c3","c5","c6","c7","d2","d3"];const THTX=String.raw`
 @%20809|T|08:55
 下雨天就應該放假
 我有提案，他說全票通過
@@ -156,6 +156,16 @@ The pudding is under control.｜布丁在掌控之中。
 > H 6 I was enjoying the view.｜我在看風景。
 > T 1 那是鼻子！！
 > H 4 Yes. That view.｜對，就是那片風景。
+
+@%20814|T|12:41|s th=d3
+聖誕節那張也收到了！！！
+後面的花圈是我們家那個喔，他自己做的
+燈串是我繞的，繞到一半手就被牽走了
+所以只有繞一半，不是我偷懶
+
+> H 6 I needed the hand more than the lights did.｜那隻手，我比燈串更需要。
+> T 2 那你要還我呀～
+> H 4 No.｜不還。
 
 @#ls7|T|30
 他昨天夢到自己變成薑餅人，差一點被吃掉
