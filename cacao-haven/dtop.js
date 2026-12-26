@@ -36,7 +36,7 @@ wd^corner|他不知道我知道的事|他每天走到轉角，都會抬頭看我
 |House rules, amended｜家規（修訂版）|1. No shoes on the bed｜不可以穿鞋上床 / 2. Except when she is making a point｜除非她正在講道理 / 3. She is always making a point｜她一直都在講道理
 wd|Ten o'clock meeting｜十點的會議|Point one was sensible｜第一點很合理 / By point four I was drawing rabbits｜到第四點，我開始畫兔子 / Seven rabbits. A good meeting｜一共七隻，這個會開得不錯
 |How she takes things｜她的喜好|Tea: mostly milk｜茶：大部分是牛奶 / Toast: no crusts｜吐司：不要邊 / Apologies: in person｜道歉：要當面
-|Words I've been taught｜她教我的中文|「都可以」: nothing is acceptable｜都可以：沒有一個可以 / 「沒事」: sit down, this will take a while｜沒事：先坐下，會講很久 / 「一下下」: an hour｜一下下：一個小時
+|Words she's taught me｜她教我的單字|「都可以」: nothing is acceptable｜都可以：沒有一個可以 / 「沒事」: sit down, this will take a while｜沒事：先坐下，會講很久 / 「一下下」: an hour｜一下下：一個小時
 ^sweet|Places she hides sweets｜她藏糖果的地方|Coat, left pocket｜大衣的左邊口袋 / Third shelf, behind the atlas｜書櫃第三層，地圖集後面 / I know nothing about this｜我什麼都不知道
 ^five|Estimates｜估算|Time she says she'll need: five minutes｜她說要準備：五分鐘 / Actual: forty｜實際：四十分鐘 / Worth it｜值得
 |Draft, not sent｜沒有寄出的草稿|"All, I shall be leaving early today.｜「各位，我今天會提早離開。 / My wife has made soup."｜我太太煮了湯。」
