@@ -582,7 +582,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* ---------- routing ---------- */
 const VIEWS=['list','add','ledger','chars','stats','settings'];let formReady=false;
 const curView=()=>{const v=location.hash.slice(1);return VIEWS.includes(v)?v:'list'};
-function route(){
+function route(){if(!$('#lb').hidden)closeLb();
   const v=curView();
   $$('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
   $$('nav.tabs a').forEach(a=>{if(a.dataset.tab===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -851,6 +851,7 @@ $('#orderRead').onclick=()=>{
 };
 
 /* ---------- ledger ---------- */
+function dueTag(d,td){const n=Math.round((new Date(d+'T00:00')-new Date(td+'T00:00'))/864e5);return n<0?'（已過期限）':n===0?'（今天）':n<=3?`（還有 ${n} 天）`:''}
 function renderLedger(){
   const cm=today().slice(0,7);
   const months=uniq(R.map(r=>(r.date||'').slice(0,7)).filter(Boolean)).reverse();if(!months.includes(cm))months.unshift(cm);
@@ -870,7 +871,7 @@ function renderLedger(){
   if(m!=='all'&&BUDGET>0){bc.hidden=false;bc.innerHTML=`<div class="budget"><span>${mName(m)}預算 ${fmtTWD(BUDGET)}，已用 ${fmtTWD(spent)}${over?`，<b class="over-t">超出 ${fmtTWD(spent-BUDGET)}</b>`:''}</span><div class="bmeter${over?' over':''}"><i style="width:${Math.min(100,spent/BUDGET*100).toFixed(1)}%"></i></div></div>`}
   else bc.hidden=true;
   const td=today(),sn=soon(),due=R.filter(r=>r.payDue&&owed(r)>0).sort((a,b)=>a.payDue.localeCompare(b.payDue));
-  $('#lgDues').innerHTML=due.length?due.map(r=>`<li><b class="${r.payDue<=sn?'over-t':''}">${esc(r.payDue)}${r.payDue<td?'（已過期限）':r.payDue<=sn?'（3 天內）':''}</b><span>${esc(r.artistName||r.artistAcct||'—')}・${esc((r.chars||[]).join('、')||r.type||'')}</span><span>還要付約 ${fmtTWD(owed(r))}</span><button class="ghost" data-edit="${esc(r.id)}">編輯</button></li>`).join(''):'<li class="lock">目前沒有要付款的期限。</li>';
+  $('#lgDues').innerHTML=due.length?due.map(r=>`<li><b class="${r.payDue<=sn?'over-t':''}">${esc(r.payDue)}${dueTag(r.payDue,td)}</b><span>${esc(r.artistName||r.artistAcct||'—')}・${esc((r.chars||[]).join('、')||r.type||'')}</span><span>還要付約 ${fmtTWD(owed(r))}</span><button class="ghost" data-edit="${esc(r.id)}">編輯</button></li>`).join(''):'<li class="lock">目前沒有要付款的期限。</li>';
   $('#lgTb').innerHTML=list.map(r=>{const o=owed(r);return `<tr><td class="nw">${esc(r.date)}</td>
     <td>${esc(r.artistName||r.artistAcct||'—')}${r.artistName&&r.artistAcct?`<small>${esc(r.artistAcct)}</small>`:''}</td><td>${esc(r.platform||'—')}</td>
     <td>${(r.chars||[]).map(c=>`<span class="tag">${esc(c)}</span>`).join('')}${r.type?`<small>${esc(r.type)}</small>`:''}</td>
