@@ -250,6 +250,17 @@ I applauded. One doesn't, apparently.｜我拍手了。聽說這裡不用。
 
 > H 5 I believe I'd have come anyway.｜不用抽，我也會跟妳回家。
 
+@#hk4|T|25
+Hugh 在年度回饋表上扣我一分
+還附理由
+理由是我有事的時候都說「沒事」
+
+……好啦，那題算他對
+
+> H 6 Marked fairly. Appeals close on Sunday.｜評分公正，上訴到星期天截止。
+> T 2 我要上訴！！用親親可以嗎
+> H 1 The panel is open to persuasion.｜評審願意被說服。
+
 @#zw1|T|20
 我在老公手機裡找到一個資料夾
 名字叫「工作資料」，有密碼
