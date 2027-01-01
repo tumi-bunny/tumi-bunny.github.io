@@ -810,12 +810,12 @@ H ter1 coat sit 切月餅 %eat
 T ter2 kimono sit 看月亮 @tea
 > T：月亮上有兔子。 / H：I'd noticed one missing up there.｜我就覺得上面少了一隻。
 = 中秋在陽台看月亮，Hugh 說月亮上少了一隻兔子，他知道在哪裡。
-#ap1|投影幕|HT.eve|:hug
-H bedL lounge bed 調整投影機的角度
+#ap1|被子上的筆電|HT.eve|:hug
+H bedL lounge bed 把筆電架在兩個人中間的枕頭上
 T bedR shirt bed 把枕頭堆好等開演 !happy
 > T：要看哪一部？ / H：The one you cry at.｜妳會哭的那一部。 / T：我每一部都會哭。 / H：That does narrow it down.｜那範圍就小多了。
 > 片尾名單跑完的時候，Tumi 已經睡在他手臂上。Hugh 沒有動，把片子又從頭放了一遍，關掉聲音。
-= 兩個人在臥室放投影片，片尾名單還沒跑完，Tumi 就睡著了。
+= 兩個人窩在床上用筆電看電影，片尾名單還沒跑完，Tumi 就睡著了。
 #ap2|角落那張深色的椅子|HT.eve HT.wash|:hug &pat
 H dom shirt sit 坐在角落的椅子上等她開口 !soft
 T van knit stand 站在他面前捏著袖口 !shy

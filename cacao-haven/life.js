@@ -236,8 +236,8 @@ T din2 night sit 小聲地承認 !shy
 #lf47|一杯|HT.late HT.bed|
 H bedL lounge bed 剛躺下來 !soft
 T bedR night bed 湊過去聞 !side
-> T：你有酒味。 / H：One glass. It was a one-glass sort of problem.｜一杯。那是想一杯就夠的問題。 / T：想好了嗎？ / H：I'm in bed, aren't I?｜我不是上床了嗎？
-= Hugh 睡前偷喝了一杯威士忌，說那是想一杯就夠的問題。
+> T：你有酒味。 / H：One glass. It was a one-glass sort of problem.｜一杯。那件事喝一杯就想得通。 / T：想好了嗎？ / H：I'm in bed, aren't I?｜我不是上床了嗎？
+= Hugh 睡前偷喝了一杯威士忌，說那件事喝一杯就想得通。
 #lf48|皺眉頭|HT.sleep|
 H bedL lounge bed 睡著了還皺著眉頭
 T bedR night bed 用手指把它推平
@@ -248,11 +248,11 @@ H bedL lounge bed 看著天花板 !soft
 T bedR night bed 枕著他的手臂 !shy
 > T：再講一次你第一次見到我。 / H：I'd only meant to stay an hour.｜我本來只打算待一個小時。 / T：結果呢？ / H：I'm still there.｜我到現在還沒走。
 = Tumi 要他再講一次第一次見面。他本來只打算待一個小時，到現在還沒走。
-#lf50|鼬|HT.bed|
+#lf50|雪貂|HT.bed|
 H bedL lounge bed 一個字一個字地念 !soft
 T bedR night bed 跟著念 !happy
-> T：鼬的英文，再念一次。 / H：Weasel.｜鼬。 / T：為索。 / H：Closer than last year.｜比去年進步了。
-= Tumi 學「鼬」的英文學了兩年，比去年進步。
+> T：雪貂的英文，再念一次。 / H：Ferret.｜雪貂。 / T：肥瑞。 / H：Closer than last year.｜比去年進步了。
+= Tumi 學「雪貂」的英文學了兩年，比去年進步。
 
 #ms1|午餐照片|T.home|>690 !>840 :meal
 T sofaL knit sit 翻相簿找照片 @phone !side %type
@@ -266,7 +266,7 @@ T sofaL knit sit 一直傳貼圖 @phone !happy %type
 
 #ms3|不告訴你|T.home|pm
 T bean knit sit 抱著膝蓋打字 @phone !shy %type
-> T：（訊息）Mr. Hugo～我在想一件事 / H：（訊息）Go on.｜說吧。 / T：（訊息）沒事～不告訴你 (￣▽￣) / 過了一分鐘。 / H：（訊息）I'm home at six. You can not-tell me in person.｜我六點到家，妳可以當面不告訴我。 / T：（訊息）……那五點半可以嗎？
+> T：（訊息）Mr. Hugo～我在想一件事 / H：（訊息）Go on.｜說吧。 / T：（訊息）沒事～不告訴你 (￣▽￣) / 過了一分鐘。 / H：（訊息）I'm home at six. You can not-tell me in person.｜我六點到家，到時想賴帳也行。 / T：（訊息）……那五點半可以嗎？
 = Tumi 說在想一件事，又不說。Hugh 說可以回家當面不告訴他，她問能不能五點半。
 
 #ms4|酒櫃的通知|T.home|:sweet

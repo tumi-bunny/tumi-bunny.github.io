@@ -149,8 +149,9 @@ The pudding is under control.｜布丁在掌控之中。
 > H 5 Four is a very small sample.｜四張已經算很少了。
 
 @%20813|T|12:41|s th=d2
-收到畫了！！！
-我在擠兔子餅乾，他從後面抱過來就不走了
+照片洗出來了！！！
+那天擠兔子餅乾，手機架在旁邊定時拍的
+他從後面抱過來就不走了
 而且他早就看到我鼻子上有奶油，都不說
 
 > H 6 I was enjoying the view.｜我在看風景。
@@ -158,7 +159,7 @@ The pudding is under control.｜布丁在掌控之中。
 > H 4 Yes. That view.｜對，就是那片風景。
 
 @%20814|T|12:41|s th=d3
-聖誕節那張也收到了！！！
+畫收到了！！！是聖誕節那張
 後面的花圈是我們家那個喔，他自己做的
 燈串是我繞的，繞到一半手就被牽走了
 所以只有繞一半，不是我偷懶
@@ -198,7 +199,7 @@ Boxing Day. We have done nothing, very thoroughly.｜節禮日。我們很徹底
 助手回信了
 我看了三次，還沒有看完（捂臉）
 
-@#ls12|T|25|s pic=tv2f
+@#ls12|T|25|s pic=fire
 十分！！！！！！
 我們家有壁爐了，沒有廣告的那種 🔥
 

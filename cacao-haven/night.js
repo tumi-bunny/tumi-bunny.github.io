@@ -47,8 +47,8 @@ T pvR night bed 窗簾拉上了
 #lv10|沒有人看的電影|HT.love|:love
 H pvL lounge bed 窗簾拉上了
 T pvR shirt bed 窗簾拉上了
-> 本來說好要看她挑的電影，片頭才開始，她就窩到他懷裡。 / T：Hugh，這部男主角好帥喔。 / H：Is he.｜是嗎。 / T：可是沒有你帥啦……你不要吃醋嘛。 / 他把她的下巴抬起來，吻得很慢，好像在跟電影比誰比較長。 / H：Who's on the screen again?｜螢幕上是誰來著？ / T：……我、我忘了。 / 投影幕一直停在片頭，沒有人在看。
-= 她挑的電影才剛開始，她說男主角帥又說沒有他帥，他吻到她忘了片名，投影幕一直停在片頭。
+> 本來說好要看她挑的電影，筆電擺在被子上，片頭才開始，她就窩到他懷裡。 / T：Hugh，這部男主角好帥喔。 / H：Is he.｜是嗎。 / T：可是沒有你帥啦……你不要吃醋嘛。 / 他把她的下巴抬起來，吻得很慢，好像在跟電影比誰比較長。 / H：Who's on the screen again?｜螢幕上是誰來著？ / T：……我、我忘了。 / 筆電的螢幕一直停在片頭，沒有人在看。
+= 她挑的電影才剛開始，她說男主角帥又說沒有他帥，他吻到她忘了片名，筆電一直停在片頭。
 #lv11|雨聲蓋過去|HT.love|rain :love
 H pvL lounge bed 窗簾拉上了
 T pvR night bed 窗簾拉上了
@@ -135,10 +135,10 @@ T bedR night bed 把臉埋進枕頭 !shy
 > 房間裡還有一點香草味，蠟燭燒到只剩短短一截。 / T：我們昨天點了好久喔…… / H：I'll buy a taller one.｜我會買一根高一點的。 / T：Daddy！
 = 香草蠟燭燒到只剩短短一截，Hugh 說要買一根高一點的。
 #alv10|又是片頭|HT.wake HT.lazy|@aflv10 :afp
-H bedL lounge bed 拿遙控器關掉投影機 !flat
+H bedL lounge bed 把筆電從被子上拿起來闔上 !flat
 T bedR night bed 抱著枕頭 !shy
-> 投影機還亮著，畫面還停在片頭。 / T：那部電影我們到底有沒有看呀？ / H：We watched the opening credits. Twice.｜我們看了片頭，兩次。
-= 投影機亮了一整晚，畫面還停在片頭，Hugh 說他們看了片頭兩次。
+> 筆電還開著，畫面還停在片頭，電量剩百分之三。 / T：那部電影我們到底有沒有看呀？ / H：We watched the opening credits. Twice.｜我們看了片頭，兩次。
+= 筆電開了一整晚，畫面還停在片頭，Hugh 說他們看了片頭兩次。
 #alv11|沒有打雷|HT.wake HT.lazy|@aflv11 :afp :hug
 H bedL lounge bed 看著窗外 !soft
 T bedR night bed 靠在他肩上 !happy
